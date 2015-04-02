@@ -31,4 +31,5 @@ Visual Studio 2013 90일 무료 평가판
 https://www.visualstudio.com/downloads/download-visual-studio-vs
 
 
-Azure 등록과 Visual Studio 2013 다운로드가 완료되면 다음 배포 내용을 참고하세요.
+
+
