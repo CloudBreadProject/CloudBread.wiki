@@ -3,6 +3,21 @@
 클라우드 기반 무료 오픈소스 프로젝트로, 모바일 게임과 모바일 앱에 최적화된 게임 서버 엔진입니다. 모든 서비스는 마이크로소프트의 클라우드 서비스인 Azure에 최적화되어 동작하며, 안정성과 확장성을 목표로 개발 중입니다.
 
 
+
+
+###클라이언트 게임 개발자 / 서버 개발자 장점
+- 100여개의 비즈니스 로직 기본 제공.
+- 파라미터에 맞춰 API를 호출하면 바로 게임 서버로 동작
+- 호출 구조 파악을 위한 테스트앱 제공(Android, Windows 8 스토어앱)
+- REST API 호출 함수 만들 필요 없음.(Microsoft Azure Mobile Service 클라이언트 라이브러리 이용)
+- 클라우드의 장점인 최소 단위부터 최대 규모까지 확장성 제공
+- IaaS보다 진화한 PaaS 클라우드
+- 데이터 암호화 여부 선택 가능
+- 기본 관리자 도구 제공
+- 배치 작업을 위한 Worker role 프로세스 기본 제공
+- 주기적으로 캠프/해카톤 진행 예정
+
+
 ###클라우드 아키텍처를 기본으로 제작 - PaaS / DaaS 서비스
 - PaaS, DaaS 로 서비스 즉시 배포 가능.
 - 관리되는 클라우드 서비스로 프론트 엔드 게임 서버, DB서버 등 가상머신(Virtual Machine) 유지관리 작업 없음
@@ -47,18 +62,6 @@
 - 어뷰징 규칙 설정 및 접속제한(구현 중)
 - MVC 모델 + ORM을 이용해 필요할 경우 빠른 관리자 페이지 추가 제작
 
-
-###클라이언트 게임 개발자 / 서버 개발자 장점
-- 100여개의 비즈니스 로직 기본 제공.
-- 파라미터에 맞춰 API를 호출하면 바로 게임 서버로 동작
-- 호출 구조 파악을 위한 테스트앱 제공(Android, Windows 8 스토어앱)
-- REST API 호출 함수 만들 필요 없음.(Microsoft Azure Mobile Service 클라이언트 라이브러리 이용)
-- 클라우드의 장점인 최소 단위부터 최대 규모까지 확장성 제공
-- IaaS보다 진화한 PaaS 클라우드
-- 데이터 암호화 여부 선택 가능
-- 기본 관리자 도구 제공
-- 배치 작업을 위한 Worker role 프로세스 기본 제공
-- 주기적으로 캠프/해카톤 열림
 
 ###Unity3D에서 게임서버 API를 호출할 경우 오픈소스 참조
 - A suite of Azure Mobile Services plugins for Unity3D, cross platform with common interfaces, with examples -  https://github.com/bitrave/azure-mobile-services-for-unity3d
