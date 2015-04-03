@@ -27,3 +27,12 @@ http://azure.microsoft.com/ko-kr/documentation/services/cdn/
 Azure 웹앱(이전 Azure Website) 서비스 
 http://azure.microsoft.com/ko-kr/documentation/services/websites/
 
+
+###Azure 관련 강좌 링크
+- Azure 시리즈 튜토리얼 동영상 강좌
+http://www.sqler.com/534814
+
+- 안드로이드 개발자를 위한 Azure Mobile Service 소개 강좌
+http://www.sqler.com/557458 
+
+
