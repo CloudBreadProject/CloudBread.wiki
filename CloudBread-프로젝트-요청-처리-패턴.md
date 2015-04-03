@@ -17,16 +17,16 @@ CloudBread는 다음 프로젝트로 세분화 되어 구성됨
 ###CloudBread 프로젝트 요청 처리 패턴
 - 클라이언트 디바이스는 JSON 포맷, HTTP 방식으로 CloudBread 프론트엔드 게임서버로 Request 보냄.
 
-호출 예제
+    호출 예제
 
-로그인ID중복체크 : SelLoginIDDupeCheck
+    로그인ID중복체크 : SelLoginIDDupeCheck
 
-ID 정보를 서버로 전달하면 서버는 중복ID인지 아닌지를 응답
+    ID 정보를 서버로 전달하면 서버는 중복ID인지 아닌지를 응답
 
 
-  `{  
-	memberID = “member1”  
-  }  `
+    `{  
+  	memberID = “member1”  
+    }  `
 
 - CloudBread 프론트엔드 게임서버는 JSON 데이터로 필요한 비즈니스 루틴을 수행해 결과를 String 또는 JSON으로 클라이언트로 리턴.
 
