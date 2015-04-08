@@ -2,10 +2,10 @@
 
 [CloudBread 프로젝트 요청 처리 패턴](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9A%94%EC%B2%AD-%EC%B2%98%EB%A6%AC-%ED%8C%A8%ED%84%B4)  
 
-CloudBread 프로젝트 배포
- [- 배포 전 준비사항](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-%EB%B0%B0%ED%8F%AC-%EC%A0%84-%EC%A4%80%EB%B9%84%EC%82%AC%ED%95%AD)  
+CloudBread 프로젝트 배포  
+ - [배포 전 준비사항](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-%EB%B0%B0%ED%8F%AC-%EC%A0%84-%EC%A4%80%EB%B9%84%EC%82%AC%ED%95%AD)  
 
- [- 배포 튜토리얼](https://github.com/CloudBreadProject/CloudBread/wiki/%EB%B0%B0%ED%8F%AC-%ED%8A%9C%ED%86%A0%EB%A6%AC%EC%96%BC)  
+ - [배포 튜토리얼](https://github.com/CloudBreadProject/CloudBread/wiki/%EB%B0%B0%ED%8F%AC-%ED%8A%9C%ED%86%A0%EB%A6%AC%EC%96%BC)  
 
  - Powershell을 이용핸 배포
 
