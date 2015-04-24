@@ -17,7 +17,7 @@ API 리스트
  - Version 1.x
 
 DB 구조
- - 테이블 구조
+ - [테이블 구조](https://github.com/CloudBreadProject/CloudBread/wiki/%ED%85%8C%EC%9D%B4%EB%B8%94--%EA%B5%AC%EC%A1%B0)  
  - 저장프로시저 소개
 
 FAQ 및 참고사항
