@@ -7,10 +7,12 @@ CloudBread 프로젝트 배포
  - [배포 튜토리얼](https://github.com/CloudBreadProject/CloudBread/wiki/%EB%B0%B0%ED%8F%AC-%ED%8A%9C%ED%86%A0%EB%A6%AC%EC%96%BC)  
  - Powershell을 이용핸 배포
 
-클라이언트 디바이스 호출
+클라이언트 디바이스에서 호출
+ - 기본사항
  - Android
  - iOS
- - Windows 스토어앱
+ - Unity
+ - Windows Store App
  - Windows Phone
 
 API 리스트
