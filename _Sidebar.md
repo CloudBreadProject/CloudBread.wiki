@@ -8,7 +8,7 @@ CloudBread 프로젝트 배포
  - Powershell을 이용핸 배포
 
 클라이언트 디바이스에서 호출
- - 기본사항
+ - 클라이언트와 게임서버 통신 
  - Android
  - iOS
  - Unity
