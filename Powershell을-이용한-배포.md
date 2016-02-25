@@ -1,1 +1,0 @@
-Powershell을 이용한 배포

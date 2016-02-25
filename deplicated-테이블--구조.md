@@ -1,3 +1,7 @@
+This documnet is deplcated in CloudBread 2.0.0 replease.
+Please, visit new wiki document home. [CloudBread Project wiki](https://github.com/CloudBreadProject/CloudBread/wiki)  
+* * *
+
 ### 데이터베이스 스키마 디자인
 CloudBread 테이블 리스트 및 테이블 명세서 Wiki 페이지
 CloudBread 프로젝트의 테이블 구조로 현재 SQL서버와 Azure SQL Database에서 모두 동작하도록 디자인 및 개발

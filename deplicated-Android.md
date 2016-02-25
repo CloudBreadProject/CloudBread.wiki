@@ -1,3 +1,6 @@
+This documnet is deplcated in CloudBread 2.0.0 replease.
+Please, visit new wiki document home. [CloudBread Project wiki](https://github.com/CloudBreadProject/CloudBread/wiki)  
+* * *
 ###클라이언트와 CloudBread 게임서버 통신 - Android
 이 페이지에서는 Android OS를 사용하는 Device에서 CloudBread의 API를 호출하는 방법에 대해서 소개
 기본적인 CloudBread와 클라이언트 통신에 대한 내용은 CloudBread 프로젝트 Github wiki [클라이언트와 게임서버 통신 페이지 참조](https://github.com/CloudBreadProject/CloudBread/wiki/%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8%EC%99%80-%EA%B2%8C%EC%9E%84%EC%84%9C%EB%B2%84-%ED%86%B5%EC%8B%A0)

@@ -1,3 +1,6 @@
+This documnet is deplcated in CloudBread 2.0.0 replease.
+Please, visit new wiki document home. [CloudBread Project wiki](https://github.com/CloudBreadProject/CloudBread/wiki)  
+* * *
 ###CloudBread 배포를 위한 Microsoft Azure 기본 설명
 CloudBread는 Microsoft Azure가 제공하는 클라우드 서비스를 활용해 개발. 기존 IaaS 방식의 가상머신 단위 개발이 아닌 PaaS 기반 서비스들을 적극 활용해 서비스의 유연성과 가용성을 더 높이고 관리 포인트를 줄임
 

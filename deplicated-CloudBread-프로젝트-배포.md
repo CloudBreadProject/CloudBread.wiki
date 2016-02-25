@@ -1,3 +1,6 @@
+This documnet is deplcated in CloudBread 2.0.0 replease.
+Please, visit new wiki document home. [CloudBread Project wiki](https://github.com/CloudBreadProject/CloudBread/wiki)  
+* * *
 ###CloudBread 프로젝트
 CloudBread 프로젝트는 Microsoft Azure 클라우드 서비스에서 수행되고, 배포를 위한 툴은 Visual Studio의 게시(Publish) 기능으로 배포를 수행합니다. 즉, 먼저 Microsoft Azure 서비스를 등록해 사용 가능한 상태로 준비해야 하고 Visual Studio를 설치해야 합니다. 
 

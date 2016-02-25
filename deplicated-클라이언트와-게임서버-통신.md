@@ -1,3 +1,6 @@
+This documnet is deplcated in CloudBread 2.0.0 replease.
+Please, visit new wiki document home. [CloudBread Project wiki](https://github.com/CloudBreadProject/CloudBread/wiki)  
+* * *
 
 ###클라이언트 디바이스와 CloudBread 게임 서버 통신
 CloudBread 게임 서버와 클라이언트간 통신에 대한 기본적인 소개 진행

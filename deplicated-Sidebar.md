@@ -1,3 +1,7 @@
+This documnet is deplcated in CloudBread 2.0.0 replease.
+Please, visit new wiki document home. [CloudBread Project wiki](https://github.com/CloudBreadProject/CloudBread/wiki)  
+* * *
+
 [CloudBread 프로젝트 소개](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%86%8C%EA%B0%9C)  
 
 [CloudBread 프로젝트 요청 처리 패턴](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9A%94%EC%B2%AD-%EC%B2%98%EB%A6%AC-%ED%8C%A8%ED%84%B4)  
