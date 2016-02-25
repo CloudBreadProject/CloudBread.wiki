@@ -11,7 +11,7 @@ In this wiki, we will discuss about CloudBread project database table schema str
 
 ##Member table
 Column name|Logical type|Physical Type|PK, Index, Constraint|Default Value|Note
----|---|---|---|---
+---|---|---|---|---|
 MemberID|string|nvarchar(256)|PK, NC Index||MemberID
 MemberPWD|string|nvarchar(256)|||CloudBread v2 is using external authentication provider(Facebook, Twitter, Microsoft ID, Google ID).
 EmailAddress|string|nvarchar(450)|NC Index, Unique||Email address
@@ -59,7 +59,7 @@ DataFromRegionDT|string|datetimeoffset(7)|NE||Processed datetime - Reserved for 
 
 ##AdminMember
 Column name|Logical Type|Physical Type|PK, Index, Constraint|Default Value|description
---|--|--|--|--|--
+--|--|--|--|--|--|
 AdminMemberID|string|nvarchar(128)|PK, NC Index||Admin ID
 AdminMemberPWD|string|nvarchar(128)|||CloudBread v2 is using external authentication provider(Facebook, Twitter, Microsoft ID, Google ID). Hash encryption
 AdminMemberEmail|string|nvarchar(128)|NC Index, Unique||Email address
@@ -93,7 +93,7 @@ DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
 ##MemberItemPruchase  - Pruchase : Member : ItemList = 1:N:N
 Column name|Logical Type|Physical SQL Type|PK, Index, Constraint|Default Value|Description
---|--|--|--|--|--
+--|--|--|--|--|--|
 MemberItemPruchaseID|string|nvarchar(128)|PK, NC Index|(newid())|Prefer GUID
 MemberID|string|nvarchar(256)|NC Index||Logical FK
 ItemListID|string|nvarchar(128)|NC Index||Logical FK
@@ -135,7 +135,7 @@ DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
 ##ItemList
 Column name|Logical Type|Physical Type|PK, Index, Constraint|Default Value|Description
---|--|--|--|--|--
+--|--|--|--|--|--|
 ItemListID|string|nvarchar(128)|PK, NC Index|(newid())|Item ID
 ItemName|string|nvarchar(12)|NC Index, Unique||Item name
 ItemDescription|string|nvarchar(4000)|||Item description
@@ -165,7 +165,7 @@ DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
 ##MemberItems
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
---|--|--|--|--|--
+--|--|--|--|--|--|
 MemberItemID|string|nvarchar(128)|PK, NC Index|(newid())|Member item ID
 MemberID|string|nvarchar(256)|NC Index||Member ID - FK
 ItemListID|string|nvarchar(128)|NC Index||Item ID - FK
@@ -190,7 +190,7 @@ DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
 ##MemberGameInfo - 1:1 with member table|||||
 Column name|logical|Physical|PK, Index, Constraint|Default Value|
---|--|--|--|--|--
+--|--|--|--|--|--|
 MemberID|string|nvarchar(256)|PK, NC Index||Member ID
 Level|int|nvarchar(40)|||Game level
 Exps|int64|nvarchar(50)|||Exp point. Level up measure point for level up, save at client side.(level2 = exp 300 / level3 - exp 500) Everytime getting exp point, compare level up measure point at client side.
