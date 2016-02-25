@@ -11,7 +11,7 @@ In this wiki, we will discuss about CloudBread project database table schema str
 
 ##Member table
 Column name|Logical type|Physical Type|PK, Index, Constraint|Default Value|Note 
----|---|---|---|---
+---|---|---|---|---|---| 
 MemberID|string|nvarchar(256)|PK, NC Index||MemberID
 MemberPWD|string|nvarchar(256)|||CloudBread v2 is using external authentication provider(Facebook, Twitter, Microsoft ID, Google ID).
 EmailAddress|string|nvarchar(450)|NC Index, Unique||Email address
