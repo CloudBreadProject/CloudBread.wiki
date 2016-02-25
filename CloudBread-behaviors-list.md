@@ -3,7 +3,7 @@ In this wiki page, we will discuss CloudBread project database table schema desi
 - - -
 ####==Members== table schema
 SQL Database|Logical type|Physical Type(encryption)|PK, Index, Constraint|Default Value|Note
----|
+---|---|---|---|---|---|
 MemberID|string|nvarchar(256)|PK, NC Index||회원ID
 MemberPWD|string|nvarchar(256)|||Hash 암호화
 EmailAddress|string|nvarchar(450)|NC Index, Unique||메일주소
