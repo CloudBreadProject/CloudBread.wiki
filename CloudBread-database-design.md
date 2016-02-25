@@ -398,8 +398,7 @@ UpdatedAt|datetimeoffset(7)|datetimeoffset(7)||(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|||DataFromRegionDT
 
-
-Coupon
+##Coupon
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 CouponID|string|nvarchar(128)|PK, NC Index|(newid())|Coupon ID
