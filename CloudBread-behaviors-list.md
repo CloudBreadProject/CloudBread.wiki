@@ -1,7 +1,7 @@
 ###CloudBread database schema
 In this wiki page, we will discuss CloudBread project database table schema design.
 - - -
-####==Members== table schema
+####Members table schema
 SQL Database|Logical type|Physical Type(encryption)|PK, Index, Constraint|Default Value|Note
 ---|---|---|---|---|---|
 MemberID|string|nvarchar(256)|PK, NC Index||회원ID
@@ -48,3 +48,4 @@ CreatedAt|datetimeoffset(7)|datetimeoffset(7)|C Index|(sysutcdatetime())|암호�
 UpdatedAt|datetimeoffset(7)|datetimeoffset(7)||(sysutcdatetime())|암호화 안함
 DataFromRegion|string|nvarchar(64)|||암호화 안함 / 권운 프로젝트 / Region 명
 DataFromRegionDT|string|datetimeoffset(7)|||암호화 안함 / 권운 프로젝트 / Region Handler 처리 일시
+

@@ -49,7 +49,7 @@ I CloudBread, all of service specific configuration values are located at *web.c
 ####What is *Actor Behavior?*
 CloudBread is using Behavior concept to implement game server engine. To build business logic list to implement game server engine, project team generalized game actor's behaviors and made the behaviors list. CloudBread Engine is implementation of these behaviors and easily add/modify behaviors as framework basis.
 ####CloudBread Behavior list and description
-To check out, visit the **[CloudBread behavior list wiki page](CloudBread-behaviors-list.md)**, please.
+To check out, visit the **[CloudBread behavior list wiki page](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-behaviors-list)**, please.
 
 * * *
 
@@ -76,7 +76,7 @@ Please, visit this link for **[Facebook](https://azure.microsoft.com/en-us/docum
 - To generated the *x-zumo-auth* key you should use mobile device environment. Because, Azure Mobile App SDK is built for mobile device execution.
 - After generated the *x-zumo-auth* key, replace all *x-zumo-auth* request header values in *Postman collection file* on API call dev & testing time.
 - If you're using Microsoft Windows 8.x or Windows 10 for development system, visit official **[CloudBread-Dev-Authkey-Gen-win8.1](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)** and follow installation instructions.
-- (TODO)If you're using Mac OS for development system, visit official **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** and follow installation instructions.
+- (TODO)If you're using Mac OS for development system, visit official **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** and follow install instructions.
 
 For more information, visit [Authentication and Authorization in Azure Mobile Apps](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-auth/) link, please.
 
@@ -226,3 +226,18 @@ CloudBread is built on full PaaS base cloud environment and developed as statele
 * * *
 
 ###FAQ
+- What is extra column sCol1~10?
+This columns're room for extra data storage for more complex data handling game  purpose and could be utilize as JSON text store. Do not store data as seek target column or SQL where condition.
+
+- Why all table column is string type - nvarchar?
+CloudBread v1 was developed in ASDB v11 which did not support SQL TDE(supported in V12) or CLR encryption. Only way to encrypt data as AES encryption was do it on application side. That's the reason why every column type is nvarchar. In CloudBread v2, will sustain the table architecture for the data maintenance, without any change. Planing CloudBread v3, team will consider table schema change.
+
+- Why can't use *leader board(ranking)* in data encrypt mode as *SQL aggreate way*
+When set the data encrypt mode, all application data saved as encrypted from application side. Game point, used for rank compare, also encrypted as string in table. It means, you can't manipulate with SQL aggrecate function or ordering for ranking function. You must decrypt all point data and then execute ordering or agregate function.
+In CloudBread v2 support both SQL aggreate way and redis way. in data encrypt mode, you should implement *Redis way*.
+
+- INSERT or UPDATE?
+CloudBread is using 1-to-many database logical design. For example, member : memberitem table is 1 : many style. It's piece of cake to implement UPSERT query. But, data *encrypt mode* could not check the count number of item in SQL Query. Because count number is also encrypted in table and CloudBread v1(no support CLR in ASDB V11. ASDB V12 support TDE). Planing CloudBread v3, team will consider table schema change.
+
+- Why all datetime is UTC datetime?
+In cloud based application, UTC is recommended. Please, review this article. [Manage TimeZone for Applications](http://blogs.msdn.com/b/cie/archive/2013/07/29/manage-timezone-for-applications-on-windows-azure.aspx)
