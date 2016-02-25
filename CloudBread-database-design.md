@@ -189,7 +189,7 @@ DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
 ##MemberGameInfo - 1:1 with member table|||||
-Column name|logical|Physical|PK, Index, Constraint|Default Value|
+Column name|logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 MemberID|string|nvarchar(256)|PK, NC Index||Member ID
 Level|int|nvarchar(40)|||Game level
@@ -223,7 +223,7 @@ DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
 ##MemberGameInfoStages
-Column name|logical|Physical|PK, Index, Constraint|Default Value|
+Column name|logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 MemberGameInfoStageID|string|nvarchar(128)|PK, NC Index|(newid())|Member Stage ID
 MemberID|string|nvarchar(256)|NC Index||Member ID - FK
@@ -321,7 +321,7 @@ DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
 ##GameEvents
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|
+Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 GameEventID|string|nvarchar(128)|PK, NC Index|(newid())|Event ID
 eventCategory1|string|nvarchar(50)|||Event Category 1 - You can set by yourself.
@@ -360,7 +360,7 @@ DataFromRegion|string|nvarchar(64)|||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|||DataFromRegionDT
 
 ##GameEvents
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|
+Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 GameEventID|string|nvarchar(128)|PK, NC Index|(newid())|Event ID
 eventCategory1|string|nvarchar(50)|||Event Category 1 - You can set by yourself.
