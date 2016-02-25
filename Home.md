@@ -1,50 +1,228 @@
-##CloudBread Project
-CloudBread is free OSS project for **mobile game and mobile app server engine** powered by cloud service.
-
-###About this project
-CloudBread support feartures
-- Stateless RESTful API based on HTTP game server engine + realtime peer to peer communication module.
-- Built on fully managed Microsoft cloud service(PaaS) and official SDK.
-- Most of game service modules include membership, Item management, leader board, notice, Coupon & event management, Admin website, IAP, push notification and etc.
-- Support 100+ *game business logic* and admin website by default.
+(Working 20160225)
+##CloudBread Project developer guide
+In this wiki, we will discuss about CloudBread project install and developer usage guide. This document include below chapters
 
 ###Getting Started Guide
-To install CloudBread, follow this **installation guide wiki** document.
+####1. Register Azure
+CloudBread is developing on Microsoft Azure Cloud Platform especially, leveraging PaaS based services. To deploy CloudBread on cloud, register free Microsoft Azure subscription in this link - **https://azure.microsoft.com/en-us/free/**
+There're more free options to use Azure - Visual Studio subscriber, Startup - BizSpark, Academic - DreamSpark.
 
-###CloudBread developer guide and API Reference
-CloudBread is supporting developer guide and API reference pages for developer. Please, visit link below.
-CloudBread developer guide wiki : https://github.com/CloudBreadProject/CloudBread/wiki
-CloudBread API reference : http://cloudbreadproject.github.io/
+####2. CloudBread ARM
+To deploy on Azure, CloudBread is using ARM - Azure Resource Manager.
+Please, visit official **[CloudBread-ARM project](https://github.com/CloudBreadProject/CloudBread-ARM)** and follow the deploy instructions.
+For more information about ARM, visit [Azure Resource Manager](https://azure.microsoft.com/en-us/documentation/articles/resource-group-overview/) link.
 
-###Offcial discussion group and issue reporting.
-About issue discussion, feature request, and bug reporting use **[Github issues](https://github.com/CloudBreadProject/CloudBread/issues)** page, please. Before you summit the issue, please search about issue first.
-- Issue reporting : https://github.com/CloudBreadProject/CloudBread/issues
-- Official Facebook International user group : https://www.facebook.com/groups/CloudBreadInternational/
-- Official Facebook Korean user group : https://www.facebook.com/groups/cloudBreadProject/
+####3. Set up Database
+After ARM deploy task, you should set up SQL database. This task include creating database objects such as tables, constraints and stored procedures.
+To set up SQL database, visit official **[CloudBread-DB-Install-Script project](https://github.com/CloudBreadProject/CloudBread-DB-Install-Script)** and follow set up SQL database instructions.
+For more information about Azure SQL Database, visit [Azure SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-technical-overview/) link.
 
-###Contribution
-CloudBread is open source and you can contribute to make it better. Please, join the facebook group and if you want to code contribute on code, Pull Request is webcomed.
+####4. CloudBread deploy from Github
+To deploy CloudBread project on Azure Mobile App service, we recommend to using Github deploy  method.
+- 4.1 In Github, *Fork* latest CloudBread project stable branch to you Github repository.
+- 4.2 Logon to Microsoft [Azure portal website](https://portal.azure.com/)
+- 4.3 Go to your deployed Resource Group, open Mobile App(CloudBread frontend API service)
+- 4.4 Go to *Settings*, *Continuous deployment*. Click *Choose Source*, then click *Github Repository*, and then click OK.
+- 4.5 If you're first time to using Azure repository, might need to create repository login credential.
+- 4.6 Choose your Github forked CloudBread repository.
+- 4.7 It's automatically start deployment task.
 
-###Offline meet-ups and develooper camp
-CloudBread team is hosting various offline activiteiso for mobile game & app developers.
-The contributor team meet-up is hosted offline every week in Korean Seoul city. Also, CloudBread team is hosting hands on *Developer camp* biweekly in Seoul city. Do you want to join the various developer activities? Please, join facebook discussion group.
+For more information, please reference [Deploy your app to Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-deploy/) and [Continuous deployment using GIT in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-publish-source-control)
 
-###License
-- This project released under the MIT license.
-- CloudBread project is not responsible for software that damages or corrupts your service. This website is a guide to Open Source Software. Although we test applications we cannot guarantee their safe use. Download and use the programs at your own risk.
-- This open source software is CloudBread team project and this is not associated with company or organization.
+####5. CloudBread configuration - *web.config* file configuration
+I CloudBread, all of service specific configuration values are located at *web.config* with default values. To connect on Azure SQL Database, Azure table storage and Redis cache, you should configure this *web.config* file. For the development purpose, I recommend to set the connectionString values in web.config. If you're using connectionString setting on Azure app service, the Azure app service will override connectionString values setting in production.
+- 5.1 Logon to Microsoft [Azure portal website](https://portal.azure.com/)
+- 5.2 Choose your *Resource Group*, *Azure SQL Database*, *Connection strings* and copy the *ADO.NET* connection string.
+- 5.3 Paste the connection string to *web.config* file *CloudBreadDBConString* section. The code must be looks like this.
+```<add name="CloudBreadDBConString" connectionString="Server=tcp:yourservername.database.windows.net,1433;Database=yourdatabasename;User ID=yourloginid@yourservername;Password=yourpassword;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;" providerName="System.Data.SqlClient" />```
+- 5.4 In the Azure portal, in the *Resource Group* choose your *Storage Account* - *setting* - *Access Keys* and then copy *Connection strings* of *KEY1*.
+- 5.5 Paste the storage account connection string to  *web.config* file *CloudBreadStorageConString* section. The code must be looks like this.
+```<add name="CloudBreadStorageConString" connectionString="DefaultEndpointsProtocol=https;AccountName=yourstorageaccountname;AccountKey=youraccountkey;BlobEndpoint=https://yourstorageaccountname.blob.core.windows.net/;TableEndpoint=https://yourstorageaccountname.table.core.windows.net/;QueueEndpoint=https://yourstorageaccountname.queue.core.windows.net/;FileEndpoint=https://yourstorageaccountname.file.core.windows.net/" />```
+- (TODO)5.5 Adding Redis connection string
+- 5.7 Download and install **[Postman](http://www.getpostman.com/)** app.
+- 5.8 Download(or open cloned local repository) Postman collection file from your Github forked CloudBread repository *Tools* folder. Open the json file in editor and change all *"url": * to your CloudBread mobile app service URL. In *Postman* app, *Import* your edited collection file.
+- 5.9 In *Postman* app, execute **00-ping** GET request API. The response must be "Hello". To test the database connection, execute **CBSelNotices** POST request API.
 
-- - -
 * * *
-##CloudBread 프로젝트는
-CloudBread는 클라우드 기반 무료 오픈소스 프로젝트로, **모바일 게임과 모바일 앱에 최적화된 게임 서버 엔진** 프로젝트 입니다.
 
-###이 프로젝트에 대해
-- HTTP RESTful API 기반 게임 서버 엔진과 Peer간 커뮤니케이션을 위한 모듈을 제공
-- 관리되는 마이크로소프트 클라우드 서비스 구성요소들을 이용해 개발 되었고, Microsoft가 공식 제공하는 Client SDK를 사용해 개발
-- 대부분의 게임에서 사용되는 회원관리, 아이템관리, 랭킹모듈, 공지사항 처리, 쿠폰 및 이벤트 관리와 관리자 페이지, 앱내구매 기록 처리와 푸쉬 알림 서비스 등의 기능을 제공
-- 100여개 이상의 *게임 비즈니스 로직*과 관리자 화면을 기본 제공
+###CloudBread - *"Actor Behavior"*
+####What is *Actor Behavior?*
+CloudBread is using Behavior concept to implement game server engine. To build business logic list to implement game server engine, project team generalized game actor's behaviors and made the behaviors list. CloudBread Engine is implementation of these behaviors and easily add/modify behaviors as framework basis.
+####CloudBread Behavior list and description
+To check out, visit the **[CloudBread behavior list wiki page](CloudBread-behaviors-list.md)**, please.
 
-###프로젝트 설치 가이드
-CloudBread 프로젝트를 설치하기 위해서는 **설치 가이드 위키 문서**를 참조하세요.
+* * *
 
+###CloudBread API developer usage
+####How to call CloudBread API in test or development environment?
+For the developer test, CloudBread is using Postman app, described this page 5.7 section. If you're already installed *somestring-CloudBreadDB-testdata-insert.sql* script as part of *CloudBread-DB-Install-Script* project, you can test on Postman app, right away.
+####CloudBread Client developer project
+In client game development environment, you can maximize with CloudBread official developer test app.
+Unity3D - visit official **[CloudBread Client Unity](https://github.com/CloudBreadProject/CloudBread-Client-Unity)** and follow installation instructions.
+(TODO)iOS - visit official **[CloudBread Client iOS](https://github.com/CloudBreadProject/CloudBread-Client-iOS)** and follow installation instructions.
+(TODO)Android - visit official **[CloudBread Client Android](https://github.com/CloudBreadProject/CloudBread-Client-Android)** and follow installation instructions.
+(TODO)UWP-Universal Windows Platform - visit official **[CloudBread Client UWP](https://github.com/CloudBreadProject/CloudBread-Client-UWP)** and follow installation instructions.
+
+* * *
+
+###Authentication provider login(Facebook, Twitter, Microsoft ID, Google ID, Azure Active Directory)
+####How to set up Authentication provider login?
+Azure Mobile App is already set up the Authentication provider login environment. By default, you can set Facebook, Twitter, Microsoft ID and Google ID provider for your mobile game and mobile app.
+####How to Register mobile game app on Authentication provider?
+Please, visit this link for **[Facebook](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-how-to-configure-facebook-authentication/)**, **[Twitter](How to configure your App Service application to use Twitter login)**, **[Microsoft ID](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-how-to-configure-microsoft-authentication/)**, **[Google ID](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-how-to-configure-google-authentication/)** and **[Azure Active Directory](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-how-to-configure-active-directory-authentication/)**. After you set up the authentication on Azure Web App, all request should use Azure Mobile App Client SDK or call with **x-zumo-auth** in HTTP Request Header.
+- For the developer test, CloudBread is using Postman app.
+- To test the Authentication provider enabled API call in *Postman*, you must generate the **x-zumo-auth** request header value.
+- You can generate this value by yourself.
+- To generated the *x-zumo-auth* key you should use mobile device environment. Because, Azure Mobile App SDK is built for mobile device execution.
+- After generated the *x-zumo-auth* key, replace all *x-zumo-auth* request header values in *Postman collection file* on API call dev & testing time.
+- If you're using Microsoft Windows 8.x or Windows 10 for development system, visit official **[CloudBread-Dev-Authkey-Gen-win8.1](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)** and follow installation instructions.
+- (TODO)If you're using Mac OS for development system, visit official **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** and follow installation instructions.
+
+For more information, visit [Authentication and Authorization in Azure Mobile Apps](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-auth/) link, please.
+
+* * *
+
+###CloudBread API reference
+- Please, visit official API reference page - **http://cloudbreadproject.github.io**
+
+* * *
+
+###Cloud service architecture
+- (TODO)Azure Cloud Service
+
+* * *
+
+###Database design
+- Please, visit CloudBread database design page. - **[CloudBread database design](CloudBread-database-design.md)**
+
+* * *
+
+###CloudBread Socket - "*Real-time Communication*"
+####What is CloudBread Socket project
+This project is designed for CloudBread mobile game & app server engine to implement **real-time bidirectional communication**.
+- **[CloudBread Socket project Live Demo link](http://hbh-cloudbread-socket-client.azurewebsites.net/)**
+This Live Demo is built on React web framework. In client game development environment, you can reference the source code with **CloudBread official developer test app**.
+- Please, visit **[CloudBread Socket project implementation guide page](https://github.com/CloudBreadProject/CloudBread-Socket)**
+
+* * *
+
+###CloudBread Admin website
+CloudBread is support built-in Admin website to manage your game server data in various way.
+To deploy CloudBread project on Azure Web App service, we recommend to using Github deploy  method. This task is identically same with CloudBread not *Azure Mobile App Service* but Azure *Azure Web App Service*.
+- In Github, *Fork* latest CloudBread-Admin-Web project stable branch to you Github repository.
+- Logon to Microsoft [Azure portal website](https://portal.azure.com/)
+- Go to your deployed Resource Group, open Web App(CloudBread Admin website service)
+- Go to *Settings*, *Continuous deployment*. Click *Choose Source*, then click *Github Repository*, and then click OK.
+- If you're first time to using Azure repository, might need to create repository login credential.
+- Choose your Github forked CloudBread-Admin-Web repository.
+- It's automatically start deployment task.
+
+For more information, please reference [Deploy your app to Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-deploy/) and [Continuous deployment using GIT in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-publish-source-control)
+
+
+(TODO)- Admin website usage
+
+(TODO)###CloudBread leader board - Redis
+- What is CloudBread leader board
+- Default SQL statistics service
+- SQL vs Redis leader board
+
+* * *
+
+###CloudBread scheduler service
+- Azure Webjobs
+
+* * *
+
+###Store in-game log at Redis Cache
+- (TODO)
+
+* * *
+
+###CloudBread system monitoring
+####General monitoring
+- Monitor service metrics
+https://azure.microsoft.com/en-us/documentation/articles/insights-how-to-customize-monitoring/
+- View events and audit logs
+https://azure.microsoft.com/en-us/documentation/articles/insights-debugging-with-events/
+- Monitor availability and responsiveness of any web site
+https://azure.microsoft.com/en-us/documentation/articles/app-insights-monitor-web-app-availability/
+- Receive alert notifications
+https://azure.microsoft.com/en-us/documentation/articles/insights-receive-alert-notifications/
+
+####App Service
+- [Monitor Web Apps in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-monitor/)
+
+####SQL Database
+- [Troubleshoot, diagnose, and prevent SQL connection errors and transient errors for SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-connectivity-issues/)
+- [Monitoring Azure SQL Database using dynamic management views](https://azure.microsoft.com/en-us/documentation/articles/sql-database-monitoring-with-dmvs/)
+
+#### Storage Account
+- [Monitor, diagnose, and troubleshoot Microsoft Azure Storage](https://azure.microsoft.com/en-us/documentation/articles/storage-monitoring-diagnosing-troubleshooting/)
+
+#### Redis
+- TODO
+
+* * *
+
+###CloudBread system logging
+#### App Service
+- [Enable diagnostics logging for web apps in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-enable-diagnostic-log/)
+
+#### SQL Database
+- [Troubleshoot, diagnose, and prevent SQL connection errors and transient errors for SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-connectivity-issues/)
+
+#### Storage Account
+- [End-to-End Troubleshooting using Azure Storage Metrics and Logging, AzCopy, and Message Analyzer](https://azure.microsoft.com/en-us/documentation/articles/storage-e2e-troubleshooting/)
+
+#### Redis
+- (TODO)
+
+* * * *
+
+###CloudBread service performance scaling
+CloudBread is built on full PaaS base cloud environment and developed as stateless application. You can easily scale the CloudBread services with below articles.
+#### App Service
+- [Azure App Service: Scaling App Service Applications](https://azure.microsoft.com/en-us/documentation/articles/app-service-scale-readme/)
+- [Scale pricing tier in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/app-service-scale/)
+- [Scale instance count manually or automatically](https://azure.microsoft.com/en-us/documentation/articles/insights-how-to-scale/)
+
+#### SQL Database
+- [Azure SQL Database performance guidance for single databases](https://azure.microsoft.com/en-us/documentation/articles/sql-database-performance-guidance/)
+- [Change the service tier and performance level (pricing tier) of a SQL database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-scale-up/)
+- (TODO)Elastic Database with Azure SQL
+
+#### Storage Account
+- [Monitor a storage account in the Azure Portal](https://azure.microsoft.com/en-us/documentation/articles/storage-monitor-storage-account/)
+- [Enabling Azure Storage metrics and viewing metrics data](https://azure.microsoft.com/en-us/documentation/articles/storage-enable-and-view-metrics/)
+- [Monitor, diagnose, and troubleshoot Microsoft Azure Storage](https://azure.microsoft.com/en-us/documentation/articles/storage-monitoring-diagnosing-troubleshooting/)
+
+#### Redis
+
+* * *
+
+###CloudBread troubleshooting
+#### App Service
+- (TODO)
+
+#### SQL Database
+- [Troubleshoot, diagnose, and prevent SQL connection errors and transient errors for SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-connectivity-issues/)
+
+#### Storage Account
+- [Monitor, diagnose, and troubleshoot Microsoft Azure Storage](https://azure.microsoft.com/en-us/documentation/articles/storage-monitoring-diagnosing-troubleshooting/)
+- [End-to-End Troubleshooting using Azure Storage Metrics and Logging, AzCopy, and Message Analyzer](https://azure.microsoft.com/en-us/documentation/articles/storage-e2e-troubleshooting/)
+
+
+#### Redis
+
+* * * 
+
+###Build CloudBread staging environment
+#### App Service
+#### SQL Database
+#### Storage Account
+#### Redis
+
+* * *
+
+###FAQ
