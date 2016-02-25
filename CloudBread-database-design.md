@@ -57,7 +57,7 @@ UpdatedAt|datetimeoffset(7)|datetimeoffset(7)|NE|(sysutcdatetime())|Last data mo
 DataFromRegion|string|nvarchar(64)|NE||Data from region - Reserved for "Cirrus" project - global data replication purpose
 DataFromRegionDT|string|datetimeoffset(7)|NE||Processed datetime - Reserved for "Cirrus" project - global data replication purpose
 
-##AdminMember
+##AdminMember table
 Column name|Logical Type|Physical Type|PK, Index, Constraint|Default Value|description
 ---|---|---|---|---|---|
 AdminMemberID|string|nvarchar(128)|PK, NC Index||Admin ID
@@ -91,7 +91,7 @@ UpdatedAt|datetimeoffset(7)|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
-##MemberItemPruchase  - Pruchase : Member : ItemList = 1:N:N
+##MemberItemPruchase table
 Column name|Logical Type|Physical SQL Type|PK, Index, Constraint|Default Value|Description
 ---|---|---|---|---|---|
 MemberItemPruchaseID|string|nvarchar(128)|PK, NC Index|(newid())|Prefer GUID
@@ -133,7 +133,7 @@ UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
-##ItemList
+##ItemList table
 Column name|Logical Type|Physical Type|PK, Index, Constraint|Default Value|Description
 ---|---|---|---|---|---|
 ItemListID|string|nvarchar(128)|PK, NC Index|(newid())|Item ID
@@ -163,7 +163,7 @@ UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
-##MemberItems
+##MemberItems table
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 MemberItemID|string|nvarchar(128)|PK, NC Index|(newid())|Member item ID
@@ -188,7 +188,7 @@ UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
-##MemberGameInfo - 1:1 with member table|||||
+##MemberGameInfo table
 Column name|logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 MemberID|string|nvarchar(256)|PK, NC Index||Member ID
@@ -222,7 +222,7 @@ UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
-##MemberGameInfoStages
+##MemberGameInfoStages table
 Column name|logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 MemberGameInfoStageID|string|nvarchar(128)|PK, NC Index|(newid())|Member Stage ID
@@ -260,7 +260,7 @@ UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
-##GiftDepository
+##GiftDepository table
 Column name|logical|Physical|PK, Index, Constraint|Default Value|Note
 ---|---|---|---|---|---|
 GiftDepositoryID|string|nvarchar(128)|PK, NC Index|(newid())|Gift Depository ID
@@ -286,7 +286,7 @@ UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|datetime|datetimeoffset(7)|NE||DataFromRegionDT
 
-##Notices
+##Notices table
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 NoticeID|string|nvarchar(128)|PK, NC Index|(newid())|Notice ID
@@ -320,7 +320,7 @@ UpdatedAt|datetimeoffset(7)|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
 
-##GameEvents
+##GameEvents table
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 GameEventID|string|nvarchar(128)|PK, NC Index|(newid())|Event ID
@@ -359,7 +359,7 @@ UpdatedAt|datetimeoffset(7)|datetimeoffset(7)||(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|||DataFromRegionDT
 
-##GameEvents
+##GameEvents table
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 GameEventID|string|nvarchar(128)|PK, NC Index|(newid())|Event ID
@@ -398,7 +398,7 @@ UpdatedAt|datetimeoffset(7)|datetimeoffset(7)||(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|||DataFromRegion
 DataFromRegionDT|string|datetimeoffset(7)|||DataFromRegionDT
 
-##Coupon
+##Coupon table
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
 ---|---|---|---|---|---|
 CouponID|string|nvarchar(128)|PK, NC Index|(newid())|Coupon ID
@@ -435,7 +435,7 @@ UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|datetime|datetimeoffset(7)|NE||DataFromRegionDT
 
-##CouponMember
+##CouponMember table
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|Note
 ---|---|---|---|---|---|
 CouponMemberID|string|nvarchar(128)|PK, NC Index|(newid())|Coupon meber ID
@@ -458,7 +458,7 @@ UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|datetime|datetimeoffset(7)|NE||DataFromRegionDT
 
-##MemberAccountBlockLog|||||
+##MemberAccountBlockLog table
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|Note
 ---|---|---|---|---|---|
 MemberAccountBlockID||nvarchar(128)|PK, NC Index|(newid())|Member account block ID
@@ -486,7 +486,7 @@ UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
 DataFromRegionDT|datetime|datetimeoffset(7)|NE||DataFromRegionDT
 
-##ServerInfo table - initial version check, server game configuration info
+##ServerInfo table
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|Note
 ---|---|---|---|---|---|
 InfoID|string|nvarchar(128)|PK, NC Index|(newid())|Server info ID
@@ -499,7 +499,7 @@ UpdatedAt|datetime|datetimeoffset(7)||(sysutcdatetime())|UpdatedAt
 DataFromRegion|string|nvarchar(64)|||DataFromRegion
 DataFromRegionDT|datetime|datetimeoffset(7)|||DataFromRegionDT
 
-##StatData table - statistic data storage
+##StatData table
 Column name|Logical|Physical|PK, Index, Constraint|Default Value|Note
 ---|---|---|---|---|---|
 StatID|string|nvarchar(50)|PK, NC Index|(newid())|Statistics ID
