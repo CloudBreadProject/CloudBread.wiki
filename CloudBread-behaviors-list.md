@@ -1,5 +1,5 @@
 ##Behavior list
-BehaviorID|Behavior Name|Actor behavior - Korean|Actor behavior - English|Note
+BehaviorID|Behavior Name|Actor behavior - English|Note|Actor behavior - Korean
 ---|---|---|---|---|
 B01|SelLoginIDDupeCheck|Login id dupe check||로그인Id 중복 체크
 B02|InsRegMember|Member registration||회원가입
