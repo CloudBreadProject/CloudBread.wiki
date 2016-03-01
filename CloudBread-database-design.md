@@ -506,7 +506,7 @@ StatID|string|nvarchar(50)|PK, NC Index|(newid())|Statistics ID
 CategoryName|string|nvarchar(256)|C Index||Statistics group name
 CountNum|int|bigint|||number data
 Fields|string|nvarchar(4000)|||field name
-Group|string|nvarchar(100)|||Group name
+Group|string|nvarchar(100)|||cohort group name
 CreatedAt|datetime|datetimeoffset(7)|NC Index|(sysutcdatetime())|CreatedAt
 UpdatedAt|datetime|datetimeoffset(7)||(sysutcdatetime())|UpdatedAt
 
