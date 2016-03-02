@@ -1,512 +1,501 @@
 
 ##Member table
-In this wiki, we will discuss about CloudBread project database table schema structure.
-
-###Brief explanatory notes
-- PK - Primary key constraint
-- NC Index - Non-clustered index
-- C Index- Clustered index
-- sCol1~10 - room for extra data purpose. Check CloudBread wiki FAQ.
-- NE - No Encryption. Admin purpose column. Check CloudBread wiki FAQ.
-
-##Member table
-Column name|Logical type|Physical Type|PK, Index, Constraint|Default Value|Note
+<sub>Column name</sub>|<sub>Logical type</sub>|<sub>Physical Type</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
-MemberID|string|nvarchar(256)|PK, NC Index||MemberID
-MemberPWD|string|nvarchar(256)|||CloudBread v2 is using external authentication provider(Facebook, Twitter, Microsoft ID, Google ID).
-EmailAddress|string|nvarchar(450)|NC Index, Unique||Email address
-EmailConfirmedYN|bool|nvarchar(40)||N|Email address confirm flag
-PhoneNumber1|string|nvarchar(50)|||Phone number1
-PhoneNumber2|string|nvarchar(50)|||Phone number1
-PINumber|string|nvarchar(100)|||SSN PI number
-Name1|string|nvarchar(100)|NC Index||Name1
-Name2|string|nvarchar(100)|||Name2
-Name3|string|nvarchar(100)|||Name3
-DOB|string|nvarchar(50)|||YYYYMMDD
-RecommenderID|string|nvarchar(256)|||Recursive - recommended MemberID
-MemberGroup|string|nvarchar(50)|||Admin page management purpose.
-LastDeviceID|string|nvarchar(128)|NC Index||Last login device ID
-LastIPaddress|string|nvarchar(128)|||Last login IP address
-LastLoginDT|datetime|nvarchar(64)|||Last login datetime
-LastLogoutDT|datetime|nvarchar(64)|||Last logout datetime
-LastMACAddress|string|nvarchar(128)|||Last login MAC address
-AccountBlockYN|bool|nvarchar(40)|||Account blocked flag
-AccountBlockEndDT|datetime|nvarchar(64)|||Account block expire date
-AnonymousYN|bool|nvarchar(40)|||Using anonymous login flag
-3rdAuthProvider|string|nvarchar(128)|||3rd party authentication provider name
-3rdAuthID|string|nvarchar(256)|NC Index||3rd party authentication ID
-3rdAuthParam|string|nvarchar(256)|||3rd party authentication related parameter
-PushNotificationID|string|nvarchar(512)|NC Index||Push registration ID
-PushNotificationProvider|string|nvarchar(256)|||Push provider
-PushNotificationGroup|string|nvarchar(256)|||Push group(tag purpose)
-sCol1|string|nvarchar(MAX)|||
-sCol2|string|nvarchar(MAX)|||
-sCol3|string|nvarchar(MAX)|||
-sCol4|string|nvarchar(MAX)|||
-sCol5|string|nvarchar(MAX)|||
-sCol6|string|nvarchar(MAX)|||
-sCol7|string|nvarchar(MAX)|||
-sCol8|string|nvarchar(MAX)|||
-sCol9|string|nvarchar(MAX)|||
-sCol10|string|nvarchar(MAX)|||
-TimeZoneID|string|nvarchar(40)|NE|Korea Standard Time|Member UTC convert purpose TimeZone. https://msdn.microsoft.com/en-us/library/gg154758.aspx
-HideYN|bool|nvarchar(1) |NE|N|Hide YN flag - admin purpose
-DeleteYN|bool|nvarchar(1)|NE|N|Delete YN flag - admin purpose - make actual deletion in monthly batch
-CreatedAt|datetimeoffset(7)|datetimeoffset(7)|C Index / NE|(sysutcdatetime())|Data created datetime
-UpdatedAt|datetimeoffset(7)|datetimeoffset(7)|NE|(sysutcdatetime())|Last data modified datetime
-DataFromRegion|string|nvarchar(64)|NE||Data from region - Reserved for "Cirrus" project - global data replication purpose
-DataFromRegionDT|string|datetimeoffset(7)|NE||Processed datetime - Reserved for "Cirrus" project - global data replication purpose
+<sub>MemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>PK, NC Index</sub>|<sub></sub>|<sub>MemberID</sub>
+<sub>MemberPWD</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub></sub>|<sub></sub>|<sub>CloudBread v2 is using external authentication provider(Facebook, Twitter, Microsoft ID, Google ID).</sub>
+<sub>EmailAddress</sub>|<sub>string</sub>|<sub>nvarchar(450)</sub>|<sub>NC Index, Unique</sub>|<sub></sub>|<sub>Email address</sub>
+<sub>EmailConfirmedYN</sub>|<sub>bool</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub>N</sub>|<sub>Email address confirm flag</sub>
+<sub>PhoneNumber1</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Phone number1</sub>
+<sub>PhoneNumber2</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Phone number1</sub>
+<sub>PINumber</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>SSN PI number</sub>
+<sub>Name1</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Name1</sub>
+<sub>Name2</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>Name2</sub>
+<sub>Name3</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>Name3</sub>
+<sub>DOB</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>YYYYMMDD</sub>
+<sub>RecommenderID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub></sub>|<sub></sub>|<sub>Recursive - recommended MemberID</sub>
+<sub>MemberGroup</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Admin page management purpose.</sub>
+<sub>LastDeviceID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Last login device ID</sub>
+<sub>LastIPaddress</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub></sub>|<sub></sub>|<sub>Last login IP address</sub>
+<sub>LastLoginDT</sub>|<sub>datetime</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>Last login datetime</sub>
+<sub>LastLogoutDT</sub>|<sub>datetime</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>Last logout datetime</sub>
+<sub>LastMACAddress</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub></sub>|<sub></sub>|<sub>Last login MAC address</sub>
+<sub>AccountBlockYN</sub>|<sub>bool</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub></sub>|<sub>Account blocked flag</sub>
+<sub>AccountBlockEndDT</sub>|<sub>datetime</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>Account block expire date</sub>
+<sub>AnonymousYN</sub>|<sub>bool</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub></sub>|<sub>Using anonymous login flag</sub>
+<sub>3rdAuthProvider</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub></sub>|<sub></sub>|<sub>3rd party authentication provider name</sub>
+<sub>3rdAuthID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>3rd party authentication ID</sub>
+<sub>3rdAuthParam</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub></sub>|<sub></sub>|<sub>3rd party authentication related parameter</sub>
+<sub>PushNotificationID</sub>|<sub>string</sub>|<sub>nvarchar(512)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Push registration ID</sub>
+<sub>PushNotificationProvider</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub></sub>|<sub></sub>|<sub>Push provider</sub>
+<sub>PushNotificationGroup</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub></sub>|<sub></sub>|<sub>Push group(tag purpose)</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>TimeZoneID</sub>|<sub>string</sub>|<sub>nvarchar(40)</sub>|<sub>NE</sub>|<sub>Korea Standard Time</sub>|<sub>Member UTC convert purpose TimeZone. https://msdn.microsoft.com/en-us/library/gg154758.aspx</sub>
+<sub>HideYN</sub>|<sub>bool</sub>|<sub>nvarchar(1) </sub>|<sub>NE</sub>|<sub>N</sub>|<sub>Hide YN flag - admin purpose</sub>
+<sub>DeleteYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>Delete YN flag - admin purpose - make actual deletion in monthly batch</sub>
+<sub>CreatedAt</sub>|<sub>datetimeoffset(7)</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index / NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>Data created datetime</sub>
+<sub>UpdatedAt</sub>|<sub>datetimeoffset(7)</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>Last data modified datetime</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>Data from region - Reserved for "Cirrus" project - global data replication purpose</sub>
+<sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>Processed datetime - Reserved for "Cirrus" project - global data replication purpose
 
 ##AdminMember table
-Column name|Logical Type|Physical Type|PK, Index, Constraint|Default Value|description
+<sub>Column name</sub>|<sub>Logical Type</sub>|<sub>Physical Type</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>description</sub>
 ---|---|---|---|---|---|
-AdminMemberID|string|nvarchar(128)|PK, NC Index||Admin ID
-AdminMemberPWD|string|nvarchar(128)|||CloudBread v2 is using external authentication provider(Facebook, Twitter, Microsoft ID, Google ID). Hash encryption
-AdminMemberEmail|string|nvarchar(128)|NC Index, Unique||Email address
-IDCreateAdminMember|string|nvarchar(128)|||ID Creator ID
-AdminGroup|string|nvarchar(40)|||Admin group : Admin, Operator, Reader
-TimeZoneID|string|nvarchar(40)||Korea Standard Time|Member UTC convert purpose TimeZone.
-PINumber|string|nvarchar(50)|||SSN PID
-Name1|string|nvarchar(50)|NC Index||Name 1
-Name2|string|nvarchar(50)|||Name 2
-Name3|string|nvarchar(50)|||Name 3
-DOB|string|nvarchar(16)|||YYYYMMDD
-LastIPaddress|string|nvarchar(32)|||Last login IP address
-LastLoginDT|datetime|nvarchar(32)|||Last login datetime
-LastLogoutDT|datetime|nvarchar(32)|||Last logout datetime
-sCol1|string|nvarchar(MAX)|||
-sCol2|string|nvarchar(MAX)|||
-sCol3|string|nvarchar(MAX)|||
-sCol4|string|nvarchar(MAX)|||
-sCol5|string|nvarchar(MAX)|||
-sCol6|string|nvarchar(MAX)|||
-sCol7|string|nvarchar(MAX)|||
-sCol8|string|nvarchar(MAX)|||
-sCol9|string|nvarchar(MAX)|||
-sCol10|string|nvarchar(MAX)|||
-DeleteYN|bool|nvarchar(1)|NE|N|DeleteYN
-HideYN|bool|nvarchar(1)|NE|N|HideYN
-CreatedAt|datetimeoffset(7)|datetimeoffset(7)|C Index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetimeoffset(7)|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>AdminMemberID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub></sub>|<sub>Admin ID</sub>
+<sub>AdminMemberPWD</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub></sub>|<sub></sub>|<sub>CloudBread v2 is using external authentication provider(Facebook, Twitter, Microsoft ID, Google ID). Hash encryption</sub>
+<sub>AdminMemberEmail</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC Index, Unique</sub>|<sub></sub>|<sub>Email address</sub>
+<sub>IDCreateAdminMember</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub></sub>|<sub></sub>|<sub>ID Creator ID</sub>
+<sub>AdminGroup</sub>|<sub>string</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub></sub>|<sub>Admin group : Admin, Operator, Reader</sub>
+<sub>TimeZoneID</sub>|<sub>string</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub>Korea Standard Time</sub>|<sub>Member UTC convert purpose TimeZone.</sub>
+<sub>PINumber</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>SSN PID</sub>
+<sub>Name1</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Name 1</sub>
+<sub>Name2</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Name 2</sub>
+<sub>Name3</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Name 3</sub>
+<sub>DOB</sub>|<sub>string</sub>|<sub>nvarchar(16)</sub>|<sub></sub>|<sub></sub>|<sub>YYYYMMDD</sub>
+<sub>LastIPaddress</sub>|<sub>string</sub>|<sub>nvarchar(32)</sub>|<sub></sub>|<sub></sub>|<sub>Last login IP address</sub>
+<sub>LastLoginDT</sub>|<sub>datetime</sub>|<sub>nvarchar(32)</sub>|<sub></sub>|<sub></sub>|<sub>Last login datetime</sub>
+<sub>LastLogoutDT</sub>|<sub>datetime</sub>|<sub>nvarchar(32)</sub>|<sub></sub>|<sub></sub>|<sub>Last logout datetime</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>DeleteYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>HideYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>CreatedAt</sub>|<sub>datetimeoffset(7)</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetimeoffset(7)</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##MemberItemPruchase table
-Column name|Logical Type|Physical SQL Type|PK, Index, Constraint|Default Value|Description
+<sub>Column name</sub>|<sub>Logical Type</sub>|<sub>Physical SQL Type</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Description</sub>
 ---|---|---|---|---|---|
-MemberItemPruchaseID|string|nvarchar(128)|PK, NC Index|(newid())|Prefer GUID
-MemberID|string|nvarchar(256)|NC Index||Logical FK
-ItemListID|string|nvarchar(128)|NC Index||Logical FK
-PurchasePrice|int64|nvarchar(50)|||Purchase price
-PurchaseQuantity|string|nvarchar(512)|||Purchase quantity
-PGinfo1|string|nvarchar(512)|||Paygate info1
-PGinfo2|string|nvarchar(512)|||Paygate info2
-PGinfo3|string|nvarchar(512)|||Paygate info3
-PGinfo4|string|nvarchar(512)|||Paygate info4
-PGinfo5|string|nvarchar(512)|||Paygate info5
-PurchaseDeviceID|string|nvarchar(128)|NC Index||Purchase device ID
-PurchaseDeviceIPAddress|string|nvarchar(64)|||purchase device IP address
-PurchaseDeviceMACAddress|string|nvarchar(128)|||Purchase device MAC address
-PurchaseDT|datetime|nvarchar(64)||(sysutcdatetime())|Purchase datetime
-PurchaseCancelYN|bool|nvarchar(40)||N|Purchase cancel flag
-PurchaseCancelDT|datetime|nvarchar(64)|||Purchase cancel datetime
-PurchaseCancelingStatus|string|nvarchar(40)|||Purchase cancel satus code 0 - OK(default) / 1 - return done  / 2  -user requested return / 3 - return process on going / you could set up your status code by yourself.
-PurchaseCancelReturnedAmount|int64|nvarchar(50)|||Purchase cancel return price
-PurchaseCancelDeviceID|string|nvarchar(128)|NC Index||Purchase cancel device ID
-PurchaseCancelDeviceIPAddress|string|nvarchar(64)|||Purchase cancel device IP address
-PurchaseCancelDeviceMACAddress|string|nvarchar(128)|||Purchase cancel device MAC address
-sCol1|string|nvarchar(max)|||
-sCol2|string|nvarchar(max)|||
-sCol3|string|nvarchar(max)|||
-sCol4|string|nvarchar(max)|||
-sCol5|string|nvarchar(max)|||
-sCol6|string|nvarchar(max)|||
-sCol7|string|nvarchar(max)|||
-sCol8|string|nvarchar(max)|||
-sCol9|string|nvarchar(max)|||
-sCol10|string|nvarchar(max)|||
-PurchaseCancelConfirmAdminMemberID|string|nvarchar(256)|NE||Purchase cancel approved admin member ID
-HideYN|bool|nvarchar(1)|NE|N|HideYN
-DeleteYN|bool|nvarchar(1)|NE|N|DeleteYN
-CreatedAt|datetime|datetimeoffset(7)|C Index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>MemberItemPruchaseID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Prefer GUID</sub>
+<sub>MemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Logical FK</sub>
+<sub>ItemListID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Logical FK</sub>
+<sub>PurchasePrice</sub>|<sub>int64</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Purchase price</sub>
+<sub>PurchaseQuantity</sub>|<sub>string</sub>|<sub>nvarchar(512)</sub>|<sub></sub>|<sub></sub>|<sub>Purchase quantity</sub>
+<sub>PGinfo1</sub>|<sub>string</sub>|<sub>nvarchar(512)</sub>|<sub></sub>|<sub></sub>|<sub>Paygate info1</sub>
+<sub>PGinfo2</sub>|<sub>string</sub>|<sub>nvarchar(512)</sub>|<sub></sub>|<sub></sub>|<sub>Paygate info2</sub>
+<sub>PGinfo3</sub>|<sub>string</sub>|<sub>nvarchar(512)</sub>|<sub></sub>|<sub></sub>|<sub>Paygate info3</sub>
+<sub>PGinfo4</sub>|<sub>string</sub>|<sub>nvarchar(512)</sub>|<sub></sub>|<sub></sub>|<sub>Paygate info4</sub>
+<sub>PGinfo5</sub>|<sub>string</sub>|<sub>nvarchar(512)</sub>|<sub></sub>|<sub></sub>|<sub>Paygate info5</sub>
+<sub>PurchaseDeviceID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Purchase device ID</sub>
+<sub>PurchaseDeviceIPAddress</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>purchase device IP address</sub>
+<sub>PurchaseDeviceMACAddress</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub></sub>|<sub></sub>|<sub>Purchase device MAC address</sub>
+<sub>PurchaseDT</sub>|<sub>datetime</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub>(sysutcdatetime())</sub>|<sub>Purchase datetime</sub>
+<sub>PurchaseCancelYN</sub>|<sub>bool</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub>N</sub>|<sub>Purchase cancel flag</sub>
+<sub>PurchaseCancelDT</sub>|<sub>datetime</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>Purchase cancel datetime</sub>
+<sub>PurchaseCancelingStatus</sub>|<sub>string</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub></sub>|<sub>Purchase cancel satus code 0 - OK(default) / 1 - return done  / 2  -user requested return / 3 - return process on going / you could set up your status code by yourself.</sub>
+<sub>PurchaseCancelReturnedAmount</sub>|<sub>int64</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Purchase cancel return price</sub>
+<sub>PurchaseCancelDeviceID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Purchase cancel device ID</sub>
+<sub>PurchaseCancelDeviceIPAddress</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>Purchase cancel device IP address</sub>
+<sub>PurchaseCancelDeviceMACAddress</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub></sub>|<sub></sub>|<sub>Purchase cancel device MAC address</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>PurchaseCancelConfirmAdminMemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>NE</sub>|<sub></sub>|<sub>Purchase cancel approved admin member ID</sub>
+<sub>HideYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##ItemList table
-Column name|Logical Type|Physical Type|PK, Index, Constraint|Default Value|Description
+<sub>Column name</sub>|<sub>Logical Type</sub>|<sub>Physical Type</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Description</sub>
 ---|---|---|---|---|---|
-ItemListID|string|nvarchar(128)|PK, NC Index|(newid())|Item ID
-ItemName|string|nvarchar(12)|NC Index, Unique||Item name
-ItemDescription|string|nvarchar(4000)|||Item description
-ItemPrice|int64|nvarchar(50)|||Item price
-ItemSellPrice|int64|nvarchar(50)|||Item sell price
-ItemCategory1|string|nvarchar(100)|NC Index||Item category 1
-ItemCategory2|string|nvarchar(100)|NC Index||Item category 2
-ItemCategory3|string|nvarchar(100)|NC Index||Item category 3
-sCol1|string|nvarchar(max)|||
-sCol2|string|nvarchar(max)|||
-sCol3|string|nvarchar(max)|||
-sCol4|string|nvarchar(max)|||
-sCol5|string|nvarchar(max)|||
-sCol6|string|nvarchar(max)|||
-sCol7|string|nvarchar(max)|||
-sCol8|string|nvarchar(max)|||
-sCol9|string|nvarchar(max)|||
-sCol10|string|nvarchar(max)|||
-IteamCreateAdminID|string|nvarchar(128)|NE||Item created admin member ID
-IteamUpdateAdminID|string|nvarchar(128)|NE||Item last modified admin member ID
-HideYN|bool|nvarchar(1)|NE|N|HideYN
-DeleteYN|bool|nvarchar(1)|NE|N|DeleteYN
-CreatedAt|datetime|datetimeoffset(7)|C Index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>ItemListID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Item ID</sub>
+<sub>ItemName</sub>|<sub>string</sub>|<sub>nvarchar(12)</sub>|<sub>NC Index, Unique</sub>|<sub></sub>|<sub>Item name</sub>
+<sub>ItemDescription</sub>|<sub>string</sub>|<sub>nvarchar(4000)</sub>|<sub></sub>|<sub></sub>|<sub>Item description</sub>
+<sub>ItemPrice</sub>|<sub>int64</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Item price</sub>
+<sub>ItemSellPrice</sub>|<sub>int64</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Item sell price</sub>
+<sub>ItemCategory1</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Item category 1</sub>
+<sub>ItemCategory2</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Item category 2</sub>
+<sub>ItemCategory3</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Item category 3</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>IteamCreateAdminID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NE</sub>|<sub></sub>|<sub>Item created admin member ID</sub>
+<sub>IteamUpdateAdminID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NE</sub>|<sub></sub>|<sub>Item last modified admin member ID</sub>
+<sub>HideYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##MemberItems table
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
+<sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
-MemberItemID|string|nvarchar(128)|PK, NC Index|(newid())|Member item ID
-MemberID|string|nvarchar(256)|NC Index||Member ID - FK
-ItemListID|string|nvarchar(128)|NC Index||Item ID - FK
-ItemCount|bigint|nvarchar(40)|||Item count number
-ItemStatus|string|nvarchar(50)|||Item stats (damaged or something - check multiple item YN)
-sCol1|string|nvarchar(max)|||
-sCol2|string|nvarchar(max)|||
-sCol3|string|nvarchar(max)|||
-sCol4|string|nvarchar(max)|||
-sCol5|string|nvarchar(max)|||
-sCol6|string|nvarchar(max)|||
-sCol7|string|nvarchar(max)|||
-sCol8|string|nvarchar(max)|||
-sCol9|string|nvarchar(max)|||
-sCol10|string|nvarchar(max)|||
-HideYN|bool|nvarchar(1)|NE|N|HideYN
-DeleteYN|bool|nvarchar(1)|NE|N|DeleteYN
-CreatedAt|datetime|datetimeoffset(7)|C Index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>MemberItemID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Member item ID</sub>
+<sub>MemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Member ID - FK</sub>
+<sub>ItemListID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Item ID - FK</sub>
+<sub>ItemCount</sub>|<sub>bigint</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub></sub>|<sub>Item count number</sub>
+<sub>ItemStatus</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Item stats (damaged or something - check multiple item YN)</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>HideYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##MemberGameInfo table
-Column name|logical|Physical|PK, Index, Constraint|Default Value|note
+<sub>Column name</sub>|<sub>logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
-MemberID|string|nvarchar(256)|PK, NC Index||Member ID
-Level|int|nvarchar(40)|||Game level
-Exps|int64|nvarchar(50)|||Exp point. Level up measure point for level up, save at client side.(level2 = exp 300 / level3 - exp 500) Everytime getting exp point, compare level up measure point at client side.
-Points|int64|nvarchar(50)|||Game point data - used for leader board and redis rank service
-UserSTAT1|string|nvarchar(max)|||Save members various game status 1
-UserSTAT2|string|nvarchar(max)|||Save members various game status 2
-UserSTAT3|string|nvarchar(max)|||Save members various game status 3
-UserSTAT4|string|nvarchar(max)|||Save members various game status 4
-UserSTAT5|string|nvarchar(max)|||Save members various game status 5
-UserSTAT6|string|nvarchar(max)|||Save members various game status 6
-UserSTAT7|string|nvarchar(max)|||Save members various game status 7
-UserSTAT8|string|nvarchar(max)|||Save members various game status 8
-UserSTAT8|string|nvarchar(max)|||Save members various game status 9
-UserSTAT10|string|nvarchar(max)|||Save members various game status 10
-sCol1|string|nvarchar(max)|||
-sCol2|string|nvarchar(max)|||
-sCol3|string|nvarchar(max)|||
-sCol4|string|nvarchar(max)|||
-sCol5|string|nvarchar(max)|||
-sCol6|string|nvarchar(max)|||
-sCol7|string|nvarchar(max)|||
-sCol8|string|nvarchar(max)|||
-sCol9|string|nvarchar(max)|||
-sCol10|string|nvarchar(max)|||
-HideYN|bool|nvarchar(1)|NE|N|HideYN
-DeleteYN|bool|nvarchar(1)|NE|N|DeleteYN
-CreatedAt|datetime|datetimeoffset(7)|C Index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>MemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>PK, NC Index</sub>|<sub></sub>|<sub>Member ID</sub>
+<sub>Level</sub>|<sub>int</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub></sub>|<sub>Game level</sub>
+<sub>Exps</sub>|<sub>int64</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Exp point. Level up measure point for level up, save at client side.(level2 = exp 300 / level3 - exp 500) Everytime getting exp point, compare level up measure point at client side.</sub>
+<sub>Points</sub>|<sub>int64</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Game point data - used for leader board and redis rank service</sub>
+<sub>UserSTAT1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Save members various game status 1</sub>
+<sub>UserSTAT2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Save members various game status 2</sub>
+<sub>UserSTAT3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Save members various game status 3</sub>
+<sub>UserSTAT4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Save members various game status 4</sub>
+<sub>UserSTAT5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Save members various game status 5</sub>
+<sub>UserSTAT6</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Save members various game status 6</sub>
+<sub>UserSTAT7</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Save members various game status 7</sub>
+<sub>UserSTAT8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Save members various game status 8</sub>
+<sub>UserSTAT8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Save members various game status 9</sub>
+<sub>UserSTAT10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Save members various game status 10</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>HideYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##MemberGameInfoStages table
-Column name|logical|Physical|PK, Index, Constraint|Default Value|note
+<sub>Column name</sub>|<sub>logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
-MemberGameInfoStageID|string|nvarchar(128)|PK, NC Index|(newid())|Member Stage ID
-MemberID|string|nvarchar(256)|NC Index||Member ID - FK
-StageName|string|nvarchar(100)|||Stage Name
-StageStatus|string|nvarchar(40)|||Satge status. You can set this data by yourself to indentify the status.
-Category1|string|nvarchar(80)|||Stage category 1
-Category2|string|nvarchar(80)|||Stage category 2
-Category3|string|nvarchar(80)|||Stage category 3
-Mission1|string|nvarchar(80)|||Stage mession or mission result 1
-Mission2|string|nvarchar(80)|||Stage mession or mission result 2
-Mission3|string|nvarchar(80)|||Stage mession or mission result 3
-Mission4|string|nvarchar(80)|||Stage mession or mission result 4
-Mission5|string|nvarchar(80)|||Stage mession or mission result 5
-Points|int|nvarchar(50)|||Stage point
-StageStat1|string|nvarchar(max)|||Stage status 1
-StageStat2|string|nvarchar(max)|||Stage status 2
-StageStat3|string|nvarchar(max)|||Stage status 3
-StageStat4|string|nvarchar(max)|||Stage status 4
-StageStat5|string|nvarchar(max)|||Stage status 5
-sCol1|string|nvarchar(max)|||
-sCol2|string|nvarchar(max)|||
-sCol3|string|nvarchar(max)|||
-sCol4|string|nvarchar(max)|||
-sCol5|string|nvarchar(max)|||
-sCol6|string|nvarchar(max)|||
-sCol7|string|nvarchar(max)|||
-sCol8|string|nvarchar(max)|||
-sCol9|string|nvarchar(max)|||
-sCol10|string|nvarchar(max)|||
-HideYN|bool|nvarchar(1)|NE|N|HideYN
-DeleteYN|bool|nvarchar(1)|NE|N|DeleteYN
-CreatedAt|datetime|datetimeoffset(7)|C Index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>MemberGameInfoStageID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Member Stage ID</sub>
+<sub>MemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Member ID - FK</sub>
+<sub>StageName</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>Stage Name</sub>
+<sub>StageStatus</sub>|<sub>string</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub></sub>|<sub>Satge status. You can set this data by yourself to indentify the status.</sub>
+<sub>Category1</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Stage category 1</sub>
+<sub>Category2</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Stage category 2</sub>
+<sub>Category3</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Stage category 3</sub>
+<sub>Mission1</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Stage mession or mission result 1</sub>
+<sub>Mission2</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Stage mession or mission result 2</sub>
+<sub>Mission3</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Stage mession or mission result 3</sub>
+<sub>Mission4</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Stage mession or mission result 4</sub>
+<sub>Mission5</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Stage mession or mission result 5</sub>
+<sub>Points</sub>|<sub>int</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Stage point</sub>
+<sub>StageStat1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Stage status 1</sub>
+<sub>StageStat2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Stage status 2</sub>
+<sub>StageStat3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Stage status 3</sub>
+<sub>StageStat4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Stage status 4</sub>
+<sub>StageStat5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub>Stage status 5</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>HideYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##GiftDepository table
-Column name|logical|Physical|PK, Index, Constraint|Default Value|Note
+<sub>Column name</sub>|<sub>logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
-GiftDepositoryID|string|nvarchar(128)|PK, NC Index|(newid())|Gift Depository ID
-ItemListID|string|nvarchar(128)|NC Index||Item ID - FK
-ItemCount|bigint|nvarchar(40)|||item count number
-FromMemberID|string|nvarchar(256)|NC Index||From member ID - FK
-ToMemberID|string|nvarchar(256)|NC Index||Send to member ID - FK
-sCol1|string|nvarchar(max)|||
-sCol2|string|nvarchar(max)|||
-sCol3|string|nvarchar(max)|||
-sCol4|string|nvarchar(max)|||
-sCol5|string|nvarchar(max)|||
-sCol6|string|nvarchar(max)|||
-sCol7|string|nvarchar(max)|||
-sCol8|string|nvarchar(max)|||
-sCol9|string|nvarchar(max)|||
-sCol10|string|nvarchar(max)|||
-SentMemberYN|bool|nvarchar(40)|NE|N|Gift sented to friend YN flag
-HideYN|bool|nvarchar(1)|NE|N|HideYN
-DeleteYN|bool|nvarchar(1)|NE|N|DeleteYN
-CreatedAt|datetime|datetimeoffset(7)|C Index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|datetime|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>GiftDepositoryID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Gift Depository ID</sub>
+<sub>ItemListID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Item ID - FK</sub>
+<sub>ItemCount</sub>|<sub>bigint</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub></sub>|<sub>item count number</sub>
+<sub>FromMemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>From member ID - FK</sub>
+<sub>ToMemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>NC Index</sub>|<sub></sub>|<sub>Send to member ID - FK</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>SentMemberYN</sub>|<sub>bool</sub>|<sub>nvarchar(40)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>Gift sented to friend YN flag</sub>
+<sub>HideYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##Notices table
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
+<sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
-NoticeID|string|nvarchar(128)|PK, NC Index|(newid())|Notice ID
-NoticeCategory1|string|nvarchar(50)|||Notice Category 1 - Popup notice, System maintenance notice, General notice and etc. - you can set it by yourself.
-NoticeCategory2|string|nvarchar(50)|||Notice Category 2
-NoticeCategory3|string|nvarchar(50)|||Notice Category 3
-TargetGroup|string|nvarchar(50)|||Admin created group for notice target
-TargetOS|string|nvarchar(50)|||Target OS. Android or iOS …
-TargetDevice|string|nvarchar(80)|||Target Device. Galaxy or …
-NoticeImageLink|string|nvarchar(512)|||Notice image link. Upload image on Blob strorage with Azure Storage Explorer and then set the link(optional use - CDN endpoint)
-Title|string|nvarchar(100)|||Notice title
-Content|string|nvarchar(4000)|||Notice content and image links
-sCol1|string|nvarchar(max)|||
-sCol2|string|nvarchar(max)|||
-sCol3|string|nvarchar(max)|||
-sCol4|string|nvarchar(max)|||
-sCol5|string|nvarchar(max)|||
-sCol6|string|nvarchar(max)|||
-sCol7|string|nvarchar(max)|||
-sCol8|string|nvarchar(max)|||
-sCol9|string|nvarchar(max)|||
-sCol10|string|nvarchar(max)|||
-NoticeDurationFrom|datetime|datetimeoffset(7)|NE||No encryption / Notice start datetime. It's used for where condition of procedure.
-NoticeDurationTo|datetime|datetimeoffset(7)|NE||NE / Notice end datetime. It's used for where condition of procedure.
-OrderNumber|int|int|NE|0|No encryption. Notice order number. Used by procedure order by clause.
-CreateAdminID|string|nvarchar(128)|NC Index, NE||Create admin member ID
-HideYN|Bool|nvarchar(1)|NE|N|HideYN
-DeleteYN|Bool|nvarchar(1)|NE|N|DeleteYN
-CreatedAt|datetimeoffset(7)|datetimeoffset(7)|C Index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetimeoffset(7)|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|string|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>NoticeID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Notice ID</sub>
+<sub>NoticeCategory1</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Notice Category 1 - Popup notice, System maintenance notice, General notice and etc. - you can set it by yourself.</sub>
+<sub>NoticeCategory2</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Notice Category 2</sub>
+<sub>NoticeCategory3</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Notice Category 3</sub>
+<sub>TargetGroup</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Admin created group for notice target</sub>
+<sub>TargetOS</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Target OS. Android or iOS …</sub>
+<sub>TargetDevice</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Target Device. Galaxy or …</sub>
+<sub>NoticeImageLink</sub>|<sub>string</sub>|<sub>nvarchar(512)</sub>|<sub></sub>|<sub></sub>|<sub>Notice image link. Upload image on Blob strorage with Azure Storage Explorer and then set the link(optional use - CDN endpoint)</sub>
+<sub>Title</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>Notice title</sub>
+<sub>Content</sub>|<sub>string</sub>|<sub>nvarchar(4000)</sub>|<sub></sub>|<sub></sub>|<sub>Notice content and image links</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>NoticeDurationFrom</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>No encryption / Notice start datetime. It's used for where condition of procedure.</sub>
+<sub>NoticeDurationTo</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>NE / Notice end datetime. It's used for where condition of procedure.</sub>
+<sub>OrderNumber</sub>|<sub>int</sub>|<sub>int</sub>|<sub>NE</sub>|<sub>0</sub>|<sub>No encryption. Notice order number. Used by procedure order by clause.</sub>
+<sub>CreateAdminID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC Index, NE</sub>|<sub></sub>|<sub>Create admin member ID</sub>
+<sub>HideYN</sub>|<sub>Bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>Bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>CreatedAt</sub>|<sub>datetimeoffset(7)</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetimeoffset(7)</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##GameEvents table
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
+<sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
-GameEventID|string|nvarchar(128)|PK, NC Index|(newid())|Event ID
-eventCategory1|string|nvarchar(50)|||Event Category 1 - You can set by yourself.
-eventCategory2|string|nvarchar(50)|||Event Category 2
-eventCategory3|string|nvarchar(50)|||Event Category 3
-ItemListID|string|nvarchar(128)|NC index||item ID - FK
-ItemListName|string|nvarchar(100)|||Item came
-ItemListDescription|string|nvarchar(4000)|||Item description
-ItemCount|string|nvarchar(50)|||Item count number
-ItemStatus|string|nvarchar(50)|||Item status
-TargetGroup|string|nvarchar(50)|||Target group made by admin member
-TargetOS|string|nvarchar(40)|||Target OS - iOS, Android…
-TargetDevice|string|nvarchar(80)|||Target device - Galaxy …
-EventImageLink|string|nvarchar(512)|||Event image link. Upload image on Blob strorage with Azure Storage Explorer and then set the link(optional use - CDN endpoint)
-Title|string|nvarchar(100)|||Event title
-Content|string|nvarchar(4000)|||Event contents
-sCol1|string|nvarchar(max)|||
-sCol2|string|nvarchar(max)|||
-sCol3|string|nvarchar(max)|||
-sCol4|string|nvarchar(max)|||
-sCol5|string|nvarchar(max)|||
-sCol6|string|nvarchar(max)|||
-sCol7|string|nvarchar(max)|||
-sCol8|string|nvarchar(max)|||
-sCol9|string|nvarchar(max)|||
-sCol10|string|nvarchar(max)|||
-CreateAdminID|string|nvarchar(128)|NE||Create admin member ID
-HideYN|string|nvarchar(1)|NE|N|HideYN
-DeleteYN|string|nvarchar(1)|NE|N|DeleteYN
-OrderNumber|string|int|NE|0|No encryption. Notice order number. Used by procedure order by clause.
-EventDurationFrom|datetime|datetimeoffset(7)|NC index - Between||No encryption - event start datetime
-EventDurationTo|datetime|datetimeoffset(7)|NC index - Between||No encryption - event end datetime
-CreatedAt|datetimeoffset(7)|datetimeoffset(7)|C index|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetimeoffset(7)|datetimeoffset(7)||(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|||DataFromRegion
-DataFromRegionDT|string|datetimeoffset(7)|||DataFromRegionDT
+<sub>GameEventID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Event ID</sub>
+<sub>eventCategory1</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Event Category 1 - You can set by yourself.</sub>
+<sub>eventCategory2</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Event Category 2</sub>
+<sub>eventCategory3</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Event Category 3</sub>
+<sub>ItemListID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC index</sub>|<sub></sub>|<sub>item ID - FK</sub>
+<sub>ItemListName</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>Item came</sub>
+<sub>ItemListDescription</sub>|<sub>string</sub>|<sub>nvarchar(4000)</sub>|<sub></sub>|<sub></sub>|<sub>Item description</sub>
+<sub>ItemCount</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Item count number</sub>
+<sub>ItemStatus</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Item status</sub>
+<sub>TargetGroup</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Target group made by admin member</sub>
+<sub>TargetOS</sub>|<sub>string</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub></sub>|<sub>Target OS - iOS, Android…</sub>
+<sub>TargetDevice</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Target device - Galaxy …</sub>
+<sub>EventImageLink</sub>|<sub>string</sub>|<sub>nvarchar(512)</sub>|<sub></sub>|<sub></sub>|<sub>Event image link. Upload image on Blob strorage with Azure Storage Explorer and then set the link(optional use - CDN endpoint)</sub>
+<sub>Title</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>Event title</sub>
+<sub>Content</sub>|<sub>string</sub>|<sub>nvarchar(4000)</sub>|<sub></sub>|<sub></sub>|<sub>Event contents</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>CreateAdminID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NE</sub>|<sub></sub>|<sub>Create admin member ID</sub>
+<sub>HideYN</sub>|<sub>string</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>string</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>OrderNumber</sub>|<sub>string</sub>|<sub>int</sub>|<sub>NE</sub>|<sub>0</sub>|<sub>No encryption. Notice order number. Used by procedure order by clause.</sub>
+<sub>EventDurationFrom</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NC index - Between</sub>|<sub></sub>|<sub>No encryption - event start datetime</sub>
+<sub>EventDurationTo</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NC index - Between</sub>|<sub></sub>|<sub>No encryption - event end datetime</sub>
+<sub>CreatedAt</sub>|<sub>datetimeoffset(7)</sub>|<sub>datetimeoffset(7)</sub>|<sub>C index</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetimeoffset(7)</sub>|<sub>datetimeoffset(7)</sub>|<sub></sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##GameEvents table
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
+<sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
-GameEventID|string|nvarchar(128)|PK, NC Index|(newid())|Event ID
-eventCategory1|string|nvarchar(50)|||Event Category 1 - You can set by yourself.
-eventCategory2|string|nvarchar(50)|||Event Category 2
-eventCategory3|string|nvarchar(50)|||Event Category 3
-ItemListID|string|nvarchar(128)|NC index||item ID - FK
-ItemListName|string|nvarchar(100)|||Item came
-ItemListDescription|string|nvarchar(4000)|||Item description
-ItemCount|string|nvarchar(50)|||Item count number
-ItemStatus|string|nvarchar(50)|||Item status
-TargetGroup|string|nvarchar(50)|||Target group made by admin member
-TargetOS|string|nvarchar(40)|||Target OS - iOS, Android…
-TargetDevice|string|nvarchar(80)|||Target device - Galaxy …
-EventImageLink|string|nvarchar(512)|||Event image link. Upload image on Blob strorage with Azure Storage Explorer and then set the link(optional use - CDN endpoint)
-Title|string|nvarchar(100)|||Event title
-Content|string|nvarchar(4000)|||Event contents
-sCol1|string|nvarchar(max)|||
-sCol2|string|nvarchar(max)|||
-sCol3|string|nvarchar(max)|||
-sCol4|string|nvarchar(max)|||
-sCol5|string|nvarchar(max)|||
-sCol6|string|nvarchar(max)|||
-sCol7|string|nvarchar(max)|||
-sCol8|string|nvarchar(max)|||
-sCol9|string|nvarchar(max)|||
-sCol10|string|nvarchar(max)|||
-CreateAdminID|string|nvarchar(128)|NE||Create admin member ID
-HideYN|string|nvarchar(1)|NE|N|HideYN
-DeleteYN|string|nvarchar(1)|NE|N|DeleteYN
-OrderNumber|string|int|NE|0|No encryption. Notice order number. Used by procedure order by clause.
-EventDurationFrom|datetime|datetimeoffset(7)|NC index - Between||No encryption - event start datetime
-EventDurationTo|datetime|datetimeoffset(7)|NC index - Between||No encryption - event end datetime
-CreatedAt|datetimeoffset(7)|datetimeoffset(7)|C index|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetimeoffset(7)|datetimeoffset(7)||(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|||DataFromRegion
-DataFromRegionDT|string|datetimeoffset(7)|||DataFromRegionDT
+<sub>GameEventID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Event ID</sub>
+<sub>eventCategory1</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Event Category 1 - You can set by yourself.</sub>
+<sub>eventCategory2</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Event Category 2</sub>
+<sub>eventCategory3</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Event Category 3</sub>
+<sub>ItemListID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC index</sub>|<sub></sub>|<sub>item ID - FK</sub>
+<sub>ItemListName</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>Item came</sub>
+<sub>ItemListDescription</sub>|<sub>string</sub>|<sub>nvarchar(4000)</sub>|<sub></sub>|<sub></sub>|<sub>Item description</sub>
+<sub>ItemCount</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Item count number</sub>
+<sub>ItemStatus</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Item status</sub>
+<sub>TargetGroup</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Target group made by admin member</sub>
+<sub>TargetOS</sub>|<sub>string</sub>|<sub>nvarchar(40)</sub>|<sub></sub>|<sub></sub>|<sub>Target OS - iOS, Android…</sub>
+<sub>TargetDevice</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Target device - Galaxy …</sub>
+<sub>EventImageLink</sub>|<sub>string</sub>|<sub>nvarchar(512)</sub>|<sub></sub>|<sub></sub>|<sub>Event image link. Upload image on Blob strorage with Azure Storage Explorer and then set the link(optional use - CDN endpoint)</sub>
+<sub>Title</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>Event title</sub>
+<sub>Content</sub>|<sub>string</sub>|<sub>nvarchar(4000)</sub>|<sub></sub>|<sub></sub>|<sub>Event contents</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>CreateAdminID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NE</sub>|<sub></sub>|<sub>Create admin member ID</sub>
+<sub>HideYN</sub>|<sub>string</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>string</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>OrderNumber</sub>|<sub>string</sub>|<sub>int</sub>|<sub>NE</sub>|<sub>0</sub>|<sub>No encryption. Notice order number. Used by procedure order by clause.</sub>
+<sub>EventDurationFrom</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NC index - Between</sub>|<sub></sub>|<sub>No encryption - event start datetime</sub>
+<sub>EventDurationTo</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NC index - Between</sub>|<sub></sub>|<sub>No encryption - event end datetime</sub>
+<sub>CreatedAt</sub>|<sub>datetimeoffset(7)</sub>|<sub>datetimeoffset(7)</sub>|<sub>C index</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetimeoffset(7)</sub>|<sub>datetimeoffset(7)</sub>|<sub></sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##Coupon table
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|note
+<sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
-CouponID|string|nvarchar(128)|PK, NC Index|(newid())|Coupon ID
-CouponCategory1|string|nvarchar(50)|||Coupon Category 1 - You can set by yourself.
-CouponCategory2|string|nvarchar(50)|||Coupon Category 2
-CouponCategory3|string|nvarchar(50)|||Coupon Category 3
-ItemListID|string|nvarchar(128)|NC index||Item ID - FK
-ItemCount|string|nvarchar(50)|||Item count number
-ItemStatus|string|nvarchar(50)|||Item status
-TargetGroup|string|nvarchar(50)|||Admin create target group
-TargetOS|string|nvarchar(50)|||Target OS - Android, iOS…
-TargetDevice|string|nvarchar(80)|||Target device - Galaxy …
-Title|string|nvarchar(100)|||Coupon title
-Content|string|nvarchar(4000)|||Coupon content
-sCol1|string|nvarchar(MAX)|||
-sCol2|string|nvarchar(MAX)|||
-sCol3|string|nvarchar(MAX)|||
-sCol4|string|nvarchar(MAX)|||
-sCol5|string|nvarchar(MAX)|||
-sCol6|string|nvarchar(MAX)|||
-sCol7|string|nvarchar(MAX)|||
-sCol8|string|nvarchar(MAX)|||
-sCol9|string|nvarchar(MAX)|||
-sCol10|string|nvarchar(max)|||
-CouponDurationFrom|datetime|datetimeoffset(7)|NC Index, NE - Between||No encryption - coupon start datetime
-CouponDurationTo|datetime|datetimeoffset(7)|NC Index, NE - Between||No encryption - coupon end datetime
-OrderNumber|int|int|NE|0|No encryption. Notice order number. Used by procedure order by clause.
-DupeYN|bool|nvarchar(1)|NE|N|No Encryption. Not just for one member but also, resusable for everone.  Duplication YN flag. For the onetime usage, set it N or multiple use by other member set it Y
-CreateAdminID|string|nvarchar(128)|NE||Create admin ID
-HideYN|bool|nvarchar(1)|NE|N|HideYN
-DeleteYN|bool|nvarchar(1)|NE|N|DeleteYN
-CreatedAt|datetime|datetimeoffset(7)|C Index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|datetime|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>CouponID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Coupon ID</sub>
+<sub>CouponCategory1</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Coupon Category 1 - You can set by yourself.</sub>
+<sub>CouponCategory2</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Coupon Category 2</sub>
+<sub>CouponCategory3</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Coupon Category 3</sub>
+<sub>ItemListID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC index</sub>|<sub></sub>|<sub>Item ID - FK</sub>
+<sub>ItemCount</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Item count number</sub>
+<sub>ItemStatus</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Item status</sub>
+<sub>TargetGroup</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Admin create target group</sub>
+<sub>TargetOS</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Target OS - Android, iOS…</sub>
+<sub>TargetDevice</sub>|<sub>string</sub>|<sub>nvarchar(80)</sub>|<sub></sub>|<sub></sub>|<sub>Target device - Galaxy …</sub>
+<sub>Title</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>Coupon title</sub>
+<sub>Content</sub>|<sub>string</sub>|<sub>nvarchar(4000)</sub>|<sub></sub>|<sub></sub>|<sub>Coupon content</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(max)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>CouponDurationFrom</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NC Index, NE - Between</sub>|<sub></sub>|<sub>No encryption - coupon start datetime</sub>
+<sub>CouponDurationTo</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NC Index, NE - Between</sub>|<sub></sub>|<sub>No encryption - coupon end datetime</sub>
+<sub>OrderNumber</sub>|<sub>int</sub>|<sub>int</sub>|<sub>NE</sub>|<sub>0</sub>|<sub>No encryption. Notice order number. Used by procedure order by clause.</sub>
+<sub>DupeYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>No Encryption. Not just for one member but also, resusable for everone.  Duplication YN flag. For the onetime usage, set it N or multiple use by other member set it Y</sub>
+<sub>CreateAdminID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NE</sub>|<sub></sub>|<sub>Create admin ID</sub>
+<sub>HideYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>bool</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##CouponMember table
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|Note
+<sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
-CouponMemberID|string|nvarchar(128)|PK, NC Index|(newid())|Coupon meber ID
-CouponID|string|nvarchar(128)|NC index||Coupon ID - FK
-MemberID|string|nvarchar(256)|NC index||Member ID - FK
-sCol1|string|nvarchar(MAX)|||
-sCol2|string|nvarchar(MAX)|||
-sCol3|string|nvarchar(MAX)|||
-sCol4|string|nvarchar(MAX)|||
-sCol5|string|nvarchar(MAX)|||
-sCol6|string|nvarchar(MAX)|||
-sCol7|string|nvarchar(MAX)|||
-sCol8|string|nvarchar(MAX)|||
-sCol9|string|nvarchar(MAX)|||
-sCol10|string|nvarchar(MAX)|||
-HideYN|string|nvarchar(1)|NE|N|HideYN
-DeleteYN|string|nvarchar(1)|NE|N|DeleteYN
-CreatedAt|datetime|datetimeoffset(7)|C Index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|datetime|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>CouponMemberID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Coupon meber ID</sub>
+<sub>CouponID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>NC index</sub>|<sub></sub>|<sub>Coupon ID - FK</sub>
+<sub>MemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>NC index</sub>|<sub></sub>|<sub>Member ID - FK</sub>
+<sub>sCol1</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub>string</sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>HideYN</sub>|<sub>string</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub>string</sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##MemberAccountBlockLog table
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|Note
+<sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
-MemberAccountBlockID||nvarchar(128)|PK, NC Index|(newid())|Member account block ID
-MemberID||nvarchar(256)|NC index||Member ID - FK
-MemberAccountBlockReasonCategory1||nvarchar(50)|||Block reason 1 - abusing or insulting ..
-MemberAccountBlockReasonCategory2||nvarchar(50)|||Block reason 2
-MemberAccountBlockReasonCategory3||nvarchar(50)|||Block reason 3
-MemberAccountBlockReason ||nvarchar(1000)|||Account block reason
-MemberAccountBlockProcess||nvarchar(50)|||Accunt block process - starting block, block released, un block …
-sCol1||nvarchar(MAX)|||
-sCol2||nvarchar(MAX)|||
-sCol3||nvarchar(MAX)|||
-sCol4||nvarchar(MAX)|||
-sCol5||nvarchar(MAX)|||
-sCol6||nvarchar(MAX)|||
-sCol7||nvarchar(MAX)|||
-sCol8||nvarchar(MAX)|||
-sCol9||nvarchar(MAX)|||
-sCol10||nvarchar(MAX)|||
-CreateAdminID||nvarchar(128)|NC index, NE||Create admin member ID
-HideYN||nvarchar(1)|NE|N|HideYN
-DeleteYN||nvarchar(1)|NE|N|DeleteYN
-CreatedAt|datetime|datetimeoffset(7)|c index, NE|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)|NE|(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|NE||DataFromRegion
-DataFromRegionDT|datetime|datetimeoffset(7)|NE||DataFromRegionDT
+<sub>MemberAccountBlockID</sub>|<sub></sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Member account block ID</sub>
+<sub>MemberID</sub>|<sub></sub>|<sub>nvarchar(256)</sub>|<sub>NC index</sub>|<sub></sub>|<sub>Member ID - FK</sub>
+<sub>MemberAccountBlockReasonCategory1</sub>|<sub></sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Block reason 1 - abusing or insulting ..</sub>
+<sub>MemberAccountBlockReasonCategory2</sub>|<sub></sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Block reason 2</sub>
+<sub>MemberAccountBlockReasonCategory3</sub>|<sub></sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Block reason 3</sub>
+<sub>MemberAccountBlockReason </sub>|<sub></sub>|<sub>nvarchar(1000)</sub>|<sub></sub>|<sub></sub>|<sub>Account block reason</sub>
+<sub>MemberAccountBlockProcess</sub>|<sub></sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Accunt block process - starting block, block released, un block …</sub>
+<sub>sCol1</sub>|<sub></sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol2</sub>|<sub></sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol3</sub>|<sub></sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol4</sub>|<sub></sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol5</sub>|<sub></sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol6</sub>|<sub></sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol7</sub>|<sub></sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol8</sub>|<sub></sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol9</sub>|<sub></sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>sCol10</sub>|<sub></sub>|<sub>nvarchar(MAX)</sub>|<sub></sub>|<sub></sub>|<sub></sub>
+<sub>CreateAdminID</sub>|<sub></sub>|<sub>nvarchar(128)</sub>|<sub>NC index, NE</sub>|<sub></sub>|<sub>Create admin member ID</sub>
+<sub>HideYN</sub>|<sub></sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>HideYN</sub>
+<sub>DeleteYN</sub>|<sub></sub>|<sub>nvarchar(1)</sub>|<sub>NE</sub>|<sub>N</sub>|<sub>DeleteYN</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>c index, NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##ServerInfo table
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|Note
+<sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
-InfoID|string|nvarchar(128)|PK, NC Index|(newid())|Server info ID
-ServerLists|string|nvarchar(256)|||Use for multiple server cluster service
-Version|string|nvarchar(50)|||Version info setting for your game
-ResourceLink|string|nvarchar(4000)|||Resource or asset download links. Split the files resource file list and utilize Azure CDN.
-EULAText|string|nvarchar(8000)|||EULA text usage
-CreatedAt|datetime|datetimeoffset(7)|C Index|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)||(sysutcdatetime())|UpdatedAt
-DataFromRegion|string|nvarchar(64)|||DataFromRegion
-DataFromRegionDT|datetime|datetimeoffset(7)|||DataFromRegionDT
+<sub>InfoID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Server info ID</sub>
+<sub>ServerLists</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub></sub>|<sub></sub>|<sub>Use for multiple server cluster service</sub>
+<sub>Version</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub></sub>|<sub></sub>|<sub>Version info setting for your game</sub>
+<sub>ResourceLink</sub>|<sub>string</sub>|<sub>nvarchar(4000)</sub>|<sub></sub>|<sub></sub>|<sub>Resource or asset download links. Split the files resource file list and utilize Azure CDN.</sub>
+<sub>EULAText</sub>|<sub>string</sub>|<sub>nvarchar(8000)</sub>|<sub></sub>|<sub></sub>|<sub>EULA text usage</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>C Index</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub></sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
+<sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegion</sub>
+<sub>DataFromRegionDT</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
 ##StatData table
-Column name|Logical|Physical|PK, Index, Constraint|Default Value|Note
+<sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
-StatID|string|nvarchar(50)|PK, NC Index|(newid())|Statistics ID
-CategoryName|string|nvarchar(256)|C Index||Statistics group name
-CountNum|int|bigint|||number data
-Fields|string|nvarchar(4000)|||field name
-Groups|string|nvarchar(100)|||cohort group name
-CreatedAt|datetime|datetimeoffset(7)|NC Index|(sysutcdatetime())|CreatedAt
-UpdatedAt|datetime|datetimeoffset(7)||(sysutcdatetime())|UpdatedAt
-
+<sub>StatID</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Statistics ID</sub>
+<sub>CategoryName</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>C Index</sub>|<sub></sub>|<sub>Statistics group name</sub>
+<sub>CountNum</sub>|<sub>int</sub>|<sub>bigint</sub>|<sub></sub>|<sub></sub>|<sub>number data</sub>
+<sub>Fields</sub>|<sub>string</sub>|<sub>nvarchar(4000)</sub>|<sub></sub>|<sub></sub>|<sub>field name</sub>
+<sub>Groups</sub>|<sub>string</sub>|<sub>nvarchar(100)</sub>|<sub></sub>|<sub></sub>|<sub>cohort group name</sub>
+<sub>CreatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NC Index</sub>|<sub>(sysutcdatetime())</sub>|<sub>CreatedAt</sub>
+<sub>UpdatedAt</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub></sub>|<sub>(sysutcdatetime())</sub>|<sub>UpdatedAt</sub>
