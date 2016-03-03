@@ -151,7 +151,7 @@ CloudBread is using Redis cahce service in leader board, in-game massive log que
 ###CloudBread scheduler service
 In this project, scheduler service is built on Azure Webjobs. Implemented by *Timer trigger* of Azure Webjob extension - https://github.com/Azure/azure-webjobs-sdk-extensions and it put a message on Azure Queue Storage. Azure Webjob pops from Azure Queue Storage by Queue Trigger and process the batch task. 
 By default, CloudBread produce DAU, HAU and DARPU statistics data. For more information, check this Azure Webjob Repo - https://github.com/Azure/azure-webjobs-sdk.
-To deploy on Azure, CloudBread is using ARM - Azure Resource Manager, please, visit official **[CloudBread-Scheduler](https://github.com/CloudBreadProject/CloudBread-Scheduler)** and follow the deploy instructions.
+To deploy on Azure, visit official **[CloudBread-Scheduler](https://github.com/CloudBreadProject/CloudBread-Scheduler)** and follow the deploy instructions.
 
 
 
