@@ -1,4 +1,4 @@
-(Working 20160225)
+(Working 20160304)
 ##CloudBread Project developer guide
 In this wiki, we will discuss about CloudBread project install and developer usage guide. This document include below chapters
 
@@ -34,11 +34,25 @@ I CloudBread, all of service specific configuration values are located at *web.c
 - 5.1 Logon to Microsoft [Azure portal website](https://portal.azure.com/)
 - 5.2 Choose your *Resource Group*, *Azure SQL Database*, *Connection strings* and copy the *ADO.NET* connection string.
 - 5.3 Paste the connection string to *web.config* file *CloudBreadDBConString* section. The code must be looks like this.
-```<add name="CloudBreadDBConString" connectionString="Server=tcp:yourservername.database.windows.net,1433;Database=yourdatabasename;User ID=yourloginid@yourservername;Password=yourpassword;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;" providerName="System.Data.SqlClient" />```
+```
+<add name="CloudBreadDBConString" connectionString="Server=tcp:yourservername.database.windows.net,1433;Database=yourdatabasename;User ID=yourloginid@yourservername;Password=yourpassword;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;" providerName="System.Data.SqlClient" />
+```
 - 5.4 In the Azure portal, in the *Resource Group* choose your *Storage Account* - *setting* - *Access Keys* and then copy *Connection strings* of *KEY1*.
 - 5.5 Paste the storage account connection string to  *web.config* file *CloudBreadStorageConString* section. The code must be looks like this.
-```<add name="CloudBreadStorageConString" connectionString="DefaultEndpointsProtocol=https;AccountName=yourstorageaccountname;AccountKey=youraccountkey;BlobEndpoint=https://yourstorageaccountname.blob.core.windows.net/;TableEndpoint=https://yourstorageaccountname.table.core.windows.net/;QueueEndpoint=https://yourstorageaccountname.queue.core.windows.net/;FileEndpoint=https://yourstorageaccountname.file.core.windows.net/" />```
-- (TODO)5.5 Adding Redis connection string
+```
+<add name="CloudBreadStorageConString" connectionString="DefaultEndpointsProtocol=https;AccountName=yourstorageaccountname;AccountKey=youraccountkey;BlobEndpoint=https://yourstorageaccountname.blob.core.windows.net/;TableEndpoint=https://yourstorageaccountname.table.core.windows.net/;QueueEndpoint=https://yourstorageaccountname.queue.core.windows.net/;FileEndpoint=https://yourstorageaccountname.file.core.windows.net/" />
+```
+- 5.5 Adding Redis connection string
+Go to your depoyed redis cache and click Show *Access Keys* on Azure Management Portal and copy your "Primary connection string" and paste it on web.config file this section.
+```
+<add key="CloudBreadSocketRedisServer" value="yourserver.redis.cache.windows.net:6380,password=yourserverpassword,ssl=True,abortConnect=False"></add>
+```
+```
+<add key="CloudBreadRankRedisServer" value="yourserver.redis.cache.windows.net:6380,password=yourserverpassword,ssl=True,abortConnect=False"></add>
+```
+```
+<add key="CloudBreadGameLogRedisServer" value="yourserver.redis.cache.windows.net:6380,password=yourserverpassword,ssl=True,abortConnect=False"></add>
+```
 - 5.7 Download and install **[Postman](http://www.getpostman.com/)** app.
 - 5.8 Download(or open cloned local repository) Postman collection file from your Github forked CloudBread repository *Tools* folder. Open the json file in editor and change all *"url": * to your CloudBread mobile app service URL. In *Postman* app, *Import* your edited collection file.
 - 5.9 In *Postman* app, execute **00-ping** GET request API. The response must be "Hello". To test the database connection, execute **CBSelNotices** POST request API.
@@ -76,7 +90,7 @@ Please, visit this link for **[Facebook](https://azure.microsoft.com/en-us/docum
 - To generated the *x-zumo-auth* key you should use mobile device environment. Because, Azure Mobile App SDK is built for mobile device execution.
 - After generated the *x-zumo-auth* key, replace all *x-zumo-auth* request header values in *Postman collection file* on API call dev & testing time.
 - If you're using Microsoft Windows 8.x or Windows 10 for development system, visit official **[CloudBread-Dev-Authkey-Gen-win8.1](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)** and follow installation instructions.
-- (TODO)If you're using Mac OS for development system, visit official **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** and follow install instructions.
+- If you're using Mac OS for development system, visit official **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** and follow install instructions.
 
 For more information, visit [Authentication and Authorization in Azure Mobile Apps](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-auth/) link, please.
 
@@ -88,12 +102,13 @@ For more information, visit [Authentication and Authorization in Azure Mobile Ap
 * * *
 
 ###Cloud service architecture
-- (TODO)Azure Cloud Service
+- CloudBread is built on full PaaS architecture
+![](https://raw.githubusercontent.com/CloudBreadProject/CloudBread/master/Tools/CloudBreadArchitecture.png)
 
 * * *
 
 ###Database design
-- Please, visit CloudBread database design page. - **[CloudBread database design](CloudBread-database-design.md)**
+- Please, visit CloudBread database design page. - **[CloudBread database design](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design)**
 
 * * *
 
@@ -122,22 +137,23 @@ For more information, please reference [Deploy your app to Azure App Service](ht
 
 (TODO)- Admin website usage
 
-(TODO)###CloudBread leader board - Redis
-- What is CloudBread leader board
-- Default SQL statistics service
-- SQL vs Redis leader board
+* * *
+
+###Redis on CloudBread
+CloudBread is using Redis cahce service in leader board, in-game massive log queue storage, socket server authentication and (TODO) output Azure SQL Database data cache.
+- Leader board(Ranking) service API does give you control basic rank module with *GetMemberRankbyMeberID, GetRangeRankerInfo and GetTopXRanker* API by default
+- To store in-game masstive log queue storage, Azure Table Storage(CloudBread default setting) is not a best idea. In this project saveRedisLog function does it with logger object. (TODO) These redis log will be processed by scheduler services(Azure WebJobs).
+- To implement socket server authentication, CloudBread issue token and save on Redis. Socket server validating this token for socket user.
+- (TODO) Working on output Azure SQL Database data cache
 
 * * *
 
 ###CloudBread scheduler service
-- Azure Webjobs
+In this project, scheduler service is built on Azure Webjobs. Implemented by *Timer trigger* of Azure Webjob extension - https://github.com/Azure/azure-webjobs-sdk-extensions and it put a message on Azure Queue Storage. Azure Webjob pops from Azure Queue Storage by Queue Trigger and process the batch task. 
+By default, CloudBread produce DAU, HAU and DARPU statistics data. For more information, check this Azure Webjob Repo - https://github.com/Azure/azure-webjobs-sdk.
+To deploy on Azure, CloudBread is using ARM - Azure Resource Manager, please, visit official **[CloudBread-Scheduler](https://github.com/CloudBreadProject/CloudBread-Scheduler)** and follow the deploy instructions.
 
-* * *
 
-###Store in-game log at Redis Cache
-- (TODO)
-
-* * *
 
 ###CloudBread system monitoring
 ####General monitoring
