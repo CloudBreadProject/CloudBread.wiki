@@ -99,3 +99,4 @@
 <sub>B103</sub>|<sub>NA - Admin task</sub>|<sub>Member game info CRUD</sub>|<sub></sub>|<sub>멤버게임정보</sub>
 <sub>B105</sub>|<sub>NA - Admin task</sub>|<sub>Send Push to members or group </sub>|<sub>Pending</sub>|<sub>푸쉬알림</sub>
 <sub>B106</sub>|<sub>NA - Admin task</sub>|<sub>Game Server info table CRUD</sub>|<sub></sub>|<sub>게임 서버 정보 테이블 CRUD</sub>
+<sub>B107</sub>|<sub>ComInsMemberItemPurchase</sub>|<sub>Insert MemberItemPurchase Common table procedure </sub>|<sub></sub>|<sub>MemberItemPurchase 추가</sub>
