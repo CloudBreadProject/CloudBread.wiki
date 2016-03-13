@@ -13,7 +13,7 @@
 <sub>B11</sub>|<sub>SelNotices</sub>|<sub>Get notice info.</sub>|<sub></sub>|<sub>로그인 후 공지사항 조회</sub>
 <sub>B12</sub>|<sub>SelGameEvents</sub>|<sub>Get events list</sub>|<sub></sub>|<sub>이벤트 조회</sub>
 <sub>B13</sub>|<sub>UdtGameEventMemberToItem</sub>|<sub>Modify event - save event item to member's item</sub>|<sub></sub>|<sub>이벤트의 아이템 받고 받음을 기록</sub>
-<sub>B14</sub>|<sub>SelCoupons</sub>|<sub>Get member's coupon list</sub>|<sub></sub>|<sub>쿠폰조회</sub>
+<sub>B14</sub>|<sub>SelCoupons-*deplicated*</sub>|<sub>Get member's coupon list</sub>|<sub></sub>|<sub>쿠폰조회</sub>
 <sub>B15</sub>|<sub>UdtCouponMember</sub>|<sub>Modify coupon - member item</sub>|<sub></sub>|<sub>쿠폰등록</sub>
 <sub>B16</sub>|<sub>ComUdtMember</sub>|<sub>Block member login</sub>|<sub></sub>|<sub>계정 사용 정지</sub>
 <sub>B17</sub>|<sub>ComUdtMember</sub>|<sub>Set member block duration(forever = add 100 years)</sub>|<sub></sub>|<sub>사용 가능일시 설정(영구 정지 =  100년 추가)</sub>
