@@ -18,9 +18,9 @@ _ _ _
 
 이 문서는 CloudBread 설치 작업 전 미리 수행해야 할 작업들을 소개합니다.
 - Microsoft ID 가입 후 체크 : 가입 여부 확인은, https://mail.live.com 에 접속해 메일박스가 보이면 정상 계정입니다.
-- Microsoft Azure 등록 : CloudBread는 Microsoft Azure 클라우드 서비스의 PaaS 플랫폼을 이용해 개발되었습니다. CloudBread를 배포하기 위해서 먼저, Azure 등록을 수행해야 하며 무료 등록 다음 링크에서 수행 가능합니다. https://azure.microsoft.com/ko-kr/free/
+- Microsoft Azure 등록 : CloudBread는 Microsoft Azure 클라우드 서비스의 PaaS 플랫폼을 이용해 개발되었습니다. CloudBread를 배포하기 위해서 먼저, Azure 등록을 수행해야 하며 무료 등록을 다음 링크에서 수행 가능합니다.(Chrome 브라우저에서 불가하며, IE도 버전에 따라 설치가 안될 수 있다고 합니다.) https://azure.microsoft.com/ko-kr/free/
  - 무료로 Azure를 사용하기 위해 추가적으로, MSDN 구독이 있거나, Startup - BizSpark 가입자일 경우에도 무료로 사용 가능합니다.
-- Github 가입 : https://github.com/ 에서 가입 하세요. Repository를 Fork 할때 필요합니다.
+- Github 가입 : https://github.com/ 에서 가입 하세요. 자신의 Repository로 Fork 할때 필요합니다.
 - Slack 가입 : http://slack.com 에서 가입하시고, 기본 그룹을 설정하세요.(CloudBread Scheduler 서비스의 알림 용도로 기본 사용)
 - 유니티 개발자라면, Unity Studio 5.0 이상 설치 : [Unity 다운로드 페이지](http://unity3d.com/kr/get-unity/download?ref=personal)에서 받으실 수 있습니다.
 - Postman : http://www.getpostman.com/ 에서 다운로드 후 Mac용 또는 Windows Chrome용을 설치합니다.
@@ -154,7 +154,7 @@ SQLCMD 다운로드 링크 - https://www.microsoft.com/en-us/download/details.as
 ODBC 드라이버 설치 링크 : https://www.microsoft.com/en-us/download/details.aspx?id=36434
 
 ###설치 스크립트 수행을 위한 데이터베이스 접속 정보 확인
-스크립트를 수행하시 전, 자신의 Azure SQL Databse 연결 문자열을 통해 "서버주소", "데이터베이스이름", "SQL로그인ID", "SQL로그인암호"가 필요합니다. https://github.com/CloudBreadProject/1st-D.Camp-Offline-Camp/blob/master/cloudbread-connection-string.md 링크에서 이미 가져와 메모장에 복사하신 Azure SQL Database 연결 문자열은 보통 다음과 같은 형식입니다.
+스크립트를 수행하시 전, 자신의 Azure SQL Databse 연결 문자열을 통해 "서버주소", "데이터베이스이름", "SQL로그인ID", "SQL로그인암호"가 필요합니다. 이미 가져와 메모장에 복사해 두신 Azure SQL Database 연결 문자열은 보통 다음과 같은 형식입니다.
 ```
 connectionString="Server=tcp:**서버주소**,1433;Database=**데이터베이스이름**;User ID=**SQL로그인ID**;Password=**SQL로그인암호**;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
 ```
@@ -233,7 +233,7 @@ CloudBreadSocketRedisServer|Redis Cache 연결문자열|이 키는 CloudBread-So
 CloudBreadRankRedisServer|Redis Cache 연결문자열|이 키는 leader board(ranking) 서비스 연결에 사용
 CloudBreadGameLogRedisServer|Redis Cache 연결문자열|이 키는 redis를 게임 로그 서비스로 설정할 경우(아래 CloudBreadLoggerSetting과 연동) 연결에 사용
 
-- **선택 설정 항목 **
+- 선택 설정 항목
 아래 값들은 선택 항목입니다. 기본 값이 설정되어 있으니 따로 설정하실 필요 없으며, 설정 변경시 이용되니 참고하세요.
 
 설정이름|기본값|설명
@@ -372,13 +372,13 @@ https://hooks.slack.com/services/abcd/abcd/abcdefghgh
 Slack Incoming Webhook 참고 링크 https://api.slack.com/incoming-webhooks
 
 ###설정 방법
-1회 유니티 캠프에서 권장하는 - Visual Studio에서 설정하는 절차는 아래를 수행하세요.
-1. https://github.com/CloudBreadProject/CloudBread-Scheduler 리포지토리에서 우측 상단의 Fork를 수행해 자신의 리포지토리로 가져옵니다.
-2. CloudBread Scheduler 리포지토리의 Branch에서 최신의 ==**2.x.x 브랜치**==를 선택하고,
-3. 해당 Branch를 git clone 또는 다운로드
-4. Visual Studio의 솔루션 파일을 열고, 루트에 위치한 App.config 파일을 아래 절차대로 수정
-5. *CloudBread AdminWeb*웹 앱에 WebJob으로 배포 하는 방안입니다. 배포 방안이 몇가지 추가로 존재하나 현 시점에서 가장 효율적인 방법으로 추천해 드립니다. 다른 방식처럼, Azure Portal에서 구성하시면 Visual Studio config 설정보다 우선하게 됩니다.
-6. **필수 설정 - 연결문자열 설정** 과정 
+2016년 3월 권장하는 - Visual Studio에서 설정하는 절차는 아래를 수행하세요.
+- https://github.com/CloudBreadProject/CloudBread-Scheduler 리포지토리에서 우측 상단의 Fork를 수행해 자신의 리포지토리로 가져옵니다.
+- CloudBread Scheduler 리포지토리의 Branch에서 최신의 ==**2.x.x 브랜치**==를 선택하고,
+- 해당 Branch를 git clone 또는 다운로드
+- Visual Studio의 솔루션 파일을 열고, 루트에 위치한 App.config 파일을 아래 절차대로 수정
+- *CloudBread AdminWeb*웹 앱에 WebJob으로 배포 하는 방안입니다. 배포 방안이 몇가지 추가로 존재하나 현 시점에서 가장 효율적인 방법으로 추천해 드립니다. 다른 방식처럼, Azure Portal에서 구성하시면 Visual Studio config 설정보다 우선하게 됩니다.
+- **필수 설정 - 연결문자열 설정** 과정 
 
 설정이름|연결문자열 값|추가 설정|항목 설명
 ---|---|---|---
@@ -387,7 +387,7 @@ AzureWebJobsStorage|Azure Table Storage 연결문자열|사용자 지정|저장�
 CBSchedulerDBConnectionString| Azure SQL Database 연결문자열|SQL 데이터베이스|데이터베이스 연결에 사용
 메모장에 복사해 두셨던 연결 문자열을 재사용해 구성합니다.
 
-7. **필수 설정 - 앱 설정** 과정
+- **필수 설정 - 앱 설정** 과정
 
 설정이름|설명
 ---|---
@@ -399,7 +399,7 @@ CBNotiSlackChannel|Webhook을 받도록 구성한 채널 설정
 CBNotiSlackUserName|메세지 보낸사람으로 표시할 Slack User Name
 
 
-8. **선택 설정 항목** 처리 과정
+- **선택 설정 항목** 처리 과정
 아래 값들은 선택 항목입니다. 기본 값이 설정되어 있으니 따로 설정하실 필요 없으며, 설정 변경시 이용되니 참고하세요. 
 
 설정이름|기본값|항목 설명
