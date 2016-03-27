@@ -3,20 +3,21 @@ Last update : 2016-03-27
 If you're looking for English version of this paper, visit **[CloudBread Developer guide link](https://github.com/CloudBreadProject/CloudBread/wiki)**, please.
 
 ##CloudBread Project 가이드
-공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/ 
-이 문서에서는 CloudBread 프로젝트 설치와 개발자를 위한 사용 절차를 소개해 드립니다. 다음과 같은 순서로 진행 가능합니다.
+공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/
+
+이 문서에서는 개발자를 위한 CloudBread 프로젝트 사용 절차를 소개해 드립니다. CloudBread 설치 관련 문서는 **[CloudBread 설치 가이드](install-guide-kor.md)**를 참고하세요.
 
 ###오픈소스 프로젝트
 CloudBread는 모바일 게임과 모바일 앱을 위한 대부분의 기능을 제공하는 무료 오픈소스(**MIT 라이센스**) 프로젝트
 
 **100여개의 Business Logic을 기본 제공**
 - 모바일 게임 개발자는 앱 개발만 집중
-- 제공하는 API를 파라미터만 맞춰 호출
+- CloudBread가 제공하는 API들을 파라미터만 맞춰 호출
 - 개발 및 테스트를 위한 Postman 컬렉션과 예제 테스트 앱 제공
 - Restful API를 호출하는 함수를 따로 만들 필요 없음
 
 **클라우드를 활용한 최소~최대 규모 백엔드 서버 구축**
-- 클라우드 환경에서 탄생해 클라우드의 개발자 기능 활용
+- 클라우드 환경을 기본 아키텍처로 개발해 클라우드의 장점을 그대로 사용
 - 서버가 확장되어도 모바일 게임과 앱의 코드는 바뀌지 않음
 - 수직확장(Scale-up)과 수형확장(Scale-out) 선택은 자유
 - 게임의 성격에 맞는 서비스만 사용 가능(실시간 통신 기능 제외, 대량로그 처리 기능 제외 등)
@@ -27,6 +28,8 @@ CloudBread는 모바일 게임과 모바일 앱을 위한 대부분의 기능을
 - 기본 통계를 위한 배치(DAU, HAU, DARPU 등) 제공
 - 무료 기술 교육 제공(해카톤 및 캠프)
 
+_ _ _
+
 ###CloudBread 서버와 게임 클라이언트 통신
 CloudBread는 API서버(Core)와 실시간 통신을 위한 Socket 서버를 선택해 사용 가능합니다. CloudBread와 게임 클라이언트와의 통신은 아래처럼 이루어집니다. 실시간 커뮤니케이션 부분은 뒤에서 더 설명해 드립니다.
 - HTTP 프로토콜
@@ -36,18 +39,18 @@ CloudBread는 API서버(Core)와 실시간 통신을 위한 Socket 서버를 선
 예를 들어, 이벤트 조회 API **SelGameEvents**  HTTP Request 구조
 ```
 {
-    memberID = “member1”
+    memberID = "member1"
 }
 ```
 **SelGameEvents**가 리턴하는 HTTP Response 구조
 ```
 {
-	EventID =“eventID1”, EventName=“크리스탈1”, 기간=…
-	EventID =“eventID2”, EventName=“좋은템1”, 기간=…
-	EventID =“eventID13, EventName=“보너스아이템”, 기간=…
+	EventID ="eventID1", EventName="크리스탈1", 기간=…
+	EventID =“"ventID2", EventName="좋은템1", 기간=…
+	EventID ="eventID13", EventName="보너스아이템", 기간=…
 }
 ```
-**SelGameEvents**와 같은 API를 CloudBread에서는 Behavior로 분류하고, 각 Behavior들을 일반화한 API를 제공합니다. 즉, API Game Logic = Behavior이고 Game Logic -> API이기 때문에 기능을 추가하거나 변경하려면 손쉽게 API 추가, 수정을 통해 처리 가능합니다.
+**SelGameEvents**와 같은 API를 CloudBread에서는 Behavior로 분류하고, 각 Behavior들을 일반화한 API를 제공합니다. 즉, API Game Logic = Behavior이고 Game Logic = API이기 때문에 API 기능을 추가하거나 변경할 경우 프레임워크를 통해 손쉽게 수정도 가능합니다.
 
 **CloudBread가 제공하는 Behavior 리스트**
 CloudBread는 2016년 3월 기준 109개의 Behavior를 지원하고 있습니다. 전체 Behavior 리스트를 보시려면 아래 링크를 참고하세요. **[CloudBread behavior list wiki page](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-behaviors-list)**
@@ -70,6 +73,8 @@ Behavior가 게이머의 Action이라면, Action을 기록할 Object가 Database
 쿠폰|Coupon
 
 CloudBread의 전체 데이터베이스 구조 및 테이블 상세 스키마 정보를 보시려면 아래 링크를 참고하세요. **[CloudBread database design](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design)**
+
+_ _ _
 
 ###CloudBread DEMO 및 테스트
 CloudBread는 클라이언트 게임 개발자의 편의를 위해 Demo 테스트를 위한 서버와 API를 제공합니다.
@@ -98,8 +103,10 @@ Postman collection을 잘 설치했다면 API를 호출 가능합니다.
 - **구매(IAP) 조회 - CBComSelMemberItemPurchase** API 호출로 특정 회원의 구매(IAP) 정보 조회
 
 CloudBread는 2016년 3월 기준 109개의 Behavior를 지원하고 있습니다. 전체 Behavior 리스트를 보시려면 아래 링크를 참고하세요. **[CloudBread behavior list wiki page](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-behaviors-list)**
-Postman은 개발과 테스트를 위해 이용됩니다. CloudBread의 다양한 API를 게임에서 이용하기 위해서는 게임내 호출하는 예제가 필요합니다. 다음 챕터에서 관련 내용을 보실 수 있습니다.
 
+Postman은 CloudBread 개발과 테스트를 위해 이용됩니다. CloudBread의 다양한 API를 게임에서 이용하기 위해서는 게임내 호출하는 예제가 필요합니다. 다음 챕터에서 관련 내용을 보실 수 있습니다.
+
+_ _ _
 
 ###Unity 개발자를 위한 CloudBread API 호출 Demo
 국내외에서 게임 개발에 가장 많이 이용되는 미들웨어 게임 엔진인 Unity를 이용해 CloudBread API를 호출하는 방안을 소개해 드립니다. 
@@ -109,6 +116,8 @@ Postman은 개발과 테스트를 위해 이용됩니다. CloudBread의 다양�
 Demo에서 이용되는 프로젝트는 CloudBread-Client-Unity 프로젝트이며, 다음 링크에서 보실 수 있습니다.
 - **[CloudBread-Client-Unity 프로젝트 ](https://github.com/CloudBreadProject/CloudBread-Client-Unity)**
 
+_ _ _
+
 ###CloudBread 데이터베이스 구조, API 실행 과정 소개
 이 챕터에서는 CloudBread의 DB 구조와 API를 통해 게임 사용자 유입부터 수행하는 기본 흐름을 소개합니다.
 ####Member 작업
@@ -116,7 +125,8 @@ Member는 기본적으로 회원의 계정 정보를 제공합니다. 즉, 로�
 
 MemberID|MemberPWD|Email|Name1|...
 ---|---|---|---|---|
-aaa|PWD|메일주소|닉네임|...
+aaa|PWD|aaa@aaa.com|닉네임a|...
+bbb|PWD|bbb@bbb.com|닉네임b|...
 
 - CloudBread v2.0.x 부터는 기본 외부 인증(Facebook 인증, Google ID, Microsoft ID, 카카오 인증 등)을 이용합니다.
 - Memberid는 외부 인증 제공자가 만들어주는 회원의 고유 id를 기록합니다.
@@ -133,265 +143,212 @@ aaa|PWD|메일주소|닉네임|...
 - **CBCOMSelMember** API로 조회 작업 수행
 - **CBCOMUdtMember** API로 수정 작업 수행
 
+**FAQ.**
+모든 테이블의 sCol 등은 뭐에 쓰이나?
+- 여분의 컬럼. 해당 값이 가져야할 속성을 저장할때 부족할 경우 sCol에 JSON 형태로 저장 가능. sCol 컬럼은 VARCHAR(MAX)로 대량 데이터 저장이 가능함. 데이터 조회 등의 condition으로 쓰기에 적합하지 않은 데이터를 저장
+
+###GameInfo
+MemberID|Level|Exp|Point|...
+---|---|---|---|---|
+aaa|10|10000|100|...
+bbb|20|20000|200|...
+
+- GameInfo는 게이머의 전역(global) 속성 값들을 저장하고, 잠시 뒤 소개될 MemberItem과는 다름
+- 1:다의 관계로 아이템과 같은 소유물 저장은 MemberItem을 사용
+- 차차차의 게이머가 소유하는 여러대의 자동차 + 자동차별로 등록된 속성(최고 속력, 차레벨 가속도…) 어떻게 저장 할하는게 좋을까?
+1) Memberitem에 1개의 자동차 + cCol1~10에 아이템의 속성들을 저장
+2) 여분의 컬럼이 부족할 경우 sCol에 json으로 저장 추천
+3) 카테고리 컬럼을 활용해 식별자로 사용
+- 게이머의 속성으로 보이는 돈, 현금성 아이템 정보는 gameinfo에 저장할까요? 아니면 memberitem에 저장할까요?
+가능하면 memberitem을 추천. 리더보드에 쓰이는 랭킹정보나 게임 플레이어 전역 정보를 제외하면 Item 테이블에 올리고 MemberItem에 저장을 추천
+- Gameinfo의 point는 "랭킹"에 이용되니 숫자만 사용
+- Name1의 닉네임과 gameinfo의 point가 랭킹으로 활용
+- CBComSelMemberGameInfoes로 조회
+- CBComUdtMemberGameInfoes로 수정
+
+###ItemList
+아이템 목록 테이블
+ItemID|ItemName|Price|Category|...
+---|---|---|---|---|
+GUID|아이템1|100|소모성아이템|...
+GUID|아이템2|200|가상화폐|...
+
+- 아이템은 상점의 판매 물품 + 게이머에게 소속된 가상화폐 등을 저장하는 테이블
+- 아이템 목록을 클라이언트에 저장할 경우와 아이템 목록을 서버에 저장할 경우 각각 장단점이 존재
+- 서버에 저장시 Abusing 이나 프로모션, 밸런스 조절 등이 용이하고 이후 구매 등에서 효율적으로 처리 가능
+- CloudBread가 제공하는 API와 데이터 저장소 활용을 위해 ItemList 테이블에 저장을 추천
+- CloudBread에서 Item = 플레이어의 소유물이기도 하고, 게이머의 가상화폐(돈) 등을 지정도 가능
+- 여러 MemberItem 관련 behavior를 통해 "MemberItem"에 "아이템"이 저장되는 패턴
+- **CBSelItemListAll** API로 전체 아이템 조회해 클라이언트 세션에 저장 후 이용
+- **CBComSelItemList1** API로 1개 아이템 조회
+- 아이템 추가/수정은 관리자 전용 작업이고 유저모드에서는 사용 불가
+
+###MemberItems
+게이머가 소유한 게임내 오브젝트들을 저장
+
+MemberItemID|MemberID|ItemID|ItemCount|ItemStatus|...
+---|---|---|---|---|---|
+GUID|aaa|ItemList테이블의 ItemID1 참조값|10|상태|...
+GUID|aaa|ItemList테이블의 ItemID2 참조값|5|상태|...
+GUID|aaa|ItemList테이블의 ItemID3 참조값|3|상태|...
+GUID|bbb|ItemList테이블의 ItemID1 참조값|2|상태|...
+GUID|bbb|ItemList테이블의 ItemID2 참조값|6|상태|...
+
+- Member : MemberItem = 1:다 관계로 게이머의 소유물들을 저장하는 중요 테이블
+- 차차차의 여러대의 자동차 + 자동차별로 등록된 속성(최고 속력, 차레벨 가속도…) 어떻게 저장?
+1) Memberitem에 1개의 자동차 + cCol1~10에 저장
+2) 컬럼이 부족할 경우 json으로 sCol에 저장 추천
+3) 카테고리 컬럼을 활용해 식별자로 사용
+- 돈, 현금성 아이템 정보는 gameinfo에 저장할까요? 아니면 memberitem에 저장할까요?
+가능하면 memberitem을 쓰세요. 랭크나 플레이어 전역 정보를 제외하면 item에 올리고 memberitem에 저장을 추천
+- 속성을 저장할 부분이 부족할 경우 sCol 여분의 컬럼을 활용해 여러 정보를 추가 저장 가능
+- **CBSelMemberItems**으로 회원이 소유한 아이템들을 조회
+- **CBComSelMemberItem**으로 1개의 memberitem조회
+- **CBComUdtMemberItem**으로 1개의 memberitem 수정
+- **CBComInsMemberItem**으로 memberitem 추가
+- **CBAddUseMemberItem**으로 membergameinfo 수정+ memberitem 추가/수정 처리(트렌젝션 처리)
+
+FAQ. 
+INSERT or UPDATE가 API에 존재하는 이유
+- 현재 버전의 CloudBread에서는 UPSERT처리시 사용자의 inventory가 존재할 경우 UPDATE, 존재하지 않을 경우 INSERT로 나눠서 호출하는 구조를 제공합니다. CloudBread는 1:다 관계의 데이터베이스 모델을 사용합니다. UPSERT 로직을 이용해 처리도 가능하지만, 속성 값 암호화 모드를 이용할 경우 UPSERT등의 사용이 불가해 집니다. CloudBread v1 개발시 ASDB(Azure SQL Database)가 v11 버전으로 암호화를 기본 제공하지 않았고, ASDB에서 CLR 이용도 불가해 어플리케이션 차원(CloudBread Core)에서 암호화 후 ASDB에 저장하는 형식만 가능 했으나, 현재 ASDB v12부터는 TDE암호화를 지원해 암호화를 여러 패턴으로 적용 가능합니다.  CloudBread v3에서는 테이블 스키마를 변경해 더 유연하고 안정적인 처리를 제공할 계획 중입니다.
 
 
+###Stage
+게이머가 진행 중인 게임내 플레이 단위
 
-###Getting Started Guide
-####1. Register Azure
-CloudBread is developing on Microsoft Azure Cloud Platform especially, leveraging PaaS based services. To deploy CloudBread on cloud, register free Microsoft Azure subscription in this link - **https://azure.microsoft.com/en-us/free/**
-There're more free options to use Azure - Visual Studio subscriber, Startup - BizSpark, Academic - DreamSpark.
+MemberGameInfoStageID|MemberID|StageName|StageStatus|Category|Mission|...
+---|---|---|---|---|---|---|
+GUID|aaa|Stage1|클리어|그룹1|스테이지미션1|...
+GUID|aaa|Stage2|클리어|그룹2|스테이지미션2|...
+GUID|aaa|Stage3|진행중|그룹1|스테이지미션3|...
+GUID|bbb|Stage1|클리어|그룹1|스테이지미션1|...
+GUID|bbb|Stage2|진행중|그룹2|스테이지미션2|...
 
-####2. CloudBread ARM
-To deploy on Azure, CloudBread is using ARM - Azure Resource Manager,
-please, visit official **[CloudBread-ARM project](https://github.com/CloudBreadProject/CloudBread-ARM)** and follow the deploy instructions.
-For more information about ARM, visit [Azure Resource Manager](https://azure.microsoft.com/en-us/documentation/articles/resource-group-overview/) link.
+- 스테이지는 게임의 "플레이" 단위를 지칭
+- 마찬가지로, Member와 1:다의 관계를 가지고 있고, 스테이지별 보상, 최고점수, 기록 등을 보관에 용이
+- 부족한 컬럼들은 Json 데이터로 활용
+- **CBSelMemberGameInfoStages**으로 member의 stage들을 조회
+- **CBComSelMemberGameInfoStages**으로 1개 stage 정보 조회
+- **CBComUdtMemberGameInfoStages**으로 1개 stage 정보 수정
+- **CBComInsMemberGameInfoStages**으로 1개 stage 정보 추가
+- **CBUdtMemberGameInfoStage**으로 gameinfo와 stage를 수정(트렌젝션)
 
-####3. Set up Database
-After ARM deploy task, you should set up SQL database. This task include creating database objects such as tables, constraints and stored procedures.
-To set up SQL database, visit official **[CloudBread-DB-Install-Script project](https://github.com/CloudBreadProject/CloudBread-DB-Install-Script)** and follow set up SQL database instructions.
-For more information about Azure SQL Database, visit [Azure SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-technical-overview/) link.
+###Purchase
+게임내 구매(IAP)와 관련된 정보를 저장하는 테이블
 
-####4. CloudBread deploy from Github
-To deploy CloudBread project on Azure Mobile App service, we recommend to using Github deploy  method.
-- 4.1 In Github, *Fork* latest CloudBread project stable branch to you Github repository.
-- 4.2 Logon to Microsoft [Azure portal website](https://portal.azure.com/)
-- 4.3 Go to your deployed Resource Group, open Mobile App(CloudBread frontend API service)
-- 4.4 Go to *Settings*, *Continuous deployment*. Click *Choose Source*, then click *Github Repository*, and then click OK.
-- 4.5 If you're first time to using Azure repository, might need to create repository login credential.
-- 4.6 Choose your Github forked CloudBread repository.
-- 4.7 It's automatically start deployment task.
+MemberItemPurchaseID|MemberID|ItemID|Quantity|Price|PGInfo|...
+---|---|---|---|---|---|---|
+GUID|aaa|Item테이블 참조값|10|1000|IAP결재제공사|...
+GUID|aaa|Item테이블 참조값|1|5000|IAP결재제공사|...
+GUID|aaa|Item테이블 참조값|5|10000|IAP결재제공사|...
+GUID|bbb|Item테이블 참조값|20|20000|IAP결재제공사|...
+GUID|bbb|Item테이블 참조값|30|1000|IAP결재제공사|...
 
-For more information, please reference [Deploy your app to Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-deploy/) and [Continuous deployment using GIT in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-publish-source-control)
+- IAP 으로 발생하는 구매 처리를 저장하는 테이블
+- Purchase는 구매 = 현금성 구매를 의미하고 결재가 포함된 정보를 저장합니다.
+- 일반 게임내 일반 Item이 Member의 MemberItem에 소유되는 경우와 다르게 IAP가 있는 경우만 이곳에 저장합니다.
+- 구매 = item의 구매를 의미하며 item은 memberitem에 저장합니다.(가상화폐도 포함하며 memberitem에 돈이나 현금성 아이템도 보관)
+- 구매는 모두 트렌젝션 처리가 이루어집니다.
+- **CBAddMemberItemPurchase**으로 memberitem에 item을 추가하고, gameinfo를 업데이트하고, purchase를 추가(트렌젝션 처리)
+- **CBComSelMemberItemPurchase**으로 1개의 purchase를 조회
+- **CBComUdtMemberItemPurchase**으로 1개의 purchase를 수정
+- **CBComInsMemberItemPurchase**로 1개의 purchase를 추가
+- **CBUdtReturnItem**으로 1개의 purchase를 철회 처리(자동화/관리자페이지 처리)
 
-####5. CloudBread configuration - *web.config* file configuration
-I CloudBread, all of service specific configuration values are located at *web.config* with default values. To connect on Azure SQL Database, Azure table storage and Redis cache, you should configure this *web.config* file. For the development purpose, I recommend to set the connectionString values in web.config. If you're using connectionString setting on Azure app service, the Azure app service will override connectionString values setting in production.
-- 5.1 Logon to Microsoft [Azure portal website](https://portal.azure.com/)
-- 5.2 Choose your *Resource Group*, *Azure SQL Database*, *Connection strings* and copy the *ADO.NET* connection string.
-- 5.3 Paste the connection string to *web.config* file *CloudBreadDBConString* section. The code must be looks like this.
-```
-<add name="CloudBreadDBConString" connectionString="Server=tcp:yourservername.database.windows.net,1433;Database=yourdatabasename;User ID=yourloginid@yourservername;Password=yourpassword;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;" providerName="System.Data.SqlClient" />
-```
-- 5.4 In the Azure portal, in the *Resource Group* choose your *Storage Account* - *setting* - *Access Keys* and then copy *Connection strings* of *KEY1*.
-- 5.5 Paste the storage account connection string to  *web.config* file *CloudBreadStorageConString* section. The code must be looks like this.
-```
-<add name="CloudBreadStorageConString" connectionString="DefaultEndpointsProtocol=https;AccountName=yourstorageaccountname;AccountKey=youraccountkey;BlobEndpoint=https://yourstorageaccountname.blob.core.windows.net/;TableEndpoint=https://yourstorageaccountname.table.core.windows.net/;QueueEndpoint=https://yourstorageaccountname.queue.core.windows.net/;FileEndpoint=https://yourstorageaccountname.file.core.windows.net/" />
-```
-- 5.5 Adding Redis connection string
-Go to your depoyed redis cache and click Show *Access Keys* on Azure Management Portal and copy your "Primary connection string" and paste it on web.config file this section.
-```
-<add key="CloudBreadSocketRedisServer" value="yourserver.redis.cache.windows.net:6380,password=yourserverpassword,ssl=True,abortConnect=False"></add>
-```
-```
-<add key="CloudBreadRankRedisServer" value="yourserver.redis.cache.windows.net:6380,password=yourserverpassword,ssl=True,abortConnect=False"></add>
-```
-```
-<add key="CloudBreadGameLogRedisServer" value="yourserver.redis.cache.windows.net:6380,password=yourserverpassword,ssl=True,abortConnect=False"></add>
-```
-- 5.7 Download and install **[Postman](http://www.getpostman.com/)** app.
-- 5.8 Download(or open cloned local repository) Postman collection file from your Github forked CloudBread repository *Tools* folder. Open the json file in editor and change all *"url": * to your CloudBread mobile app service URL. In *Postman* app, *Import* your edited collection file.
-- 5.9 In *Postman* app, execute **00-ping** GET request API. The response must be "Hello". To test the database connection, execute **CBSelNotices** POST request API.
+###Event
+게이머가 참여 가능한 이벤트들을 저장하는 테이블
 
-* * *
+EventID|Category|ItemID|ItemCount|Title|...
+---|---|---|---|---|---|
+GUID|출석보상1|Item테이블 참조값|10|출석 보상 이벤트1|...
+GUID|출석보상2|Item테이블 참조값|1|출석 보상 이벤트2|...
+GUID|기간한정이벤트1|Item테이블 참조값|5|기간 한정 이벤트1|...
+GUID|특정디바이스사용자대상이벤트|Item테이블 참조값|30|갠역시 핸드폰 사용자 대상 이벤트|...
 
-###CloudBread - *"Actor Behavior"*
-####What is *Actor Behavior?*
-CloudBread is using Behavior concept to implement game server engine. To build business logic list to implement game server engine, project team generalized game actor's behaviors and made the behaviors list. CloudBread Engine is implementation of these behaviors and easily add/modify behaviors as framework basis.
-####CloudBread Behavior list and description
-To check out, visit the **[CloudBread behavior list wiki page](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-behaviors-list)**, please.
+- 이벤트는 관리자 페이지에서 추가되며 기본 duration으로 기본 리스트 처리
+- 이벤트는 로그인 후 또는 클라이언트 개발자가 아무때나 아래 API를 호출해 표시 가능
+- 게이머가 참여할 수 있는 이벤트만 표시되고, 관리자 페이지에서 만들때 duration을 이용해 조절 가능
+- Device, OS 등의 값을 넣어, 클라이언트 게임 내에서 표시 여부 결정 가능
+- **CBSelGameEvents**로 회원이 참여 가능한 이벤트 조회
+- 이벤트 추가 수정은 관리자 페이지에서 처리
 
-* * *
+###EventMember
+이벤트에 참여한 Member를 기록하는 테이블
 
-###CloudBread API developer usage
-####How to call CloudBread API in test or development environment?
-For the developer test, CloudBread is using Postman app, described this page 5.7 section. If you're already installed *somestring-CloudBreadDB-testdata-insert.sql* script as part of *CloudBread-DB-Install-Script* project, you can test on Postman app, right away.
-####CloudBread Client developer project
-In client game development environment, you can maximize with CloudBread official developer test app.
-- Unity3D - visit official **[CloudBread Client Unity](https://github.com/CloudBreadProject/CloudBread-Client-Unity)** and follow installation instructions.
-- (TODO)iOS - visit official **[CloudBread Client iOS](https://github.com/CloudBreadProject/CloudBread-Client-iOS)** and follow installation instructions.
-- (TODO)Android - visit official **[CloudBread Client Android](https://github.com/CloudBreadProject/CloudBread-Client-Android)** and follow installation instructions.
-- (TODO)UWP-Universal Windows Platform - visit official **[CloudBread Client UWP](https://github.com/CloudBreadProject/CloudBread-Client-UWP)** and follow installation instructions.
+GameEventMemberID|EventID|MemberID|...
+---|---|---|---|
+GUID|Event테이블참조값|aaa|...
+GUID|Event테이블참조값|aaa|...
+GUID|Event테이블참조값|aaa|...
+GUID|Event테이블참조값|bbb|...
 
-* * *
+- 한번 참여한 이벤트에 또 참여할 수 없도록 이벤트에 참여한 회원을 기록하는 테이블
+- **CBUdtGameEventMemberToItem**으로 MemberItem에 이벤트의 품목을 추가하고, EventMember에 이벤트 참여를 기록(트렌젝션)
 
-###Authentication provider login(Facebook, Twitter, Microsoft ID, Google ID, Azure Active Directory)
-####How to set up Authentication provider login?
-Azure Mobile App is already set up the Authentication provider login environment. By default, you can set Facebook, Twitter, Microsoft ID and Google ID provider for your mobile game and mobile app.
-####How to Register mobile game app on Authentication provider?
-Please, visit this link for **[Facebook](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-how-to-configure-facebook-authentication/)**, **[Twitter](How to configure your App Service application to use Twitter login)**, **[Microsoft ID](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-how-to-configure-microsoft-authentication/)**, **[Google ID](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-how-to-configure-google-authentication/)** and **[Azure Active Directory](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-how-to-configure-active-directory-authentication/)**. After you set up the authentication on Azure Web App, all request should use Azure Mobile App Client SDK or call with **x-zumo-auth** in HTTP Request Header.
-- For the developer test, CloudBread is using Postman app.
-- To test the Authentication provider enabled API call in *Postman*, you must generate the **x-zumo-auth** request header value.
-- You can generate this value by yourself.
-- To generated the *x-zumo-auth* key you should use mobile device environment. Because, Azure Mobile App SDK is built for mobile device execution.
-- After generated the *x-zumo-auth* key, replace all *x-zumo-auth* request header values in *Postman collection file* on API call dev & testing time.
-- If you're using Microsoft Windows 8.x or Windows 10 for development system, visit official **[CloudBread-Dev-Authkey-Gen-win8.1](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)** and follow installation instructions.
-- If you're using Mac OS for development system, visit official **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** and follow install instructions.
+###Coupon
+쿠폰 목록을 저장하는 테이블
 
-For more information, visit [Authentication and Authorization in Azure Mobile Apps](https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-auth/) link, please.
+CouponID|Category|ItemID|ItemCount|Status|...
+---|---|---|---|---|---|
+GUID|예약설치보상쿠폰1|Item테이블 참조값|10|현재상태|...
+GUID|커뮤니티공개제공쿠폰|Item테이블 참조값|1|현재상태|...
+GUID|프린트쿠폰|Item테이블 참조값|5|현재상태|...
+GUID|이벤트대행업체전달쿠폰|Item테이블 참조값|30|현재상태|...
 
-* * *
+- 쿠폰 정보를 저장하고, 대량 쿠폰 저장도 가능
+- 관리자 페이지에서 쿠폰을 생성, 대량쿠폰도 생성 가능(3월 26일 현재 쿼리 사용)
+- 카테고리 정보를 이용해 ＂예약 신청자 1천명 쿠폰＂, ＂게임 카페 쿠폰 100개＂ 등으로 조회해 쿠폰 대리 전달 업체나 마케팅 업체에 excel 파일로 전달 가능
+- 쿠폰번호는 GUID로 생성됨
+- **CBCOMSelCoupon**으로 쿠폰 존재 여부 체크
 
-###CloudBread API reference
-- Please, visit official API reference page - **http://cloudbreadproject.github.io**
+###CouponMember
+쿠폰을 사용한 Member를 기록하는 테이블
 
-* * *
+CouponMemberID|CouponID|MemberID|...
+---|---|---|---|
+GUID|Coupon테이블참조값|aaa|...
+GUID|Coupon테이블참조값|aaa|...
+GUID|Coupon테이블참조값|aaa|...
+GUID|Coupon테이블참조값|bbb|...
 
-###Cloud service architecture
-- CloudBread is built on full PaaS architecture
-![](https://raw.githubusercontent.com/CloudBreadProject/CloudBread/master/Tools/CloudBreadArchitecture.png)
+- 쿠폰을 사용한 회원을 기록하는 목적의 테이블
+- **CBUdtCouponMember**로 memberitem에 추가, componmember에 추가해 쿠폰 사용 불가 처리(트렌젝션)
+- **CBUdtCouponMember**을 활용해 gameinfo에 게이머의 gameinfo 속성을 업데이트도 가능(Postman의 CBUdtCouponMembe-GAMEINFO 참조)
 
-* * *
+###Gift
+선물을 주는사람과 받을 사람, 건네줄 Item이 기록됨
 
-###Database design
-- Please, visit CloudBread database design page. - **[CloudBread database design](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design)**
+GiftID|ItemID|ItemCount|FromMemberID|ToMemberID|...
+---|---|---|---|---|---|
+GUID|Item테이블 참조값|10|aaa|bbb|...
+GUID|Item테이블 참조값|5|aaa|ccc|...
+GUID|Item테이블 참조값|1|bbb|ddd|...
+GUID|Item테이블 참조값|2|ccc|aaa|...
 
-* * *
+- **CBSelGiftItemToMe**으로 게이머에게 온 선물들을 조회
+- **CBUdtMoveGift**로 나에게 온 선물 1개를 memberitem으로 이동(트렌젝션)
+- **CBUdtSendGift**로 선물함에 선물을 보냄, 내 memberitem을 삭제(트랜젝션)
+- **CBComSelGiftDepository**으로 1개의 gitf를 조회
+- **CBComUdtGiftDepository**으로 1개의 gift를 수정
 
-###CloudBread Socket - "*Real-time Communication*"
-####What is CloudBread Socket project
-This project is designed for CloudBread mobile game & app server engine to implement **real-time bidirectional communication**.
-- **[CloudBread Socket project Live Demo link](http://hbh-cloudbread-socket-client.azurewebsites.net/)**
-This Live Demo is built on React web framework. In client game development environment, you can reference the source code with **CloudBread official developer test app**.
-- Please, visit **[CloudBread Socket project implementation guide page](https://github.com/CloudBreadProject/CloudBread-Socket)**
+###Rank(Leader Board)
+랭킹(Rank - Leader board) 처리
 
-* * *
+NickName|Point|Rank|...
+---|---|---|---|
+닉네임a|100|3|...
+닉네임b|500|2|...
+닉네임c|900|1|...
 
-###CloudBread Admin website
-CloudBread is support built-in Admin website to manage your game server data in various way.
-To deploy CloudBread project on Azure Web App service, we recommend to using Github deploy  method. This task is identically same with CloudBread not *Azure Mobile App Service* but Azure *Azure Web App Service*.
-- In Github, *Fork* latest CloudBread-Admin-Web project stable branch to you Github repository.
-- Logon to Microsoft [Azure portal website](https://portal.azure.com/)
-- Go to your deployed Resource Group, open Web App(CloudBread Admin website service)
-- Go to *Settings*, *Continuous deployment*. Click *Choose Source*, then click *Github Repository*, and then click OK.
-- If you're first time to using Azure repository, might need to create repository login credential.
-- Choose your Github forked CloudBread-Admin-Web repository.
-- It's automatically start deployment task.
-
-For more information, please reference [Deploy your app to Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-deploy/) and [Continuous deployment using GIT in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-publish-source-control)
-
-
-(TODO)- Admin website usage
-
-* * *
-
-###Redis on CloudBread
-CloudBread is using Redis cahce service in leader board, in-game massive log queue storage, socket server authentication and (TODO) output Azure SQL Database data cache.
-- Leader board(Ranking) service API does give you control basic rank module with *GetMemberRankbyMeberID, GetRangeRankerInfo and GetTopXRanker* API by default
-- To store in-game masstive log queue storage, Azure Table Storage(CloudBread default setting) is not a best idea. In this project saveRedisLog function does it with logger object. (TODO) These redis log will be processed by scheduler services(Azure WebJobs).
-- To implement socket server authentication, CloudBread issue token and save on Redis. Socket server validating this token for socket user.
-- (TODO) Working on output Azure SQL Database data cache
-
-* * *
-
-###CloudBread scheduler
-In this project is built for scheduled batch process of game server task. To deploy on Azure, visit official **[CloudBread-Scheduler](https://github.com/CloudBreadProject/CloudBread-Scheduler)** and follow the deploy instructions.
-
-- CloudBread Scheduler service is built on Azure Webjobs. 
-- Implemented by *Timer trigger* of Azure Webjob extension - https://github.com/Azure/azure-webjobs-sdk-extensions 
-- The *Timer Trigger* put a message on Azure Queue Storage. 
-- Azure Webjob GetMessage from Azure Queue Storage by *Queue Trigger* and process the described batch task. 
-- By default, CloudBread produce DAU, HAU and DARPU statistics data. 
-- For more information, check this Azure Webjob Repo - https://github.com/Azure/azure-webjobs-sdk.
+- Rank는 DB가 아닌 메모리 기반 NoSQL DB인 Redis에 저장됨(기본설정)
+- CloudBread가 최초 실행되면서 DB의 nickname과 point를 읽어서 Redis에 저장해 전체 대상 SQL DB와 동기화
+- 동기화된 후 Rank 수정이 필요할 시 API로 rank 추가/수정
+- **CBRank-SetMemberPoint**로 rank 추가/수정
+- **GetTopXRanker**로 top x ranker 리스트 조회
+- **GetRangeRankerInfo**로 순위 범위의 member를 조회
+- **GetMemberRankByID**로 사용자의 랭크 순위를 조회
 
 
-###CloudBread system monitoring
-####General monitoring
-- Monitor service metrics
-https://azure.microsoft.com/en-us/documentation/articles/insights-how-to-customize-monitoring/
-- View events and audit logs
-https://azure.microsoft.com/en-us/documentation/articles/insights-debugging-with-events/
-- Monitor availability and responsiveness of any web site
-https://azure.microsoft.com/en-us/documentation/articles/app-insights-monitor-web-app-availability/
-- Receive alert notifications
-https://azure.microsoft.com/en-us/documentation/articles/insights-receive-alert-notifications/
+문서의 끝입니다.
 
-####App Service
-- [Monitor Web Apps in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-monitor/)
-
-####SQL Database
-- [Troubleshoot, diagnose, and prevent SQL connection errors and transient errors for SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-connectivity-issues/)
-- [Monitoring Azure SQL Database using dynamic management views](https://azure.microsoft.com/en-us/documentation/articles/sql-database-monitoring-with-dmvs/)
-
-#### Storage Account
-- [Monitor, diagnose, and troubleshoot Microsoft Azure Storage](https://azure.microsoft.com/en-us/documentation/articles/storage-monitoring-diagnosing-troubleshooting/)
-
-#### Redis
-- TODO
-
-* * *
-
-###CloudBread system logging
-#### App Service
-- [Enable diagnostics logging for web apps in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-enable-diagnostic-log/)
-
-#### SQL Database
-- [Troubleshoot, diagnose, and prevent SQL connection errors and transient errors for SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-connectivity-issues/)
-
-#### Storage Account
-- [End-to-End Troubleshooting using Azure Storage Metrics and Logging, AzCopy, and Message Analyzer](https://azure.microsoft.com/en-us/documentation/articles/storage-e2e-troubleshooting/)
-
-#### Redis
-- (TODO)
-
-* * * *
-
-###CloudBread service performance scaling
-CloudBread is built on full PaaS base cloud environment and developed as stateless application. You can easily scale the CloudBread services with below articles.
-#### App Service
-- [Azure App Service: Scaling App Service Applications](https://azure.microsoft.com/en-us/documentation/articles/app-service-scale-readme/)
-- [Scale pricing tier in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/app-service-scale/)
-- [Scale instance count manually or automatically](https://azure.microsoft.com/en-us/documentation/articles/insights-how-to-scale/)
-
-#### SQL Database
-- [Azure SQL Database performance guidance for single databases](https://azure.microsoft.com/en-us/documentation/articles/sql-database-performance-guidance/)
-- [Change the service tier and performance level (pricing tier) of a SQL database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-scale-up/)
-- (TODO)Elastic Database with Azure SQL
-
-#### Storage Account
-- [Monitor a storage account in the Azure Portal](https://azure.microsoft.com/en-us/documentation/articles/storage-monitor-storage-account/)
-- [Enabling Azure Storage metrics and viewing metrics data](https://azure.microsoft.com/en-us/documentation/articles/storage-enable-and-view-metrics/)
-- [Monitor, diagnose, and troubleshoot Microsoft Azure Storage](https://azure.microsoft.com/en-us/documentation/articles/storage-monitoring-diagnosing-troubleshooting/)
-
-#### Redis
-
-* * *
-
-###CloudBread troubleshooting
-#### App Service
-- (TODO)
-
-#### SQL Database
-- [Troubleshoot, diagnose, and prevent SQL connection errors and transient errors for SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-connectivity-issues/)
-
-#### Storage Account
-- [Monitor, diagnose, and troubleshoot Microsoft Azure Storage](https://azure.microsoft.com/en-us/documentation/articles/storage-monitoring-diagnosing-troubleshooting/)
-- [End-to-End Troubleshooting using Azure Storage Metrics and Logging, AzCopy, and Message Analyzer](https://azure.microsoft.com/en-us/documentation/articles/storage-e2e-troubleshooting/)
-
-
-#### Redis
-
-* * * 
-
-###Build CloudBread staging environment
-#### App Service
-#### SQL Database
-#### Storage Account
-#### Redis
-
-* * *
-
-###FAQ
-- What is extra column sCol1~10?
-This columns're room for extra data storage for more complex data handling game  purpose and could be utilize as JSON text store. Do not store data as seek target column or SQL where condition.
-
-- Why all table column is string type - nvarchar?
-CloudBread v1 was developed in ASDB v11 which did not support SQL TDE(supported in V12) or CLR encryption. Only way to encrypt data as AES encryption was do it on application side. That's the reason why every column type is nvarchar. In CloudBread v2, will sustain the table architecture for the data maintenance, without any change. Planing CloudBread v3, team will consider table schema change.
-
-- Why can't use *leader board(ranking)* in data encrypt mode as *SQL aggreate way*
-When set the data encrypt mode, all application data saved as encrypted from application side. Game point, used for rank compare, also encrypted as string in table. It means, you can't manipulate with SQL aggrecate function or ordering for ranking function. You must decrypt all point data and then execute ordering or agregate function.
-In CloudBread v2 support both SQL aggreate way and redis way. in data encrypt mode, you should implement *Redis way*.
-
-- INSERT or UPDATE?
-CloudBread is using 1-to-many database logical design. For example, member : memberitem table is 1 : many style. It's piece of cake to implement UPSERT query. But, data *encrypt mode* could not check the count number of item in SQL Query. Because count number is also encrypted in table and CloudBread v1(no support CLR in ASDB V11. ASDB V12 support TDE). Planing CloudBread v3, team will consider table schema change.
-
-- Why all datetime is UTC datetime?
-In cloud based application, UTC is recommended. Please, review this article. [Manage TimeZone for Applications](http://blogs.msdn.com/b/cie/archive/2013/07/29/manage-timezone-for-applications-on-windows-azure.aspx)
+참고링크 : **[CloudBread 설치 가이드](Install-guide-kor.md)** 문서
