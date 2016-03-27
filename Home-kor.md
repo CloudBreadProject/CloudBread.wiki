@@ -5,7 +5,7 @@ If you're looking for English version of this paper, visit **[CloudBread Develop
 ##CloudBread Project 가이드
 공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/
 
-이 문서에서는 개발자를 위한 CloudBread 프로젝트 사용 절차를 소개해 드립니다. CloudBread 설치 관련 문서는 **[CloudBread 설치 가이드](install-guide-kor.md)**를 참고하세요.
+이 문서에서는 개발자를 위한 CloudBread 프로젝트 사용 절차를 소개해 드립니다. CloudBread 설치 관련 문서는 **[CloudBread 설치 가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)**를 참고하세요.
 
 ###오픈소스 프로젝트
 CloudBread는 모바일 게임과 모바일 앱을 위한 대부분의 기능을 제공하는 무료 오픈소스(**MIT 라이센스**) 프로젝트
@@ -397,4 +397,4 @@ _ _ _
 
 문서의 끝입니다.
 
-참고링크 : **[CloudBread 설치 가이드](Install-guide-kor.md)** 문서
+참고링크 : **[CloudBread 설치 가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)** 문서
