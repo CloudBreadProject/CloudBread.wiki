@@ -1,5 +1,7 @@
 Last update : 2016-03-27
+
 If you're looking for English version of this paper, visit **[CloudBread Developer guide link](https://github.com/CloudBreadProject/CloudBread/wiki)**, please.
+
 ##CloudBread Project 가이드
 공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/ 
 이 문서에서는 CloudBread 프로젝트 설치와 개발자를 위한 사용 절차를 소개해 드립니다. 다음과 같은 순서로 진행 가능합니다.
@@ -73,10 +75,10 @@ CloudBread의 전체 데이터베이스 구조 및 테이블 상세 스키마 �
 CloudBread는 클라이언트 게임 개발자의 편의를 위해 Demo 테스트를 위한 서버와 API를 제공합니다.
 API를 테스트 하기 위해서는 개발자 준비사항 문서에 포함된 Postman을 다운로드 후 설치합니다.
 Postman은 REST API를 개발하고 테스트할때 유용한 무료 도구 입니다.
-1. Postman 다운로드 : http://www.getpostman.com/ 에서 다운로드 후 Mac용 또는 Windows Chrome용을 설치
-2. CloudBread에서 API를 테스트 하기 위한 API목록인 Postman **[Collection을 다운로드(2016-03-26버전)](https://raw.githubusercontent.com/wiki/CloudBreadProject/CloudBread/20160326-CloudBread.json.postman_collection)**
-3. 다운로드 한 collection 파일을 Postman에서 "Import"를 누르고 다운로드 한 collection 파일을 import수행
-4. 좌측 collection 탭에 CloudBread collection이 보이면 완료
+- Postman 다운로드 : http://www.getpostman.com/ 에서 다운로드 후 Mac용 또는 Windows Chrome용을 설치
+- CloudBread에서 API를 테스트 하기 위한 API목록인 Postman **[Collection을 다운로드(2016-03-26버전)](https://raw.githubusercontent.com/wiki/CloudBreadProject/CloudBread/20160326-CloudBread.json.postman_collection)**
+- 다운로드 한 collection 파일을 Postman에서 "Import"를 누르고 다운로드 한 collection 파일을 import수행
+- 좌측 collection 탭에 CloudBread collection이 보이면 완료
 
 이제 CloudBread에서 제공하는 API를 DEMO 서버에서 테스트 가능합니다.
 - Demo 서버 주소는 아무때나 변경될 수 있습니다.
@@ -111,7 +113,8 @@ Demo에서 이용되는 프로젝트는 CloudBread-Client-Unity 프로젝트이�
 이 챕터에서는 CloudBread의 DB 구조와 API를 통해 게임 사용자 유입부터 수행하는 기본 흐름을 소개합니다.
 ####Member 작업
 Member는 기본적으로 회원의 계정 정보를 제공합니다. 즉, 로그인 및 메일주소 등의 계정 관련 정보를 저장하고 기록합니다.
-MemberID|MemberPWD|Email|Name1|...|
+
+MemberID|MemberPWD|Email|Name1|...
 ---|---|---|---|---|
 aaa|PWD|메일주소|닉네임|...
 
@@ -127,8 +130,9 @@ aaa|PWD|메일주소|닉네임|...
 - Members = 계정, Gameinfo는 게이머의 속성 정보 저장에 사용
 - Gameinfo의 point는 ＂랭킹＂에 이용되니 반드시 숫자만 사용
 - Name1의 닉네임과 gameinfo의 point가 랭킹으로 활용
-- **CBComSelMember** API로 조회 작업 수행
+- **CBCOMSelMember** API로 조회 작업 수행
 - **CBCOMUdtMember** API로 수정 작업 수행
+
 
 
 
