@@ -3,9 +3,10 @@ Last update : 2016-03-27
 If you're looking for English version of this paper, visit **[CloudBread Developer guide link](https://github.com/CloudBreadProject/CloudBread/wiki)**, please.
 
 ##CloudBread Project 가이드
-공식 프로젝트 링크 : https://github.com/CloudBreadProject/CloudBread
-공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/
-공식 API reference : http://cloudbreadproject.github.io/
+
+- 공식 프로젝트 링크 : https://github.com/CloudBreadProject/CloudBread
+- 공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/
+- 공식 API reference : http://cloudbreadproject.github.io/
 
 이 문서에서는 개발자를 위한 CloudBread 프로젝트 사용 절차를 소개해 드립니다. CloudBread 설치 관련 문서는 **[CloudBread 설치 가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)**를 참고하세요.
 
@@ -149,7 +150,7 @@ bbb|PWD|bbb@bbb.com|닉네임b|...
 
 **FAQ.**
 모든 테이블의 sCol 등은 뭐에 쓰이나?
-- 여분의 컬럼. 해당 값이 가져야할 속성을 저장할때 부족할 경우 sCol에 JSON 형태로 저장 가능. sCol 컬럼은 VARCHAR(MAX)로 대량 데이터 저장이 가능함. 데이터 조회 등의 condition으로 쓰기에 적합하지 않은 데이터를 저장
+- 여분의 컬럼. 해당 값이 가져야할 속성을 저장할때 부족할 경우 sCol에 JSON 형태로 저장 가능. sCol 컬럼은 VARCHAR(MAX)로 대량 데이터 저장이 가능함.
 
 ###GameInfo
 MemberID|Level|Exp|Point|...
@@ -159,12 +160,12 @@ bbb|20|20000|200|...
 
 - GameInfo는 게이머의 전역(global) 속성 값들을 저장하고, 잠시 뒤 소개될 MemberItem과는 다름
 - 1:다의 관계로 아이템과 같은 소유물 저장은 MemberItem을 사용
-- 차차차의 게이머가 소유하는 여러대의 자동차 + 자동차별로 등록된 속성(최고 속력, 차레벨 가속도…) 어떻게 저장 할하는게 좋을까?
-1) Memberitem에 1개의 자동차 + cCol1~10에 아이템의 속성들을 저장
-2) 여분의 컬럼이 부족할 경우 sCol에 json으로 저장 추천
-3) 카테고리 컬럼을 활용해 식별자로 사용
+- "차차차" 같은 게임의 게이머가 소유하는 여러대의 자동차 + 자동차별로 등록된 속성(최고 속력, 차레벨 가속도…) 어떻게 저장 할하는게 좋을까?
+ -  Memberitem에 1개의 자동차 + cCol1~10에 아이템의 속성들을 저장
+ -  여분의 컬럼이 부족할 경우 sCol에 json으로 저장 추천
+ - 카테고리 컬럼을 활용해 식별자로 사용
 - 게이머의 속성으로 보이는 돈, 현금성 아이템 정보는 gameinfo에 저장할까요? 아니면 memberitem에 저장할까요?
-가능하면 memberitem을 추천. 리더보드에 쓰이는 랭킹정보나 게임 플레이어 전역 정보를 제외하면 Item 테이블에 올리고 MemberItem에 저장을 추천
+ - 가능하면 memberitem을 추천. 리더보드에 쓰이는 랭킹정보나 게임 플레이어 전역 정보를 제외하면 Item 테이블에 올리고 MemberItem에 저장을 추천
 - Gameinfo의 point는 "랭킹"에 이용되니 숫자만 사용
 - Name1의 닉네임과 gameinfo의 point가 랭킹으로 활용
 - CBComSelMemberGameInfoes로 조회
@@ -200,12 +201,12 @@ GUID|bbb|ItemList테이블의 ItemID1 참조값|2|상태|...
 GUID|bbb|ItemList테이블의 ItemID2 참조값|6|상태|...
 
 - Member : MemberItem = 1:다 관계로 게이머의 소유물들을 저장하는 중요 테이블
-- 차차차의 여러대의 자동차 + 자동차별로 등록된 속성(최고 속력, 차레벨 가속도…) 어떻게 저장?
-1) Memberitem에 1개의 자동차 + cCol1~10에 저장
-2) 컬럼이 부족할 경우 json으로 sCol에 저장 추천
-3) 카테고리 컬럼을 활용해 식별자로 사용
+- "차차차" 같은 게임의 여러대의 자동차 + 자동차별로 등록된 속성(최고 속력, 차레벨 가속도…) 어떻게 저장?
+ - Memberitem에 1개의 자동차 + cCol1~10에 저장
+ - 컬럼이 부족할 경우 json으로 sCol에 저장 추천
+ - 카테고리 컬럼을 활용해 식별자로 사용
 - 돈, 현금성 아이템 정보는 gameinfo에 저장할까요? 아니면 memberitem에 저장할까요?
-가능하면 memberitem을 쓰세요. 랭크나 플레이어 전역 정보를 제외하면 item에 올리고 memberitem에 저장을 추천
+ - 가능하면 memberitem을 쓰세요. 랭크나 플레이어 전역 정보를 제외하면 item에 올리고 memberitem에 저장을 추천
 - 속성을 저장할 부분이 부족할 경우 sCol 여분의 컬럼을 활용해 여러 정보를 추가 저장 가능
 - **CBSelMemberItems**으로 회원이 소유한 아이템들을 조회
 - **CBComSelMemberItem**으로 1개의 memberitem조회
@@ -214,8 +215,8 @@ GUID|bbb|ItemList테이블의 ItemID2 참조값|6|상태|...
 - **CBAddUseMemberItem**으로 membergameinfo 수정+ memberitem 추가/수정 처리(트렌젝션 처리)
 
 FAQ. 
-INSERT or UPDATE가 API에 존재하는 이유
-- 현재 버전의 CloudBread에서는 UPSERT처리시 사용자의 inventory가 존재할 경우 UPDATE, 존재하지 않을 경우 INSERT로 나눠서 호출하는 구조를 제공합니다. CloudBread는 1:다 관계의 데이터베이스 모델을 사용합니다. UPSERT 로직을 이용해 처리도 가능하지만, 속성 값 암호화 모드를 이용할 경우 UPSERT등의 사용이 불가해 집니다. CloudBread v1 개발시 ASDB(Azure SQL Database)가 v11 버전으로 암호화를 기본 제공하지 않았고, ASDB에서 CLR 이용도 불가해 어플리케이션 차원(CloudBread Core)에서 암호화 후 ASDB에 저장하는 형식만 가능 했으나, 현재 ASDB v12부터는 TDE암호화를 지원해 암호화를 여러 패턴으로 적용 가능합니다.  CloudBread v3에서는 테이블 스키마를 변경해 더 유연하고 안정적인 처리를 제공할 계획 중입니다.
+- INSERT or UPDATE가 API에 존재하는 이유
+현재 버전의 CloudBread에서는 UPSERT처리시 사용자의 inventory가 존재할 경우 UPDATE, 존재하지 않을 경우 INSERT로 나눠서 호출하는 구조를 제공합니다. CloudBread는 1:다 관계의 데이터베이스 모델을 사용합니다. UPSERT 로직을 이용해 처리도 가능하지만, 속성 값 암호화 모드를 이용할 경우 UPSERT등의 사용이 불가해 집니다. CloudBread v1 개발시 ASDB(Azure SQL Database)가 v11 버전으로 암호화를 기본 제공하지 않았고, ASDB에서 CLR 이용도 불가해 어플리케이션 차원(CloudBread Core)에서 암호화 후 ASDB에 저장하는 형식만 가능 했으나, 현재 ASDB v12부터는 TDE암호화를 지원해 암호화를 여러 패턴으로 적용 가능합니다.  CloudBread v3에서는 테이블 스키마를 변경해 더 유연하고 안정적인 처리를 제공할 계획 중입니다.
 
 
 ###Stage
@@ -366,7 +367,9 @@ _ _ _
 - 인증(Authentication)은 CloudBread의 암호화(Encryption)와 별개로 처리됨
 - 안전한 게임 통신을 위해 반드시 인증과 암호화 구성을 권장함
 - Unity에서 인증을 이용하는 방법은 Unity 개발자 가이드 데모 참조 - **[Unity 코딩 Demo youtube](https://goo.gl/4GGXhK)**
-- Postman을 이용해 인증 테스트가 필요한 경우에는 HTTP Header의 "x-zumo-auth"를 인증이 구성된 사이트에서 발급 받아야 합니다. 이를 위해 Windows 개발 환경일 경우 **[CloudBread-Dev-Authkey-Gen-win8.1 프로젝트](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)**를 이용 가능하며, 맥북 개발 환경일 경우 **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** 프로젝트를 이용해 Authkey를 발급받아 HTTP Header의 "x-zumo-auth"에 입력해 요청을 테스트 가능합니다.
+- Postman을 이용해 인증 테스트가 필요한 경우에는 HTTP Header의 "x-zumo-auth"를 인증이 구성된 사이트에서 발급 받아야 합니다. 
+ - 이를 위해 Windows 개발 환경일 경우 **[CloudBread-Dev-Authkey-Gen-win8.1 프로젝트](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)**를 이용 가능하며, 
+ - 맥북 개발 환경일 경우 **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** 프로젝트를 이용해 Authkey를 발급받아 HTTP Header의 "x-zumo-auth"에 입력해 요청을 테스트 가능합니다.
 
 _ _ _
 
