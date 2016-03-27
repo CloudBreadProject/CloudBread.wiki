@@ -69,9 +69,67 @@ Behavior가 게이머의 Action이라면, Action을 기록할 Object가 Database
 
 CloudBread의 전체 데이터베이스 구조 및 테이블 상세 스키마 정보를 보시려면 아래 링크를 참고하세요. **[CloudBread database design](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design)**
 
-###CloudBread DEMO 테스트
+###CloudBread DEMO 및 테스트
 CloudBread는 클라이언트 게임 개발자의 편의를 위해 Demo 테스트를 위한 서버와 API를 제공합니다.
-API를 테스트 하기 위해서는 
+API를 테스트 하기 위해서는 개발자 준비사항 문서에 포함된 Postman을 다운로드 후 설치합니다.
+Postman은 REST API를 개발하고 테스트할때 유용한 무료 도구 입니다.
+1. Postman 다운로드 : http://www.getpostman.com/ 에서 다운로드 후 Mac용 또는 Windows Chrome용을 설치
+2. CloudBread에서 API를 테스트 하기 위한 API목록인 Postman **[Collection을 다운로드(2016-03-26버전)](https://raw.githubusercontent.com/wiki/CloudBreadProject/CloudBread/20160326-CloudBread.json.postman_collection)**
+3. 다운로드 한 collection 파일을 Postman에서 "Import"를 누르고 다운로드 한 collection 파일을 import수행
+4. 좌측 collection 탭에 CloudBread collection이 보이면 완료
+
+이제 CloudBread에서 제공하는 API를 DEMO 서버에서 테스트 가능합니다.
+- Demo 서버 주소는 아무때나 변경될 수 있습니다.
+- 데이터가 주기적으로 초기화 됩니다.
+- 가장 작은 Cloud 단위로 서비스 중입니다. 테스트 목적으로 잠시만 사용 부탁 드립니다.
+
+###CloudBread API 테스트
+Postman collection을 잘 설치했다면 API를 호출 가능합니다.
+- **공지사항 조회 - CBSelNotices** API 호출로 공지사항 데이터를 조회 가능
+- **이벤트 목록 조회 - CBSelGameEvents** API 호출로 현재 사용자가 참여 가능한 이벤트를 조회 가능
+- **도착한 선물 조회 - CBSelGiftItemToMe** API 호출로 현재 사용자에게 도착한 선물을 조회 가능
+- **회원의 게임정보 조회 - CBComSelMemberGameInfoes** API 호출로 현재 게이머의 전역정보 조회 가능
+- **회원의 랭크 조회 - GetMemberRankbyMeberID** API 호출로 특정 회원의 랭크 정보 조회 가능
+- **특정 범위의 랭크 순위 조회 - GetRangeRankerInfo** API 호출로 범위 내의 랭크 정보 조회 가능
+- **1등부터 X등까지 랭크 조회 - CBRank-GetTopXRanker** API 호출로 1등부터 X등까지의 랭크 정보 조회 가능
+- **회원의 아이템 목록 조회 - CBSelMemberItems** API 호출로 특정 회원이 소유한 아이템 목록 조회 가능
+- **구매(IAP) 조회 - CBComSelMemberItemPurchase** API 호출로 특정 회원의 구매(IAP) 정보 조회
+
+CloudBread는 2016년 3월 기준 109개의 Behavior를 지원하고 있습니다. 전체 Behavior 리스트를 보시려면 아래 링크를 참고하세요. **[CloudBread behavior list wiki page](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-behaviors-list)**
+Postman은 개발과 테스트를 위해 이용됩니다. CloudBread의 다양한 API를 게임에서 이용하기 위해서는 게임내 호출하는 예제가 필요합니다. 다음 챕터에서 관련 내용을 보실 수 있습니다.
+
+
+###Unity 개발자를 위한 CloudBread API 호출 Demo
+국내외에서 게임 개발에 가장 많이 이용되는 미들웨어 게임 엔진인 Unity를 이용해 CloudBread API를 호출하는 방안을 소개해 드립니다. 
+
+- **[Unity 코딩 Demo youtube](https://goo.gl/4GGXhK)**
+
+Demo에서 이용되는 프로젝트는 CloudBread-Client-Unity 프로젝트이며, 다음 링크에서 보실 수 있습니다.
+- **[CloudBread-Client-Unity 프로젝트 ](https://github.com/CloudBreadProject/CloudBread-Client-Unity)**
+
+###CloudBread 데이터베이스 구조, API 실행 과정 소개
+이 챕터에서는 CloudBread의 DB 구조와 API를 통해 게임 사용자 유입부터 수행하는 기본 흐름을 소개합니다.
+####Member 작업
+Member는 기본적으로 회원의 계정 정보를 제공합니다. 즉, 로그인 및 메일주소 등의 계정 관련 정보를 저장하고 기록합니다.
+MemberID|MemberPWD|Email|Name1|...|
+---|---|---|---|---|
+aaa|PWD|메일주소|닉네임|...
+
+- CloudBread v2.0.x 부터는 기본 외부 인증(Facebook 인증, Google ID, Microsoft ID, 카카오 인증 등)을 이용합니다.
+- Memberid는 외부 인증 제공자가 만들어주는 회원의 고유 id를 기록합니다.
+- MemberPWD는 CloudBread v2.0.x 이상부터 사용하지 않습니다. 잠시 뒤, *인증처리*에서 상세하게 소개합니다.
+- 인증 과정에서 권한 부여를 통해 email이나 nickname을 받거나, 사용자 입력을 통해 email, nickname을 받습니다.
+- Postman의 **CBSelLoginIDDupeCheck** API를 이용해 Email과 Name1의 중복을 검사합니다.
+- Email은 나중에 CS 및 사용자 식별 목적으로 필요합니다.
+- Name1은 “닉네임”으로 Rank - leader board 등에서 활용됩니다.
+- 넣을때는 **InsRegMember** API를 이용합니다.
+- InsRegMember는 내부적으로 Members와 Gameinfo에 동시에 입력하는 로직을 수행합니다.
+- Members = 계정, Gameinfo는 게이머의 속성 정보 저장에 사용
+- Gameinfo의 point는 ＂랭킹＂에 이용되니 반드시 숫자만 사용
+- Name1의 닉네임과 gameinfo의 point가 랭킹으로 활용
+- **CBComSelMember** API로 조회 작업 수행
+- **CBCOMUdtMember** API로 수정 작업 수행
+
 
 
 ###Getting Started Guide
