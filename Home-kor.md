@@ -90,6 +90,8 @@ Postman은 REST API를 개발하고 테스트할때 유용한 무료 도구 입�
 - 데이터가 주기적으로 초기화 됩니다.
 - 가장 작은 Cloud 단위로 서비스 중입니다. 테스트 목적으로 잠시만 사용 부탁 드립니다.
 
+_ _ _
+
 ###CloudBread API 테스트
 Postman collection을 잘 설치했다면 API를 호출 가능합니다.
 - **공지사항 조회 - CBSelNotices** API 호출로 공지사항 데이터를 조회 가능
@@ -347,6 +349,50 @@ NickName|Point|Rank|...
 - **GetTopXRanker**로 top x ranker 리스트 조회
 - **GetRangeRankerInfo**로 순위 범위의 member를 조회
 - **GetMemberRankByID**로 사용자의 랭크 순위를 조회
+
+_ _ _
+
+###인증(Authentication)
+- Facebook, google id, Microsoft id, twitter id 등의 인증이 기본 가능하며, Kakao 인증 등을 확장 가능합니다.
+- 인증을 하면 API 요청시 포함되는 MemberID는 자동 **sid**로 치환됨
+- sid는 인증제공자(facebook 등)이 제공하는 회원의 고유값
+- DEMO 용도로 https://cb2-auth-demo.azurewebsites.net/ 서버에서 테스트 가능
+- sid는 서버에서만 저장, 조회에 처리되고 클라이언트로 sid가 내려오지 않음(x-zumo-auth 토큰만 주고받음)
+- CloudBread의 모든 API는 sid가 존재하면(서버에 인증 구성이 완료되면) 자동으로 클라이언트가 보내는 MemberID를 무시하고 sid로 치환시킴
+- 개발 단계에서는 memberid를 보내고 배포 단계에서 sid를 이용도 가능
+- 인증(Authentication)은 CloudBread의 암호화(Encryption)와 별개로 처리됨
+- 안전한 게임 통신을 위해 반드시 인증과 암호화 구성을 권장함
+- Unity에서 인증을 이용하는 방법은 Unity 개발자 가이드 데모 참조 - **[Unity 코딩 Demo youtube](https://goo.gl/4GGXhK)**
+
+_ _ _
+
+###암호화(Encryption)
+- Crypt 처리로 web.config의 설정을 이용해 AES256 암호화 처리 가능
+```
+    <!-- Encryption configuration. 암호화 설정-->
+    <add key="CloudBreadCryptSetting" value="AES256"></add>
+    <add key="CloudBreadCryptKey" value="1234567890123456"></add>
+    <add key="CloudBreadCryptIV" value="1234567890123456"></add>
+```
+- 클라이언트에서 암호화 구성을 수행해 CloudBread API를 호출
+- 암호화되어 전달된 텍스트를 CloudBread가 복호화해 서버에 저장
+- 암호화 설정시 자동 클라이언트에 암호화된 문자열 response
+- **[CloudBread-Encrypt-Text-Tool](https://github.com/CloudBreadProject/CloudBread-Encrypt-Text-Tool)**로 암호화 복호화를 개발시 문자열 테스트 가능
+- Postman에 기본 설정된 예제(Encrypt로 시작)를 활용 가능
+- DEMO 용도로, "https://cb2-demo.azurewebsites.net" 서버 이용 가능
+
+_ _ _
+
+###Socket 서버
+- 게이머간 실시간 통신에 이용
+- Socket.io로 개발
+- Android, iOS 등 다양한 SDK를 지원(유니티 포함)
+- 그룹 제공
+- 클라이언트는 인증을 위해 CBSocketAuth API를 CloudBread 에 요청
+- 토큰은 Redis 캐시에 저장됨
+- 클라이언트는 토큰 정보를 Socket서버로 보냄 
+- Socket 서버가 CloudBread에게 token을 Validate 하고 실시간 통신 시작
+- **[CloudBread-Socket 프로젝트](https://github.com/CloudBreadProject/CloudBread-Socket**)와 **[CloudBread-Socket-React](https://github.com/CloudBreadProject/CloudBread-Socket-React)** 프로젝트 참조
 
 
 문서의 끝입니다.
