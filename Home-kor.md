@@ -3,7 +3,9 @@ Last update : 2016-03-27
 If you're looking for English version of this paper, visit **[CloudBread Developer guide link](https://github.com/CloudBreadProject/CloudBread/wiki)**, please.
 
 ##CloudBread Project 가이드
+공식 프로젝트 링크 : https://github.com/CloudBreadProject/CloudBread
 공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/
+공식 API reference : http://cloudbreadproject.github.io/
 
 이 문서에서는 개발자를 위한 CloudBread 프로젝트 사용 절차를 소개해 드립니다. CloudBread 설치 관련 문서는 **[CloudBread 설치 가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)**를 참고하세요.
 
@@ -170,6 +172,7 @@ bbb|20|20000|200|...
 
 ###ItemList
 아이템 목록 테이블
+
 ItemID|ItemName|Price|Category|...
 ---|---|---|---|---|
 GUID|아이템1|100|소모성아이템|...
@@ -363,6 +366,7 @@ _ _ _
 - 인증(Authentication)은 CloudBread의 암호화(Encryption)와 별개로 처리됨
 - 안전한 게임 통신을 위해 반드시 인증과 암호화 구성을 권장함
 - Unity에서 인증을 이용하는 방법은 Unity 개발자 가이드 데모 참조 - **[Unity 코딩 Demo youtube](https://goo.gl/4GGXhK)**
+- Postman을 이용해 인증 테스트가 필요한 경우에는 HTTP Header의 "x-zumo-auth"를 인증이 구성된 사이트에서 발급 받아야 합니다. 이를 위해 Windows 개발 환경일 경우 **[CloudBread-Dev-Authkey-Gen-win8.1 프로젝트](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)**를 이용 가능하며, 맥북 개발 환경일 경우 **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** 프로젝트를 이용해 Authkey를 발급받아 HTTP Header의 "x-zumo-auth"에 입력해 요청을 테스트 가능합니다.
 
 _ _ _
 
