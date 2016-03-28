@@ -399,7 +399,7 @@ _ _ _
 - 토큰은 Redis 캐시에 저장됨
 - 클라이언트는 토큰 정보를 Socket서버로 보냄 
 - Socket 서버가 CloudBread에게 token을 Validate 하고 실시간 통신 시작
-- **[CloudBread-Socket 프로젝트](https://github.com/CloudBreadProject/CloudBread-Socket**)와 **[CloudBread-Socket-React](https://github.com/CloudBreadProject/CloudBread-Socket-React)** 프로젝트 참조
+- **[CloudBread-Socket 프로젝트](https://github.com/CloudBreadProject/CloudBread-Socket)**와 **[CloudBread-Socket-React](https://github.com/CloudBreadProject/CloudBread-Socket-React)** 프로젝트 참조
 
 
 문서의 끝입니다.

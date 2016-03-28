@@ -246,7 +246,20 @@ CloudBreadRankSortedSet|cbrank|Redis에 저장되는 rank 기능 처리 Redis So
 CloudBreadFillRedisRankSetOnStartup|true|최초 시작시 redis cache에 rank 정보를 채우는 처리 수행 여부
 CloudBreadGameLogExpTimeDays|365|redis에 로그 데이터 적재시 로그 데이터 기본 저장일(게임 로그 저장 in-memory queue 서비스로 사용되는 것이며, Scheduler에 의해 batch로 Azure table Storage로 저장하는 패턴)
 
-CloudBread 설정이 완료 되었습니다. 다음으로 CloudBread Socket 배포와 설정이 필요합니다.
+CloudBread 설정이 완료 되었습니다.
+
+###Postman의 테스트 URL을 변경
+여기까지 완료 하셨다면, 이제 CloudBread를 개발/테스트 도구인 Postman의 URL을 일괄 변경해야 합니다.
+- https://github.com/CloudBreadProject/CloudBread/wiki/Home-kor 링크에서 Postman collection 파일을 다운로드 합니다. 
+- 다운로드 후, collection 파일을 메모장 등에서 열고(Json 포맷) 기존 테스트 URL을 직접 구성한 서버의 URL로 일괄 변경(Find & Replace)합니다. 
+
+Postman collection에서 CloudBread는 세개의 demo서버 링크를 제공합니다.
+- https://cb2-demo.azurewebsites.net/ : 일반 Postman 테스트 서버
+- https://cb2-auth-demo.azurewebsites.net/ : Postman 인증 테스트 서버
+- https://cb2-crypt-demo.azurewebsites.net/ : Postman 암호화 테스트 서버
+위 링크를 모두 직접 구성한 서버의 주소로 Postman collection 파일에서 변경하세요. 변경이 완료되면 저장하시고 Postman을 열면 자신이 직접 구성한 서버로 Postman 연결해 개발 및 테스트가 가능합니다.
+
+다음으로 CloudBread Socket 배포와 설정이 필요합니다.
 
 _ _ _
 
@@ -455,3 +468,7 @@ _ _ _
 ###CloudBread 캠프 - CloudBread-Admin-Web 구성
 
 TODO
+
+_ _ _
+
+
