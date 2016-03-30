@@ -83,7 +83,7 @@ Socket 서버|[웹 앱(Web App)](https://azure.microsoft.com/ko-kr/documentation
 로그데이터 저장|[저장소 계정(Storage Accounts)](https://azure.microsoft.com/ko-kr/documentation/articles/storage-introduction/)|examplecbstrdev
 Push 알림|[알림 허브 name space](https://azure.microsoft.com/ko-kr/documentation/articles/notification-hubs-overview/)|examplecbpushnndev
 Push 알림|[알림 허브(Notification Hub)](https://azure.microsoft.com/ko-kr/documentation/articles/notification-hubs-overview/)|example-cb-push-nh-dev
-
+CloudBread, 소켓, Admin-Web 서비스 계획|[앱 서비스 계획(App Service Plan)](https://azure.microsoft.com/ko-kr/documentation/articles/azure-web-sites-web-hosting-plans-in-depth-overview/)| example-cb-xxx-asp-dev
 위와 같은 인스턴스가 Azure에 자동 생성됩니다.
 _ _ _
 
