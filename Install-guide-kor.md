@@ -68,6 +68,22 @@ SQL server login password|8자 이상. 특수문자를 하나 이상 포함
 배포가 10분 이내로 모든 리소스들을 사용할 수 있습니다.
 파라미터 입력에 주의만 해주시면 모든 리소스가 배포에 성공 할 수 있습니다.
 
+###ARM 배포 후 생성되는 인스턴스
+배포가 완료되면 다음과 같은 Microsoft Azure 인스턴스들이 생성됩니다. "example"이라는 이름으로 배포를 할 경우
+역할|Azure 인스턴스 타입|인스턴스 이름
+---|---|
+서비스 그룹|[리소스 그룹(Resource Group)](https://azure.microsoft.com/ko-kr/documentation/articles/resource-group-portal/)|생성한 리소스 그룹 이름
+CloudBread 서버|[모바일 앱(Mobile App)](https://azure.microsoft.com/ko-kr/documentation/articles/app-service-mobile-value-prop/)|example-cb-fe-ma-dev
+Admin-Web 서버|[API 앱(API App)](https://azure.microsoft.com/ko-kr/documentation/articles/app-service-api-apps-why-best-platform/)|example-cb-adminweb-wa-dev
+Socket 서버|[웹 앱(Web App)](https://azure.microsoft.com/ko-kr/documentation/articles/app-service-web-overview/)|example-cb-socket-wa-dev
+랭킹, 소켓서버 인증, 대량로그 중간 저장소|[Azure Redis Cache](https://azure.microsoft.com/ko-kr/services/cache/)|example-cb-redis-dev
+게임 데이터 저장|[Azure SQL 서버](https://azure.microsoft.com/ko-kr/documentation/articles/sql-database-technical-overview/)|example-cb-sqlsvr-dev
+게임 데이터 저장 DB|[Azure SQL 데이터베이스](https://azure.microsoft.com/ko-kr/documentation/articles/sql-database-technical-overview/)|example-cb-sqldb-dev
+로그데이터 저장|[저장소 계정(Storage Accounts)](https://azure.microsoft.com/ko-kr/documentation/articles/storage-introduction/)|examplecbstrdev
+Push 알림|[알림 허브 name space](https://azure.microsoft.com/ko-kr/documentation/articles/notification-hubs-overview/)|examplecbpushnndev
+Push 알림|[알림 허브(Notification Hub)](https://azure.microsoft.com/ko-kr/documentation/articles/notification-hubs-overview/)|example-cb-push-nh-dev
+
+위와 같은 인스턴스가 Azure에 자동 생성됩니다.
 _ _ _
 
 ###CloudBread 코드 배포

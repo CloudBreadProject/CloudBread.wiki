@@ -366,8 +366,15 @@ _ _ _
 - 개발 단계에서는 memberid를 보내고 배포 단계에서 sid를 이용도 가능
 - 인증(Authentication)은 CloudBread의 암호화(Encryption)와 별개로 처리됨
 - 안전한 게임 통신을 위해 반드시 인증과 암호화 구성을 권장함
+- CloudBread 서버(Azure Mobile App - 모바일 앱)에 인증 서버 구성 방안
+ - Facebook : https://goo.gl/d0ZeQT
+ - Google ID : https://goo.gl/4oyM4S
+ - Microsoft Account : https://goo.gl/Wvn2fe
+ - Twitter : https://goo.gl/ZdR4qa
+ - Active Directory(자체인증) : https://goo.gl/WD76Ch
+위 링크의 인증 제공자를 통해 인증을 CloudBread 서버(Azure Mobile App - 모바일 앱)에 인증을 구성
 - Unity에서 인증을 이용하는 방법은 Unity 개발자 가이드 데모 참조 - **[Unity 코딩 Demo youtube](https://goo.gl/4GGXhK)**
-- Postman을 이용해 인증 테스트가 필요한 경우에는 HTTP Header의 "x-zumo-auth"를 인증이 구성된 사이트에서 발급 받아야 합니다. 
+- Postman을 이용해 인증 테스트가 필요한 경우에는 HTTP Header의 "x-zumo-auth"를 인증이 구성된 사이트에서 발급 받아야 합니다.
  - 이를 위해 Windows 개발 환경일 경우 **[CloudBread-Dev-Authkey-Gen-win8.1 프로젝트](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)**를 이용 가능하며, 
  - 맥북 개발 환경일 경우 **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** 프로젝트를 이용해 Authkey를 발급받아 HTTP Header의 "x-zumo-auth"에 입력해 요청을 테스트 가능합니다.
 
