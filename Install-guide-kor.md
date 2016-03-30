@@ -70,6 +70,7 @@ SQL server login password|8자 이상. 특수문자를 하나 이상 포함
 
 ###ARM 배포 후 생성되는 인스턴스
 배포가 완료되면 다음과 같은 Microsoft Azure 인스턴스들이 생성됩니다. "example"이라는 이름으로 배포를 할 경우
+
 역할|Azure 인스턴스 타입|인스턴스 이름
 ---|---|
 서비스 그룹|[리소스 그룹(Resource Group)](https://azure.microsoft.com/ko-kr/documentation/articles/resource-group-portal/)|생성한 리소스 그룹 이름
