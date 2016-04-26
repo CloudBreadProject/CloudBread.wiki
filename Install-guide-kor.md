@@ -20,6 +20,7 @@ _ _ _
 - Microsoft ID 가입 후 체크 : 가입 여부 확인은, https://mail.live.com 에 접속해 메일박스가 보이면 정상 계정입니다.
 - Microsoft Azure 등록 : CloudBread는 Microsoft Azure 클라우드 서비스의 PaaS 플랫폼을 이용해 개발되었습니다. CloudBread를 배포하기 위해서 먼저, Azure 등록을 수행해야 하며 무료 등록을 다음 링크에서 수행 가능합니다.(Chrome 브라우저에서 불가하며, IE도 버전에 따라 설치가 안될 수 있다고 합니다.) https://azure.microsoft.com/ko-kr/free/
  - 무료로 Azure를 사용하기 위해 추가적으로, MSDN 구독이 있거나, Startup - BizSpark 가입자일 경우에도 무료로 사용 가능합니다.
+ - 2015년 4월 공개된 [Visual Studio Dev Essentials](https://myprodscussu1.app.vssubscriptions.visualstudio.com)에서 매월 충전되는 25불 무료 크레딧도 가능합니다.
 - Github 가입 : https://github.com/ 에서 가입 하세요. 자신의 Repository로 Fork 할때 필요합니다.
 - Slack 가입 : http://slack.com 에서 가입하시고, 기본 그룹을 설정하세요.(CloudBread Scheduler 서비스의 알림 용도로 기본 사용)
 - 유니티 개발자라면, Unity Studio 5.0 이상 설치 : [Unity 다운로드 페이지](http://unity3d.com/kr/get-unity/download?ref=personal)에서 받으실 수 있습니다.

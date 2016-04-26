@@ -393,7 +393,7 @@ _ _ _
 - 암호화 설정시 자동 클라이언트에 암호화된 문자열 response
 - **[CloudBread-Encrypt-Text-Tool](https://github.com/CloudBreadProject/CloudBread-Encrypt-Text-Tool)**로 암호화 복호화를 개발시 문자열 테스트 가능
 - Postman에 기본 설정된 예제(Encrypt로 시작)를 활용 가능
-- DEMO 용도로, "https://cb2-demo.azurewebsites.net" 서버 이용 가능
+- DEMO 용도로, "https://cb2-crypt-demo.azurewebsites.net" 서버 이용 가능
 
 _ _ _
 
