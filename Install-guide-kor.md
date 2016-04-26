@@ -275,7 +275,7 @@ Postman collection에서 CloudBread는 세개의 demo서버 링크를 제공합�
 - https://cb2-demo.azurewebsites.net/ : 일반 Postman 테스트 서버
 - https://cb2-auth-demo.azurewebsites.net/ : Postman 인증 테스트 서버
 - https://cb2-crypt-demo.azurewebsites.net/ : Postman 암호화 테스트 서버
-위 링크를 모두 직접 구성한 서버의 주소로 Postman collection 파일에서 변경하세요. 변경이 완료되면 저장하시고 Postman을 열면 자신이 직접 구성한 서버로 Postman 연결해 개발 및 테스트가 가능합니다.
+위 링크를 모두 직접 구성한 서버의 주소로 Postman collection 파일에서 변경하세요.(Demo 목적으로 세개의 서버로 나뉘어져 있으나, 실제 구성하신 서버는 config 설정 변경만으로 모두 사용 가능합니다) 변경이 완료되면 저장하시고 Postman을 열면 자신이 직접 구성한 서버로 Postman 연결해 개발 및 테스트가 가능합니다.
 
 다음으로 CloudBread Socket 배포와 설정이 필요합니다.
 
@@ -283,7 +283,7 @@ _ _ _
 
 ###CloudBread-Socket 설치
 
-이 문서는 실시간 양방향 통신을 위한 [CloudBread-Socket](https://github.com/CloudBreadProject/CloudBread-Socket)프로젝트 설치 방법에 대해 기술합니다.
+이 문서는 실시간 양방향 통신을 위한 [CloudBread-Socket](https://github.com/CloudBreadProject/CloudBread-Socket)프로젝트 설치 방법에 대해 기술합니다. (만약, 실시간 양방향 통신(Peer-to-Peer) 기능을 이용하지 않을 경우 설치 하지 않으셔도 됩니다.)
 
 CloudBread-Socket 서버 설치 과정 데모 영상 : **[소켓 서버 설치](https://youtu.be/woMIke_N9Rc)**
 
