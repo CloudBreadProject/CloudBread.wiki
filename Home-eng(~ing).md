@@ -1,156 +1,157 @@
-Last update : 2016-03-27
+Last update : 2016-05-11
 
-If you're looking for English version of this paper, visit **[CloudBread Developer guide link](https://github.com/CloudBreadProject/CloudBread/wiki)**, please.
+##CloudBread Project Guide
 
-##CloudBread Project 가이드
+- Official Project link : https://github.com/CloudBreadProject/CloudBread
+- Official Project SNS(Facebook) group : https://www.facebook.com/groups/cloudBreadProject/
+- Official API reference : http://cloudbreadproject.github.io/
 
-- 공식 프로젝트 링크 : https://github.com/CloudBreadProject/CloudBread
-- 공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/
-- 공식 API reference : http://cloudbreadproject.github.io/
+This document introduces CloudBread using procedure for developers. If you want to find document about install guide, refer to **[CloudBread install guide](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)**
 
-이 문서에서는 개발자를 위한 CloudBread 프로젝트 사용 절차를 소개해 드립니다. CloudBread 설치 관련 문서는 **[CloudBread 설치 가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)**를 참고하세요.
+###Open source Project
+CloudBread is free opensource project(**MIT License**) that provide almost function for mobile app and game.
 
-###오픈소스 프로젝트
-CloudBread는 모바일 게임과 모바일 앱을 위한 대부분의 기능을 제공하는 무료 오픈소스(**MIT 라이센스**) 프로젝트
+**Povide more than 100 Business Logic**
+- Mobile game developers can focused on developing mobile app
+- Only call the CloudBread API adjusted parameters
+- Provide example test app, Postman collection for development and test
+- Do not have to make the function of calling Restful API
 
-**100여개의 Business Logic을 기본 제공**
-- 모바일 게임 개발자는 앱 개발만 집중
-- CloudBread가 제공하는 API들을 파라미터만 맞춰 호출
-- 개발 및 테스트를 위한 Postman 컬렉션과 예제 테스트 앱 제공
-- Restful API를 호출하는 함수를 따로 만들 필요 없음
+**Construct the small~large scale of back-end server by Cloud**
+- Cloud's advantages use as it is, thereby develop in cloud environment.
+- If server were extended, mobile game and app are not changed.
+- Select the Scale-up and Scale-out are free.
+- Only use the fitable game services. ( except the real time communication, deal with bulk of log data and so on... )
 
-**클라우드를 활용한 최소~최대 규모 백엔드 서버 구축**
-- 클라우드 환경을 기본 아키텍처로 개발해 클라우드의 장점을 그대로 사용
-- 서버가 확장되어도 모바일 게임과 앱의 코드는 바뀌지 않음
-- 수직확장(Scale-up)과 수형확장(Scale-out) 선택은 자유
-- 게임의 성격에 맞는 서비스만 사용 가능(실시간 통신 기능 제외, 대량로그 처리 기능 제외 등)
-
-**보안, 관리 및 통계 정보 제공**
-- 인증(Authentication)과 데이터 암호화(AES256)을 선택적 사용 가능
-- GM 관리자 도구 제공 (CloudBread-Admin-Web 프로젝트)
-- 기본 통계를 위한 배치(DAU, HAU, DARPU 등) 제공
-- 무료 기술 교육 제공(해카톤 및 캠프)
+**Provide security, administration and information of statistics**
+- Selectively use the Authentication and Data encryption(AES256)
+- Provide GM admin tool (CloudBread-Admin-Web project)
+- Provide batch for basic statistics (DAU, HAU, DARPU ...)
+- Provide free tech education (Hackathon, Camp ...)
 
 _ _ _
 
-###CloudBread 서버와 게임 클라이언트 통신
-CloudBread는 API서버(Core)와 실시간 통신을 위한 Socket 서버를 선택해 사용 가능합니다. CloudBread와 게임 클라이언트와의 통신은 아래처럼 이루어집니다. 실시간 커뮤니케이션 부분은 뒤에서 더 설명해 드립니다.
-- HTTP 프로토콜
+###CloudBread server and game client communication
+CloudBread can selectively use real time Socket server to API server(Core server). Communication between cloudBread and game client is as below. Real time communication part descript later. 
+- HTTP protocol
 - Restful API
-- JSON 형식
+- JSON format
 
-예를 들어, 이벤트 조회 API **SelGameEvents**  HTTP Request 구조
+For example, check event API **SelGameEvents**  HTTP Request structure
 ```
 {
     memberID = "member1"
 }
 ```
-**SelGameEvents**가 리턴하는 HTTP Response 구조
+**SelGameEvents** return to HTTP Response structure
 ```
 {
-	EventID ="eventID1", EventName="크리스탈1", 기간=…
-	EventID =“"ventID2", EventName="좋은템1", 기간=…
-	EventID ="eventID13", EventName="보너스아이템", 기간=…
+	EventID ="eventID1", EventName="cristal1", period=…
+	EventID =“"ventID2", EventName="good item1", period=…
+	EventID ="eventID13", EventName="bonus item", period=…
 }
 ```
-**SelGameEvents**와 같은 API를 CloudBread에서는 Behavior로 분류하고, 각 Behavior들을 일반화한 API를 제공합니다. 즉, API Game Logic = Behavior이고 Game Logic = API이기 때문에 API 기능을 추가하거나 변경할 경우 프레임워크를 통해 손쉽게 수정도 가능합니다.
+In CloudBread, APIs such as **SelGameEvents** are labeled as Behavior and give generalized APIs. In other words, API Game Logic = Behavior and Game Logic = API. So, if you add or fix the API functions, you can modify easily through framework. 
 
-**CloudBread가 제공하는 Behavior 리스트**
-CloudBread는 2016년 3월 기준 109개의 Behavior를 지원하고 있습니다. 전체 Behavior 리스트를 보시려면 아래 링크를 참고하세요. **[CloudBread behavior list wiki page](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-behaviors-list)**
+**CloudBread's Behavior list**
+CloudBread support 109 Behavior on Mar 2016 basis. If refer to all of the Behavior list, go to the below link. 
+**[CloudBread behavior list wiki page](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-behaviors-list)**
 
-**CloudBread 데이터가 저장되는 데이터베이스**
-Behavior가 게이머의 Action이라면, Action을 기록할 Object가 Database 입니다. 예를 들어, 다음과 같은 데이터베이스의 테이블에 정보가 기록됩니다.
+**CloudBread's Databases**
+If Behavior is gamer's Action, registed Action Object is Database. For example, recored the database information as below.
 
-정보|데이터베이스 테이블|
+info|database table|
 ---|---|
-회원|Member
-관리자|Admin
-구매|Purchase
-아이템|Item
-멤버아이템|MemberItem
-게임정보|GameInfo
-스테이지|Stage
-선물|Gift
-공지사항|Notice
-이벤트|Event
-쿠폰|Coupon
+Member|Member
+Admin|Admin
+Purchase|Purchase
+Item|Item
+Member item|MemberItem
+Game information|GameInfo
+Stage|Stage
+Gift|Gift
+Notification|Notice
+Event|Event
+Coupon|Coupon
 
-CloudBread의 전체 데이터베이스 구조 및 테이블 상세 스키마 정보를 보시려면 아래 링크를 참고하세요. **[CloudBread database design](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design)**
-
-_ _ _
-
-###CloudBread DEMO 및 테스트
-CloudBread는 클라이언트 게임 개발자의 편의를 위해 Demo 테스트를 위한 서버와 API를 제공합니다.
-API를 테스트 하기 위해서는 개발자 준비사항 문서에 포함된 Postman을 다운로드 후 설치합니다.
-Postman은 REST API를 개발하고 테스트할때 유용한 무료 도구 입니다.
-- Postman 다운로드 : http://www.getpostman.com/ 에서 다운로드 후 Mac용 또는 Windows Chrome용을 설치
-- CloudBread에서 API를 테스트 하기 위한 API목록인 Postman **[Collection을 다운로드(2016-03-26버전)](https://raw.githubusercontent.com/wiki/CloudBreadProject/CloudBread/20160326-CloudBread.json.postman_collection)**
-- 다운로드 한 collection 파일을 Postman에서 "Import"를 누르고 다운로드 한 collection 파일을 import수행
-- 좌측 collection 탭에 CloudBread collection이 보이면 완료
-
-이제 CloudBread에서 제공하는 API를 DEMO 서버에서 테스트 가능합니다.
-- Demo 서버 주소는 아무때나 변경될 수 있습니다.
-- 데이터가 주기적으로 초기화 됩니다.
-- 가장 작은 Cloud 단위로 서비스 중입니다. 테스트 목적으로 잠시만 사용 부탁 드립니다.
+If you want to refer to CloudBread's all of database structure and detail schema info, go to the below link. 
+**[CloudBread database design](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design)**
 
 _ _ _
 
-###CloudBread API 테스트
-Postman collection을 잘 설치했다면 API를 호출 가능합니다.
-- **공지사항 조회 - CBSelNotices** API 호출로 공지사항 데이터를 조회 가능
-- **이벤트 목록 조회 - CBSelGameEvents** API 호출로 현재 사용자가 참여 가능한 이벤트를 조회 가능
-- **도착한 선물 조회 - CBSelGiftItemToMe** API 호출로 현재 사용자에게 도착한 선물을 조회 가능
-- **회원의 게임정보 조회 - CBComSelMemberGameInfoes** API 호출로 현재 게이머의 전역정보 조회 가능
-- **회원의 랭크 조회 - GetMemberRankbyMeberID** API 호출로 특정 회원의 랭크 정보 조회 가능
-- **특정 범위의 랭크 순위 조회 - GetRangeRankerInfo** API 호출로 범위 내의 랭크 정보 조회 가능
-- **1등부터 X등까지 랭크 조회 - CBRank-GetTopXRanker** API 호출로 1등부터 X등까지의 랭크 정보 조회 가능
-- **회원의 아이템 목록 조회 - CBSelMemberItems** API 호출로 특정 회원이 소유한 아이템 목록 조회 가능
-- **구매(IAP) 조회 - CBComSelMemberItemPurchase** API 호출로 특정 회원의 구매(IAP) 정보 조회
+###CloudBread DEMO and Test
+CloudBread provide Server and API for Demo test to client game developers.
+If you want to test the API, Download the Postman included in developer preparation doc. 
+Postman is very useful free tool for developing the REST API.
+- Postman Download : Go to http://www.getpostman.com/ and Mac or Windows Chrome version download.
+- API list for test in CloudBread **[Collection download(2016-03-26 ver)](https://raw.githubusercontent.com/wiki/CloudBreadProject/CloudBread/20160326-CloudBread.json.postman_collection)**
+- In Postman, click the "Import" button and apply the downloaded collection file.
+- Collection tab in left side, Complete in case you find CloudBread collection.
 
-CloudBread는 2016년 3월 기준 109개의 Behavior를 지원하고 있습니다. 전체 Behavior 리스트를 보시려면 아래 링크를 참고하세요. **[CloudBread behavior list wiki page](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-behaviors-list)**
-
-Postman은 CloudBread 개발과 테스트를 위해 이용됩니다. CloudBread의 다양한 API를 게임에서 이용하기 위해서는 게임내 호출하는 예제가 필요합니다. 다음 챕터에서 관련 내용을 보실 수 있습니다.
+Now, you can test CloudBread's API in DEMO server.
+- Demo server address can be changed any time.
+- Data is initialized periodically.
+- Demo server is smallest price of cloud service. Please, only use purpose of test.
 
 _ _ _
 
-###Unity 개발자를 위한 CloudBread API 호출 Demo
-국내외에서 게임 개발에 가장 많이 이용되는 미들웨어 게임 엔진인 Unity를 이용해 CloudBread API를 호출하는 방안을 소개해 드립니다. 
+###CloudBread API Test
+If you instgall Postman collection well, you can call the API.
+- **Notification inquiry - CBSelNotices** API call, can check notification data.
+- **Event list inquiry - CBSelGameEvents** API call, can check if this user can participate the event.
+- **Arrived gift inquiry - CBSelGiftItemToMe** API call, can check the arrived gift of user.
+- **Member's info inquiry - CBComSelMemberGameInfoes** API call, can check gamer's info.
+- **Member rank inquiry - GetMemberRankbyMeberID** API call, can check user's rank.
+- **specific range ranking inquiry - GetRangeRankerInfo** API call, can check a range of rank.
+- **First ~ xth rank inquiry - CBRank-GetTopXRanker** API call, can check first~Xth rank.
+- **Member's item list inquiry - CBSelMemberItems** API call, can check gamer's item list info.
+- **Purchase(IAP) inquiry - CBComSelMemberItemPurchase** API call, can check purchase(IAP) info.
 
-- **[Unity 코딩 Demo youtube](https://goo.gl/4GGXhK)**
+CloudBread support 109 Behavior on Mar 2016 basis. If refer to all of the Behavior list, go to the below link. 
+**[CloudBread behavior list wiki page](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-behaviors-list)**
 
-Demo에서 이용되는 프로젝트는 CloudBread-Client-Unity 프로젝트이며, 다음 링크에서 보실 수 있습니다.
-- **[CloudBread-Client-Unity 프로젝트 ](https://github.com/CloudBreadProject/CloudBread-Client-Unity)**
+Postman is used for CloudBread development and test. For use of CloudBread's various API, you need example of calling API in game. You can see next chapter.
 
 _ _ _
 
-###CloudBread 데이터베이스 구조, API 실행 과정 소개
-이 챕터에서는 CloudBread의 DB 구조와 API를 통해 게임 사용자 유입부터 수행하는 기본 흐름을 소개합니다.
-####Member 작업
-Member는 기본적으로 회원의 계정 정보를 제공합니다. 즉, 로그인 및 메일주소 등의 계정 관련 정보를 저장하고 기록합니다.
+###For Unity developers, CloudBread's API call Demo
+Using the famous game engine 'Unity', We introduce how to CloudBread's API call.
+
+- **[Unity coding Demo youtube](https://goo.gl/4GGXhK)**
+
+Project in Demo is CloudBread-Client-Unity project, and you watch the here the link.
+- **[CloudBread-Client-Unity Project ](https://github.com/CloudBreadProject/CloudBread-Client-Unity)**
+
+_ _ _
+
+###Introduce CloudBread Database structure, API process course
+This chapter introduce the CloudBread's DB structure and basic flow through the API.
+####Member operation
+Member fundamentally provide member's account info. Namely, Record the information of login, mail address and so on.
 
 MemberID|MemberPWD|Email|Name1|...
 ---|---|---|---|---|
-aaa|PWD|aaa@aaa.com|닉네임a|...
-bbb|PWD|bbb@bbb.com|닉네임b|...
+aaa|PWD|aaa@aaa.com|nickname a|...
+bbb|PWD|bbb@bbb.com|nickname b|...
 
-- CloudBread v2.0.x 부터는 기본 외부 인증(Facebook 인증, Google ID, Microsoft ID, 카카오 인증 등)을 이용합니다.
-- Memberid는 외부 인증 제공자가 만들어주는 회원의 고유 id를 기록합니다.
-- MemberPWD는 CloudBread v2.0.x 이상부터 사용하지 않습니다. 잠시 뒤, *인증처리*에서 상세하게 소개합니다.
-- 인증 과정에서 권한 부여를 통해 email이나 nickname을 받거나, 사용자 입력을 통해 email, nickname을 받습니다.
-- Postman의 **CBSelLoginIDDupeCheck** API를 이용해 Email과 Name1의 중복을 검사합니다.
-- Email은 나중에 CS 및 사용자 식별 목적으로 필요합니다.
-- Name1은 “닉네임”으로 Rank - leader board 등에서 활용됩니다.
-- 넣을때는 **InsRegMember** API를 이용합니다.
-- InsRegMember는 내부적으로 Members와 Gameinfo에 동시에 입력하는 로직을 수행합니다.
-- Members = 계정, Gameinfo는 게이머의 속성 정보 저장에 사용
-- Gameinfo의 point는 ＂랭킹＂에 이용되니 반드시 숫자만 사용
-- Name1의 닉네임과 gameinfo의 point가 랭킹으로 활용
-- **CBCOMSelMember** API로 조회 작업 수행
-- **CBCOMUdtMember** API로 수정 작업 수행
+- Since CloudBread v2.0.x, provided basic outside authentication (Facebook auth, Google ID, Microsoft ID, Kakao auth ..).
+- Memberid is recorded member's characteristic id created outside authenticator.
+- MemberPWD hasn't used since CloudBread v2.0.x ver. After a while, introduce the *Auth handling*.
+- In the process of auth, if you accept the email, nickname through authorization or user input.
+- Using the Postman's **CBSelLoginIDDupeCheck** API, check the duplication between Email and Name1.
+- Email info is needed for CS or identifing user later.
+- Name1 is “nickname” and used in Rank - leader board and so on.
+- For insert, use the **InsRegMember** API.
+- InsRegMember internally conduct logic that input data of Members and Gameinfo.
+- Members = account, Gameinfo is used for gamer's attribute info.
+- Point in Gameinfo only use number. Cuz point is used "Ranking".
+- Name1's nickname and gameinfo's point are used ranking.
+- **CBCOMSelMember** API can check member.
+- **CBCOMUdtMember** API can modify member info.
 
 **FAQ.**
-모든 테이블의 sCol 등은 뭐에 쓰이나?
-- 여분의 컬럼. 해당 값이 가져야할 속성을 저장할때 부족할 경우 sCol에 JSON 형태로 저장 가능. sCol 컬럼은 VARCHAR(MAX)로 대량 데이터 저장이 가능함.
+Where everything goes to all of the sCol in table?
+- Extra column. If data have many attributes, you can store the JSON format in sCol. sCol column can store VARCHAR(MAX).
 
 ###GameInfo
 MemberID|Level|Exp|Point|...
@@ -158,8 +159,8 @@ MemberID|Level|Exp|Point|...
 aaa|10|10000|100|...
 bbb|20|20000|200|...
 
-- GameInfo는 게이머의 전역(global) 속성 값들을 저장하고, 잠시 뒤 소개될 MemberItem과는 다름
-- 1:다의 관계로 아이템과 같은 소유물 저장은 MemberItem을 사용
+- GameInfo store the gamer's global attributes, it is different to MemberItem introduced later.
+- 1:N의 관계로 아이템과 같은 소유물 저장은 MemberItem을 사용
 - "차차차" 같은 게임의 게이머가 소유하는 여러대의 자동차 + 자동차별로 등록된 속성(최고 속력, 차레벨 가속도…) 어떻게 저장 할하는게 좋을까?
  -  Memberitem에 1개의 자동차 + cCol1~10에 아이템의 속성들을 저장
  -  여분의 컬럼이 부족할 경우 sCol에 json으로 저장 추천
