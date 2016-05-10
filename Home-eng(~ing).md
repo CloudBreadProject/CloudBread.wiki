@@ -103,7 +103,7 @@ If you instgall Postman collection well, you can call the API.
 - **Member's info inquiry - CBComSelMemberGameInfoes** API call, can check gamer's info.
 - **Member rank inquiry - GetMemberRankbyMeberID** API call, can check user's rank.
 - **specific range ranking inquiry - GetRangeRankerInfo** API call, can check a range of rank.
-- **First ~ xth rank inquiry - CBRank-GetTopXRanker** API call, can check first~Xth rank.
+- **First ~ xth rank inquiry - CBRank-GetTopXRanker** API call, can check first~xth rank.
 - **Member's item list inquiry - CBSelMemberItems** API call, can check gamer's item list info.
 - **Purchase(IAP) inquiry - CBComSelMemberItemPurchase** API call, can check purchase(IAP) info.
 
@@ -160,107 +160,107 @@ aaa|10|10000|100|...
 bbb|20|20000|200|...
 
 - GameInfo store the gamer's global attributes, it is different to MemberItem introduced later.
-- 1:N의 관계로 아이템과 같은 소유물 저장은 MemberItem을 사용
-- "차차차" 같은 게임의 게이머가 소유하는 여러대의 자동차 + 자동차별로 등록된 속성(최고 속력, 차레벨 가속도…) 어떻게 저장 할하는게 좋을까?
- -  Memberitem에 1개의 자동차 + cCol1~10에 아이템의 속성들을 저장
- -  여분의 컬럼이 부족할 경우 sCol에 json으로 저장 추천
- - 카테고리 컬럼을 활용해 식별자로 사용
-- 게이머의 속성으로 보이는 돈, 현금성 아이템 정보는 gameinfo에 저장할까요? 아니면 memberitem에 저장할까요?
- - 가능하면 memberitem을 추천. 리더보드에 쓰이는 랭킹정보나 게임 플레이어 전역 정보를 제외하면 Item 테이블에 올리고 MemberItem에 저장을 추천
-- Gameinfo의 point는 "랭킹"에 이용되니 숫자만 사용
-- Name1의 닉네임과 gameinfo의 point가 랭킹으로 활용
-- CBComSelMemberGameInfoes로 조회
-- CBComUdtMemberGameInfoes로 수정
+- 1:N relation. So, properties such as item store use MemberItem table.
+- "carcarcar" gamer's many of the car + each car's attribute(max speed, car level and so on) -> how to store in database well?
+ -  One car in Memberitem + Store the attribution of item in sCol1~10.
+ -  If you lack of extra column, we will recommend for storing Json format in sCol.
+ - Category column utilize identifier.
+- Which game money, cash item info of Gamer attribution store in 'gameinfo' or 'memberitem'?
+ - Recommend storing data in memberitem. Except ranking info in leader-board and gamer global info, we recommend storing memberitem.
+- Gameinfo's point is only used "ranking". So, use number only.
+- Name1's nickname and gameinfo's point are used ranking.
+- **CBComSelMemberGameInfoes** API can check info.
+- **CBComUdtMemberGameInfoes** API can modify info.
 
 ###ItemList
-아이템 목록 테이블
+Item list table
 
 ItemID|ItemName|Price|Category|...
 ---|---|---|---|---|
-GUID|아이템1|100|소모성아이템|...
-GUID|아이템2|200|가상화폐|...
+GUID|item1|100|consumable item|...
+GUID|item2|200|virtual currency|...
 
-- 아이템은 상점의 판매 물품 + 게이머에게 소속된 가상화폐 등을 저장하는 테이블
-- 아이템 목록을 클라이언트에 저장할 경우와 아이템 목록을 서버에 저장할 경우 각각 장단점이 존재
-- 서버에 저장시 Abusing 이나 프로모션, 밸런스 조절 등이 용이하고 이후 구매 등에서 효율적으로 처리 가능
-- CloudBread가 제공하는 API와 데이터 저장소 활용을 위해 ItemList 테이블에 저장을 추천
-- CloudBread에서 Item = 플레이어의 소유물이기도 하고, 게이머의 가상화폐(돈) 등을 지정도 가능
-- 여러 MemberItem 관련 behavior를 통해 "MemberItem"에 "아이템"이 저장되는 패턴
-- **CBSelItemListAll** API로 전체 아이템 조회해 클라이언트 세션에 저장 후 이용
-- **CBComSelItemList1** API로 1개 아이템 조회
-- 아이템 추가/수정은 관리자 전용 작업이고 유저모드에서는 사용 불가
+- Item table store the goods of shop, gamer's game money and so on.
+- Storing item list in client or server has different advantages.
+- Store in server, efficiently process abusing or promotion and control game balance.
+- For data storage utilization and CloudBread's API, recommend storing data in ItemList
+- In CloudBread, Item = player's property. And can designate gamer's virtual currency(money).
+- Pattern of storing "item" in "MemberItem" through many MemberItem behavior.
+- Check all items and save client session then use through the **CBSelItemListAll** API.
+- Check one item info through the **CBComSelItemList1** API.
+- In user mode, Do not add/modify item. Only admin mode can do it.
 
 ###MemberItems
-게이머가 소유한 게임내 오브젝트들을 저장
+Gamer own object in game store
 
 MemberItemID|MemberID|ItemID|ItemCount|ItemStatus|...
 ---|---|---|---|---|---|
-GUID|aaa|ItemList테이블의 ItemID1 참조값|10|상태|...
-GUID|aaa|ItemList테이블의 ItemID2 참조값|5|상태|...
-GUID|aaa|ItemList테이블의 ItemID3 참조값|3|상태|...
-GUID|bbb|ItemList테이블의 ItemID1 참조값|2|상태|...
-GUID|bbb|ItemList테이블의 ItemID2 참조값|6|상태|...
+GUID|aaa|ItemList table's ItemID1 refer val|10|status|...
+GUID|aaa|ItemList table's ItemID2 refer val|5|status|...
+GUID|aaa|ItemList table's ItemID3 refer val|3|status|...
+GUID|bbb|ItemList table's ItemID1 refer val|2|status|...
+GUID|bbb|ItemList table's ItemID2 refer val|6|status|...
 
-- Member : MemberItem = 1:다 관계로 게이머의 소유물들을 저장하는 중요 테이블
-- "차차차" 같은 게임의 여러대의 자동차 + 자동차별로 등록된 속성(최고 속력, 차레벨 가속도…) 어떻게 저장?
- - Memberitem에 1개의 자동차 + cCol1~10에 저장
- - 컬럼이 부족할 경우 json으로 sCol에 저장 추천
- - 카테고리 컬럼을 활용해 식별자로 사용
-- 돈, 현금성 아이템 정보는 gameinfo에 저장할까요? 아니면 memberitem에 저장할까요?
- - 가능하면 memberitem을 쓰세요. 랭크나 플레이어 전역 정보를 제외하면 item에 올리고 memberitem에 저장을 추천
-- 속성을 저장할 부분이 부족할 경우 sCol 여분의 컬럼을 활용해 여러 정보를 추가 저장 가능
-- **CBSelMemberItems**으로 회원이 소유한 아이템들을 조회
-- **CBComSelMemberItem**으로 1개의 memberitem조회
-- **CBComUdtMemberItem**으로 1개의 memberitem 수정
-- **CBComInsMemberItem**으로 memberitem 추가
-- **CBAddUseMemberItem**으로 membergameinfo 수정+ memberitem 추가/수정 처리(트렌젝션 처리)
+- Member : MemberItem = 1:N relation. This important table store gamer own item.
+- "carcarcar" gamer's many of the car + each car's attribute(max speed, car level and so on) -> how to store in database well?
+ -  One car in Memberitem + Store the attribution of item in sCol1~10.
+ -  If you lack of extra column, we will recommend for storing Json format in sCol.
+ - Category column utilize identifier.
+- Which game money, cash item info of Gamer attribution store in 'gameinfo' or 'memberitem'?
+ - Recommend storing data in memberitem. Except ranking info in leader-board and gamer global info, we recommend storing memberitem.
+- If you lack of extra column, we will recommend for storing Json format in sCol.
+- **CBSelMemberItems** API can check gamer own itmes.
+- **CBComSelMemberItem** API can check 1 memberitme.
+- **CBComUdtMemberItem** API can modify 1 memberitem.
+- **CBComInsMemberItem** API can add memberitem.
+- **CBAddUseMemberItem** API can modify membergameinfo + add/modify memberitem(transaction).
 
 FAQ. 
-- INSERT or UPDATE가 API에 존재하는 이유
-현재 버전의 CloudBread에서는 UPSERT처리시 사용자의 inventory가 존재할 경우 UPDATE, 존재하지 않을 경우 INSERT로 나눠서 호출하는 구조를 제공합니다. CloudBread는 1:다 관계의 데이터베이스 모델을 사용합니다. UPSERT 로직을 이용해 처리도 가능하지만, 속성 값 암호화 모드를 이용할 경우 UPSERT등의 사용이 불가해 집니다. CloudBread v1 개발시 ASDB(Azure SQL Database)가 v11 버전으로 암호화를 기본 제공하지 않았고, ASDB에서 CLR 이용도 불가해 어플리케이션 차원(CloudBread Core)에서 암호화 후 ASDB에 저장하는 형식만 가능 했으나, 현재 ASDB v12부터는 TDE암호화를 지원해 암호화를 여러 패턴으로 적용 가능합니다.  CloudBread v3에서는 테이블 스키마를 변경해 더 유연하고 안정적인 처리를 제공할 계획 중입니다.
+- INSERT or UPDATE are the reason for API 
+Present CloudBread version handle UPSERT -> Call user's inventory already exist 'UPDATE', or not 'INSERT'. CloudBread use 1:N relation database. Of course can use UPSERT, if use attribution encryption mode, you can not use UPSERT. At the time of developing CloudBread v1, ASDB(Azure SQL Database) v11 could not provided encryption and use CLR. So, only encrypt at application(CloudBread Core) and stored in ASDB. But now, ASDB v12 can support TDE encryption. In CloudBread v3, we will change the scheme for stable process.
 
 
 ###Stage
-게이머가 진행 중인 게임내 플레이 단위
+Gamer's playing level or phase in game
 
 MemberGameInfoStageID|MemberID|StageName|StageStatus|Category|Mission|...
 ---|---|---|---|---|---|---|
-GUID|aaa|Stage1|클리어|그룹1|스테이지미션1|...
-GUID|aaa|Stage2|클리어|그룹2|스테이지미션2|...
-GUID|aaa|Stage3|진행중|그룹1|스테이지미션3|...
-GUID|bbb|Stage1|클리어|그룹1|스테이지미션1|...
-GUID|bbb|Stage2|진행중|그룹2|스테이지미션2|...
+GUID|aaa|Stage1|clear|group1|stage mission1|...
+GUID|aaa|Stage2|clear|group2|stage mission2|...
+GUID|aaa|Stage3|ongoing|group1|stage mission3|...
+GUID|bbb|Stage1|clear|group1|stage mission1|...
+GUID|bbb|Stage2 ongoing|group2|stage mission2|...
 
-- 스테이지는 게임의 "플레이" 단위를 지칭
-- 마찬가지로, Member와 1:다의 관계를 가지고 있고, 스테이지별 보상, 최고점수, 기록 등을 보관에 용이
-- 부족한 컬럼들은 Json 데이터로 활용
-- **CBSelMemberGameInfoStages**으로 member의 stage들을 조회
-- **CBComSelMemberGameInfoStages**으로 1개 stage 정보 조회
-- **CBComUdtMemberGameInfoStages**으로 1개 stage 정보 수정
-- **CBComInsMemberGameInfoStages**으로 1개 stage 정보 추가
-- **CBUdtMemberGameInfoStage**으로 gameinfo와 stage를 수정(트렌젝션)
+- Stage means game "play unit"
+- Table is 1:N relation and store effectively each stage reward, maximum score, record like Member table.
+- Lack of the column utilize Json format data.
+- **CBSelMemberGameInfoStages** API can check member's stage.
+- **CBComSelMemberGameInfoStages** API can check one stage.
+- **CBComUdtMemberGameInfoStages** API can modify one stage.
+- **CBComInsMemberGameInfoStages** API can add one stage.
+- **CBUdtMemberGameInfoStage** API can modify gameinfo and stage.
 
 ###Purchase
-게임내 구매(IAP)와 관련된 정보를 저장하는 테이블
+Store relation with game purchase(IAP) Table
 
 MemberItemPurchaseID|MemberID|ItemID|Quantity|Price|PGInfo|...
 ---|---|---|---|---|---|---|
-GUID|aaa|Item테이블 참조값|10|1000|IAP결재제공사|...
-GUID|aaa|Item테이블 참조값|1|5000|IAP결재제공사|...
-GUID|aaa|Item테이블 참조값|5|10000|IAP결재제공사|...
-GUID|bbb|Item테이블 참조값|20|20000|IAP결재제공사|...
-GUID|bbb|Item테이블 참조값|30|1000|IAP결재제공사|...
+GUID|aaa|Item table refer_val|10|1000|IAP company|...
+GUID|aaa|Item table refer_val|1|5000|IAP company|...
+GUID|aaa|Item table refer_val|5|10000|IAP company|...
+GUID|bbb|Item table refer_val|20|20000|IAP company|...
+GUID|bbb|Item table refer_val|30|1000|IAP company|...
 
-- IAP 으로 발생하는 구매 처리를 저장하는 테이블
-- Purchase는 구매 = 현금성 구매를 의미하고 결재가 포함된 정보를 저장합니다.
-- 일반 게임내 일반 Item이 Member의 MemberItem에 소유되는 경우와 다르게 IAP가 있는 경우만 이곳에 저장합니다.
-- 구매 = item의 구매를 의미하며 item은 memberitem에 저장합니다.(가상화폐도 포함하며 memberitem에 돈이나 현금성 아이템도 보관)
-- 구매는 모두 트렌젝션 처리가 이루어집니다.
-- **CBAddMemberItemPurchase**으로 memberitem에 item을 추가하고, gameinfo를 업데이트하고, purchase를 추가(트렌젝션 처리)
-- **CBComSelMemberItemPurchase**으로 1개의 purchase를 조회
-- **CBComUdtMemberItemPurchase**으로 1개의 purchase를 수정
-- **CBComInsMemberItemPurchase**로 1개의 purchase를 추가
-- **CBUdtReturnItem**으로 1개의 purchase를 철회 처리(자동화/관리자페이지 처리)
+- Purchase table store log of IAP purchase.
+- Purchase means cash item purchase, and record approval info.
+- Differently game item purchased game money, only store IAP purchase.
+- Item purchase info record in memberitem. (in memberitem, storing virtual curreny and cash item)
+- All of the purchases deal with transaction.
+- **CBAddMemberItemPurchase** API can add item in memberitem, update gameinfo, add purchase(transaction).
+- **CBComSelMemberItemPurchase** API can check one purchase.
+- **CBComUdtMemberItemPurchase** API can modify one purchase.
+- **CBComInsMemberItemPurchase** API can add one purchase.
+- **CBUdtReturnItem** API can cancel one purchase(auto/in admin web).
 
 ###Event
 게이머가 참여 가능한 이벤트들을 저장하는 테이블
