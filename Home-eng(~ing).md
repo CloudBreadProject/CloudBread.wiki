@@ -335,7 +335,6 @@ GUID|Item table refer_val|2|ccc|aaa|...
 
 - **CBSelGiftItemToMe** API can check received gift.
 - **CBUdtMoveGift** API can move a received item to memberitem(transaction).
-- **CBUdtSendGift**로 선물함에 선물을 보냄, 내 memberitem을 삭제(트랜잭션)
 - **CBUdtSendGift** API can send gift to gift box and delete memberitem(transaction).
 - **CBComSelGiftDepository** API can check a gift.
 - **CBComUdtGiftDepository** API can modify a gift.
@@ -349,8 +348,9 @@ Nickname a|100|3|...
 Nickname b|500|2|...
 Nickname c|900|1|...
 
-- Rank는 DB가 아닌 메모리 기반 NoSQL DB인 Redis에 저장됨(기본설정)
+- Rank is Redis_DB that memory-based NoSQL DB(basic setting)
 - CloudBread가 최초 실행되면서 DB의 nickname과 point를 읽어서 Redis에 저장해 전체 대상 SQL DB와 동기화
+- First processing the CloudBread, nickname of DB and  
 - 동기화된 후 Rank 수정이 필요할 시 API로 rank 추가/수정
 - **CBRank-SetMemberPoint**로 rank 추가/수정
 - **GetTopXRanker**로 top x ranker 리스트 조회
