@@ -14,7 +14,6 @@ https://github.com/dgkanatsios/FlappyBirdClone
 아래 링크에서는 개발 하는 과정의 영상을 볼 수 있습니다.
 https://youtu.be/umWGSm0h8kE
 
-[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/umWGSm0h8kE/0.jpg)](http://www.youtube.com/watch?v= umWGSm0h8kE)
 
 ## 2. Unity 에서 Flappy Bird 실행하기
 ![Unity Play Scene](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image003.png)
