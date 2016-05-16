@@ -349,20 +349,19 @@ Nickname b|500|2|...
 Nickname c|900|1|...
 
 - Rank is Redis_DB that memory-based NoSQL DB(basic setting)
-- CloudBread가 최초 실행되면서 DB의 nickname과 point를 읽어서 Redis에 저장해 전체 대상 SQL DB와 동기화
-- First processing the CloudBread, nickname of DB and  
-- 동기화된 후 Rank 수정이 필요할 시 API로 rank 추가/수정
-- **CBRank-SetMemberPoint**로 rank 추가/수정
-- **GetTopXRanker**로 top x ranker 리스트 조회
-- **GetRangeRankerInfo**로 순위 범위의 member를 조회
-- **GetMemberRankByID**로 사용자의 랭크 순위를 조회
+- Execute CloudBread first time, DB store in Redis to read DB's nickname and point for synchronization.
+- After synchronization, rank is added/modified by API if you need.
+- **CBRank-SetMemberPoint** API can add/modify rank.
+- **GetTopXRanker** API can check top x ranker list.
+- **GetRangeRankerInfo** API can check range of member.
+- **GetMemberRankByID** API can check this member's ranking.
 
 _ _ _
 
-###인증(Authentication)
-- Facebook, google id, Microsoft id, twitter id 등의 인증이 기본 가능하며, Kakao 인증 등을 확장 가능합니다.
-- 인증을 하면 API 요청시 포함되는 MemberID는 자동 **sid**로 치환됨
-- sid는 인증제공자(facebook 등)이 제공하는 회원의 고유값
+###Authentication
+- You can use auth function of Facebook, google id, Microsoft id, twitter id basically and extend auth function of Kakao.
+- If member completes auth, MemberID will be changed **sid** automatically.
+- 'sid' is characteristic value provided authenticators(facebook, and so on).
 - DEMO 용도로 https://cb2-auth-demo.azurewebsites.net/ 서버에서 테스트 가능
 - sid는 서버에서만 저장, 조회에 처리되고 클라이언트로 sid가 내려오지 않음(x-zumo-auth 토큰만 주고받음)
 - CloudBread의 모든 API는 sid가 존재하면(서버에 인증 구성이 완료되면) 자동으로 클라이언트가 보내는 MemberID를 무시하고 sid로 치환시킴
