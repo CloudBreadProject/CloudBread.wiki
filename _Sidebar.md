@@ -1,7 +1,7 @@
 ![](https://github.com/CloudBreadProject/CloudBread/wiki/Resources/CloudBread-Logo.png)
 
 #### Introduce
-* [Home](https://github.com/CloudBreadProject/CloudBread/wiki/Home-eng)
+* [Home](https://github.com/CloudBreadProject/CloudBread/wiki/Home)
 
 #### Tutorial
 * [Install CloudBread]()
