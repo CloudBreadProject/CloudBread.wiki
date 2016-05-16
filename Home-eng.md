@@ -362,55 +362,56 @@ _ _ _
 - You can use auth function of Facebook, google id, Microsoft id, twitter id basically and extend auth function of Kakao.
 - If member completes auth, MemberID will be changed **sid** automatically.
 - 'sid' is characteristic value provided authenticators(facebook, and so on).
-- DEMO 용도로 https://cb2-auth-demo.azurewebsites.net/ 서버에서 테스트 가능
-- sid는 서버에서만 저장, 조회에 처리되고 클라이언트로 sid가 내려오지 않음(x-zumo-auth 토큰만 주고받음)
-- CloudBread의 모든 API는 sid가 존재하면(서버에 인증 구성이 완료되면) 자동으로 클라이언트가 보내는 MemberID를 무시하고 sid로 치환시킴
-- 개발 단계에서는 memberid를 보내고 배포 단계에서 sid를 이용도 가능
-- 인증(Authentication)은 CloudBread의 암호화(Encryption)와 별개로 처리됨
-- 안전한 게임 통신을 위해 반드시 인증과 암호화 구성을 권장함
-- CloudBread 서버(Azure Mobile App - 모바일 앱)에 인증 서버 구성 방안
+- You can test for DEMO in https://cb2-auth-demo.azurewebsites.net/ server.
+- 'sid' is only saved in server. Client do not have sid, only processing the check.(only exchage x-zumo-auth token)
+- If CloudBread's all of API have 'sid'(complete auth function in server), MemberID is ignored, and change to 'sid' automatically from client.
+- In development step, send MemberID and available to use 'sid'.
+- Authentication is separately processed CloudBread's Encryption.
+- You should apply both auth and encryption for secure game communication.
+- CloudBread server(Azure Mobile App - Mobile App)'s auth server construction plan
  - Facebook : https://goo.gl/d0ZeQT
  - Google ID : https://goo.gl/4oyM4S
  - Microsoft Account : https://goo.gl/Wvn2fe
  - Twitter : https://goo.gl/ZdR4qa
- - Active Directory(자체인증) : https://goo.gl/WD76Ch
-위 링크의 인증 제공자를 통해 인증을 CloudBread 서버(Azure Mobile App - 모바일 앱)에 인증을 구성
-- Unity에서 인증을 이용하는 방법은 Unity 개발자 가이드 데모 참조 - **[Unity 코딩 Demo youtube](https://goo.gl/4GGXhK)**
-- Postman을 이용해 인증 테스트가 필요한 경우에는 HTTP Header의 "x-zumo-auth"를 인증이 구성된 사이트에서 발급 받아야 합니다.
- - 이를 위해 Windows 개발 환경일 경우 **[CloudBread-Dev-Authkey-Gen-win8.1 프로젝트](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)**를 이용 가능하며, 
- - 맥북 개발 환경일 경우 **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** 프로젝트를 이용해 Authkey를 발급받아 HTTP Header의 "x-zumo-auth"에 입력해 요청을 테스트 가능합니다.
+ - Active Directory(self authentication) : https://goo.gl/WD76Ch
+You can construct authentication of CloudBread server(Azure Mobile App - Mobile App) through authenticator of above links.
+- Manual of using authentication function in Unity - **[Unity coding Demo youtube](https://goo.gl/4GGXhK)**
+- If you need auth test using the Postman, you must be issued "x-zumo-auth"(HTTP Header) in authenticator's web site.
+ - For that, Windows development environment : **[CloudBread-Dev-Authkey-Gen-win8.1 project](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)**, 
+ - iOS development environment : **[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)** 
+Useing this project for issue of Authkey, you can test the request thereby inputing "x-zumo-auth" in HTTP Header.
 
 _ _ _
 
-###암호화(Encryption)
-- Crypt 처리로 web.config의 설정을 이용해 AES256 암호화 처리 가능
+###Encryption
+- You can use AES256 encryption through the 'web.config' configuration.
 ```
-    <!-- Encryption configuration. 암호화 설정-->
+    <!-- Encryption configuration. encoding setting up -->
     <add key="CloudBreadCryptSetting" value="AES256"></add>
     <add key="CloudBreadCryptKey" value="1234567890123456"></add>
     <add key="CloudBreadCryptIV" value="1234567890123456"></add>
 ```
-- 클라이언트에서 암호화 구성을 수행해 CloudBread API를 호출
-- 암호화되어 전달된 텍스트를 CloudBread가 복호화해 서버에 저장
-- 암호화 설정시 자동 클라이언트에 암호화된 문자열 response
-- **[CloudBread-Encrypt-Text-Tool](https://github.com/CloudBreadProject/CloudBread-Encrypt-Text-Tool)**로 암호화 복호화를 개발시 문자열 테스트 가능
-- Postman에 기본 설정된 예제(Encrypt로 시작)를 활용 가능
-- DEMO 용도로, "https://cb2-crypt-demo.azurewebsites.net" 서버 이용 가능
+- Client call the CloudBread API after conducting the encrytion.
+- Delivered text of encrytion is stored in server after decoding.
+- When you set-up the encrytion, server automatically responses encryted text to client. 
+- **[CloudBread-Encrypt-Text-Tool](https://github.com/CloudBreadProject/CloudBread-Encrypt-Text-Tool)** can test the text when you develop both encoding and decoding.
+- You can use basic example in Postman(from the beginning 'Encrypt').
+- You can test for DEMO in "https://cb2-crypt-demo.azurewebsites.net" server.
 
 _ _ _
 
-###Socket 서버
-- 게이머간 실시간 통신에 이용
-- Socket.io로 개발
-- Android, iOS 등 다양한 SDK를 지원(유니티 포함)
-- 그룹 제공
-- 클라이언트는 인증을 위해 CBSocketAuth API를 CloudBread 에 요청
-- 토큰은 Redis 캐시에 저장됨
-- 클라이언트는 토큰 정보를 Socket서버로 보냄 
-- Socket 서버가 CloudBread에게 token을 Validate 하고 실시간 통신 시작
-- **[CloudBread-Socket 프로젝트](https://github.com/CloudBreadProject/CloudBread-Socket)**와 **[CloudBread-Socket-React](https://github.com/CloudBreadProject/CloudBread-Socket-React)** 프로젝트 참조
+###Socket server
+- This server is used real time communication among the gamers.
+- Develop throuth the Socket.io
+- Support various SDK of Android, iOS and so on(include Unity).
+- Provide group
+- Client request CBSocketAuth API to CloudBread for authentication.
+- Token is stored in Redis cache.
+- Client send the token information to Socket server.
+- Socket server validate token from CloudBread and start real time communication.
+- **[CloudBread-Socket project](https://github.com/CloudBreadProject/CloudBread-Socket)**and **[CloudBread-Socket-React](https://github.com/CloudBreadProject/CloudBread-Socket-React)** refer the project.
 
 
-문서의 끝입니다.
+End of the document.
 
-참고링크 : **[CloudBread 설치 가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)** 문서
+Reference link : **[CloudBread install guide](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)** document.
