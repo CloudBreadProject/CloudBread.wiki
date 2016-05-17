@@ -17,13 +17,13 @@ https://youtu.be/umWGSm0h8kE
 [![youtube](http://img.youtube.com/vi/umWGSm0h8kE/0.jpg)](http://www.youtube.com/watch?v=umWGSm0h8kE)
 
 CloudBread 를 사용하여 게임 만들기 는 다음과 같은 순서로 진행됩니다.
-```
-1. Flappy Bird 게임 만들기
+
+1. [Flappy Bird 게임 만들기](CloudBread를-사용하여-Flappy-Bird-게임에-서버-구축---0.-준비과정)
 2. Facebook 로그인 기능 구현
 3. Azure 에서 제공하는 Facebook 인증기능 사용하기
 4. CloudBread 의 회원가입 API 호출
 5. CloudBread 의 랭킹 API 호출
-```
+
 
 ## 2. Unity 에서 Flappy Bird 실행하기
 ![Unity Play Scene](Resources/FlappyBirdGame/image001.png)

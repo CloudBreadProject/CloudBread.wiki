@@ -4,16 +4,16 @@
 
 ## 2\. Import **CloudBread Unity SDK**
 
-Import **CloudBread-Unity-SDK-master – Asset – CloudBread** floder ![Unity CloudBread SDK](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image057.png)
+Import **CloudBread-Unity-SDK-master – Asset – CloudBread** floder ![Unity CloudBread SDK](Resources/UnitySDK/image001.png))
 
-![Unity editor](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image059.png)
+![Unity editor](Resources/UnitySDK/image002.png))
 As you can see, **CloudBread** menu is appeared
 
 ## 3\. Import PostMan files
 
 - CloudBread – CB-PostMan Click!
 - [PostMan Collection(2016-03-26 ver.)](https://raw.githubusercontent.com/wiki/CloudBreadProject/CloudBread/20160326-CloudBread.json.postman_collection) Download
-- Import PostMan files (`.json.postman_collection`) in your Unity Project ![Unity CloudBread Postman Editor](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image061.png)
+- Import PostMan files (`.json.postman_collection`) in your Unity Project ![Unity CloudBread Postman Editor](Resources/UnitySDK/image003.png))
 
 ## 4\. Generate API, you want to use
 
@@ -23,7 +23,7 @@ Search APIs, you want to use, and **Generate Client File** button Click
 
 **CloudBread – Resources – CB.Settings** Click
 
-![Unity CloudBread settings](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image063.png)
+![Unity CloudBread settings](Resources/UnitySDK/image004.png))
 
 Here, you can change settings about server address and encrypt keys
 
