@@ -1,4 +1,4 @@
-![](https://github.com/CloudBreadProject/CloudBread/wiki/Resources/CloudBread-Logo.png)
+![](/Resources/CloudBread-Logo.png)
 
 #### Introduce
 * [Home](https://github.com/CloudBreadProject/CloudBread/wiki/Home)
@@ -22,4 +22,3 @@
 * [설치가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)
 * [Unity SDK 사용하기](https://github.com/CloudBreadProject/CloudBread/wiki/How-to-use-Unity-SDK-kor)
 * [CloudBread를 사용하여 게임 만들기 - 1](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread를-사용하여-Flappy-Bird-게임에-서버-구축---0.-준비과정)
-
