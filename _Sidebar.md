@@ -1,4 +1,4 @@
-![logo](../Resources/CloudBread-Logo.png)
+![logo](https://github.com/CloudBreadProject/CloudBread/wiki/Resources/CloudBread-Logo.png)
 
 #### Introduce
 * [Home](https://github.com/CloudBreadProject/CloudBread/wiki/Home)
