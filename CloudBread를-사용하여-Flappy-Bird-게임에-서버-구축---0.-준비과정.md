@@ -26,34 +26,34 @@ CloudBread 를 사용하여 게임 만들기 는 다음과 같은 순서로 진�
 ```
 
 ## 2. Unity 에서 Flappy Bird 실행하기
-![Unity Play Scene](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image003.png)
+![Unity Play Scene](Resources/FlappyBirdGame/image001.png)
 **Asset - Scenes - mainGame** 을 열면 위와 같이 게임을 실행 할 수 있습니다.
 
 
 ## 3. Unity 에 로그인 씬 만들기
 **마우스 오른쪽 버튼 클릭 - Create - Scene** 을 클릭하여 loginGame 씬 생성
 
-![Unity Play Scene](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image009.png)
+![Unity Play Scene](Resources/FlappyBirdGame/image002.png)
 
 **Assets – Scrips** 에 **FacebookLoginScript.cs** (C# Script) 생성하기
 
-![Unity Play Scene](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image011.png)
+![Unity Play Scene](Resources/FlappyBirdGame/image003.png)
 
 loginGame 씬에서 **마우스 오른쪽 – UI – Button** 클릭 해서 버튼 만들기
 
-![Unity ui button add](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image013.png)
+![Unity ui button add](Resources/FlappyBirdGame/image004.png)
 
 **마우스 오른쪽 – Create Empty** 클릭해서 FacebookLoginManager라는 Gameobject 만들기
 
-![Unity create empty](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image015.png)
+![Unity create empty](Resources/FlappyBirdGame/image005.png)
 
 아까 만든 FacebookLoginScript를 드래그 해서 FacebookLoginManager에 추가하기
 
-![Unity inspector](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image019.png)
+![Unity inspector](Resources/FlappyBirdGame/image006.png)
 
 아래 순서대로 **새로 만든 버튼 클릭 – Inspector - On Click () - + 버튼** 클릭
 None (Object)에 FacebookLoginManager 드래그해서 놓기
-![Unity add button1](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image021.png) ![Unity add button2](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image025.png)
+![Unity add button1](Resources/FlappyBirdGame/image007.png) ![Unity add button2](Resources/FlappyBirdGame/image008.png)
 
 
 FacebookLoginScipt.cs 에 아래와 같이 FacebookLoginBtnClick() 메소드 추가
@@ -81,4 +81,4 @@ public class FacebookLoginScript : MonoBehaviour {
 ```
 
 **No Function – FacebookLoginScript – FacebookLoginBtnClicked()** 클릭
-![register button event](https://github.com/CloudBreadProject/3rd-Offline-Camp/blob/master/Camp%20Docs/Flappy.fld/image029.png)
+![register button event](Resources/FlappyBirdGame/image009.png)
