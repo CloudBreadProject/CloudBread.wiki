@@ -6,7 +6,7 @@
 
 **CloudBread-Unity-SDK-master – Asset – CloudBread** 폴더 추가하기 ![Unity CloudBread SDK](Resources/UnitySDK/image001.png)
 
-![Unity editor](Resources/UnitySDK/image002.png)) CloudBread 메뉴가 생기는 것을 확인 할 수 있음
+![Unity editor](Resources/UnitySDK/image002.png) CloudBread 메뉴가 생기는 것을 확인 할 수 있음
 
 ## 3\. PostMan 파일 추가하기
 
