@@ -26,7 +26,29 @@
 
 여기서 서버 주소와 암호화 키와 사용 여부를 설정 할 수 있음
 
-## 6\. 상황에 맞게 필요한 API 호출하기
+## 6\. 상황에 맞게 필요한 API 호출하기 (Test Call Class 사용)
+
+TestCall Class 를 사용하면, 다음과 같이 쉽게 사용 할 수 있습니다.
+
+```c#
+using UnityEngine;
+using System.Collections;
+
+namespace CloudBread
+{
+    public class Test : TestCall<CBCOMUdtMember.Post, CBCOMUdtMember.Receive>
+    {
+        void Start()
+        {
+            CBCOMUdtMember.Request(_postData, Callback, ErrorCallback_);
+        }
+    }
+}
+```
+
+또한 이렇게 테스트 페이지를 사용하면, 유니티 Inspector 에서 다음과 같이 사지을 볼 수 있습니다.
+
+## 7\. 상황에 맞게 필요한 API 호출하기
 
 다음과 같이 Post 할 때 필요한 데이터를 채우고, API를 Request
 
