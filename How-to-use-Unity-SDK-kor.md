@@ -46,7 +46,8 @@ namespace CloudBread
 }
 ```
 
-또한 이렇게 테스트 페이지를 사용하면, 유니티 Inspector 에서 다음과 같이 사지을 볼 수 있습니다.
+또한 이렇게 테스트 클래스를 사용하면, 유니티 Inspector 에서 다음과 같이 사용 할 수 있습니다.
+
 ![inspector](Resources/UnitySDK/Image_Inspector.jpeg)
 
 ## 7\. 상황에 맞게 필요한 API 호출하기
