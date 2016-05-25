@@ -1,15 +1,18 @@
 # CloudBread Table Lists
 * [Member table](#member-table)
 * [Admin Member Table](#adminmember-table)
-* [Member Item Purchase Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
-* [Item List Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
-* [Member Items Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
-* [Member Game Info Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
-* [Member Game Info Stage Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
-* [Gift Depository Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
-* [Notice Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
-
+* [Member Item Purchase Table](#memberitempurchase-table)
+* [Item List Table](#itemlist-table)
+* [Member Items Table](#memberitems-table)
+* [Member Game Info Table](#membergameinfo-table)
+* [Member Game Info Stage Table](#membergameinfostage-table)
+* [Gift Depository Table](#giftdepository-table)
+* [Notice Table](#notice-table)
+* [Game Events Table](#gameevents-table)
+* [Coupon Table](#coupon-table)
+* [Coupon Member Table](#couponmember-table)
 * [Member Account Block Log Table](#memberaccountblocklog-table)
+* [Stat Data Table](#statdata-table)
 
 
 ##Member table
@@ -94,7 +97,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##MemberItemPruchase table
+##MemberItemPurchase table
 <sub>Column name</sub>|<sub>Logical Type</sub>|<sub>Physical SQL Type</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Description</sub>
 ---|---|---|---|---|---|
 <sub>MemberItemPruchaseID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Prefer GUID</sub>
