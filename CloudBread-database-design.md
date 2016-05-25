@@ -5,7 +5,7 @@
 * [Item List Table](#itemlist-table)
 * [Member Items Table](#memberitems-table)
 * [Member Game Info Table](#membergameinfo-table)
-* [Member Game Info Stage Table](#membergameinfostage-table)
+* [Member Game Info Stages Table](#membergameinfostages-table)
 * [Gift Depository Table](#giftdepository-table)
 * [Notices Table](#notices-table)
 * [Game Events Table](#gameevents-table)
