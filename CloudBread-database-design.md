@@ -1,6 +1,6 @@
 # CloudBread Table Lists
 * [Member table](#member-table)
-* [Admin Member Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
+* [Admin Member Table](#adminmember-table)
 * [Member Item Purchase Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
 * [Item List Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
 * [Member Items Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
