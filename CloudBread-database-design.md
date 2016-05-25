@@ -9,7 +9,7 @@
 * [Gift Depository Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
 * [Notice Table](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread-database-design#memberaccountblocklog-table)
 
-* [Member Account Block Log Table](##memberaccountblocklog-table)
+* [Member Account Block Log Table](#memberaccountblocklog-table)
 
 
 ##Member table
