@@ -7,7 +7,7 @@
 * [Member Game Info Table](#membergameinfo-table)
 * [Member Game Info Stage Table](#membergameinfostage-table)
 * [Gift Depository Table](#giftdepository-table)
-* [Notice Table](#notice-table)
+* [Notices Table](#notices-table)
 * [Game Events Table](#gameevents-table)
 * [Coupon Table](#coupon-table)
 * [Coupon Member Table](#couponmember-table)
