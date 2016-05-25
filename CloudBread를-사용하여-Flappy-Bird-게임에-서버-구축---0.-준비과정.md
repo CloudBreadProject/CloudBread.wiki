@@ -1,7 +1,7 @@
 ## 1. Flappy Bird 게임 만들기 소개
 
 Flappy Bird 라는 게임은 매우 단순한 Running 게임 입니다.
-![](http://www.windowscentral.com/sites/wpcentral.com/files/styles/larger/public/field/image/2014/02/Flappy_Bird_Screen.jpg?itok=wrfghn6M)
+![gmae screenshot](http://www.windowscentral.com/sites/wpcentral.com/files/styles/larger/public/field/image/2014/02/Flappy_Bird_Screen.jpg?itok=wrfghn6M)
 
 
 원본 게임은 현재 앱 스토어에는 제공되지 않고 있지만 지속적으로 패러디 게임들이 개발되고 있습니다. 뿐만 아니라 개발 하기 매우 쉽기 때문에 처음 게임을 개발을 해보시는 분들에게 부담 없이 만들어 볼 수 있을 최적의 게임이라고 생각합니다.
@@ -18,7 +18,7 @@ https://youtu.be/umWGSm0h8kE
 
 CloudBread 를 사용하여 게임 만들기 는 다음과 같은 순서로 진행됩니다.
 
-1. [Flappy Bird 게임 만들기](CloudBread를-사용하여-Flappy-Bird-게임에-서버-구축---0.-준비과정)
+1. [Flappy Bird 게임 만들기](CloudBread를-사용하여-Flappy-Bird-게임에-서버-구축---0.-준비과정)
 2. Facebook 로그인 기능 구현
 3. Azure 에서 제공하는 Facebook 인증기능 사용하기
 4. CloudBread 의 회원가입 API 호출
