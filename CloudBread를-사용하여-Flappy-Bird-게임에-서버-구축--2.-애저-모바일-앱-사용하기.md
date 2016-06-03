@@ -30,7 +30,7 @@ MemberGameInfo.cs
 WWWHelper.cs
 ```
 
-2. Json 파싱을 위해 JsonFX 파일을 링크에서 다운받습니다. [JsonFX Signed_v2.0.zip 다운로드](https://github.com/jsonfx/jsonfx/downloads)
+2. Json 파싱을 위해 JsonFX 파일을 링크에서 다운받습니다. [JsonFX Signed_v2.0.zip 다운로드](https://github.com/downloads/jsonfx/jsonfx/Signed_v2.0.zip)
 프로젝트의 **Assets - Plugs** 폴더에 다운받은 `JsonFx.Json.dll` 파일을 넣습니다.
 
 ### Azure 토큰 발급받기
