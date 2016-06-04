@@ -12,6 +12,10 @@ https://[mobile_service].azure-mobile.net/login/facebook
 
 ## 5. Facebook SDK 를 이용한 로그인 구현
 
+```
+Facebook App ID : 207398879650397
+```
+
 3. SDK 다운로드 하기 (https://developers.facebook.com/docs/unity)
 4. Unity 프로젝트에 SDK 추가하기 (위 사이트의 Getting Started 참고)
 5. loginGame 에서 버튼 클릭했을 때, Facebook Permission 받아오도록 구현 (위 사이트의 Example 참고해서 FacebookLoginScript 구현)
