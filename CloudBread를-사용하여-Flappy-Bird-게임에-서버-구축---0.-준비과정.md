@@ -1,3 +1,7 @@
+> by 홍윤석 ([yshong93](http://github.com/yshong93))
+> <br>Updated : 2016 / 04 / 20</br>
+
+
 ## 1. Flappy Bird 게임 만들기 소개
 
 Flappy Bird 라는 게임은 매우 단순한 Running 게임 입니다.
