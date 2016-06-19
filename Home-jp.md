@@ -83,22 +83,23 @@ CloudBreadの全体データベース構造やテーブル詳細スキーマ情�
 
 _ _ _
 
-###CloudBread DEMO及びテスト
+### CloudBread DEMO及び テスト
 CloudBreadはクライアントのゲーム開発者の 便宜を図るため、Demoテストのためのサーバと APIを提供します。
  APIをテストするためには開発者の準備事項という文書に含まれたPostmanをダウンロードから インストールします。PostmanはREST APIを開発してテストする時に有用な無料ツールです。
  - Postmanダウンロード:
  http://www.getpostman.com/でダウンロード後Mac用、またはWindows Chrome用を 設置
  - CloudBreadでAPIをテストするための API 目録であるPostman **[Collectionをダウンロード(2016-03-26 バージョン)](https://raw.githubusercontent.com/wiki/CloudBreadProject/CloudBread/20160326-CloudBread.json.postman_collection)**
-- ダウンロードしたcollectionファイルを Postmanで"Import"を押してダウンロードしたcollectionファイルをimport遂行
-- 左側collectionタブにCloudBread collectionが見えれば、完了
+ - ダウンロードしたcollectionファイルを Postmanで"Import"を押してダウンロードしたcollectionファイルをimport遂行
+ - 左側collectionタブにCloudBread collectionが見えれば、完了
 
 もう CloudBreadで 提供する APIを DEMO サーバーで テスト 可能です。
 - Demoサーバアドレスはいつでも変更されことができます。
-- 最も小さなCloud単位でサービス中です。テスト目的でしばらく使用お願いします。データが周期的に初期化されます。
+- テスト目的でしばらく使用お願いします。
+- 最も小さなCloud単位でサービス中です。データが周期的に初期化されます。
 
 _ _ _
 
-###CloudBread API テスト
+### CloudBread API テスト
 Postman collectionをよく設置したなら、APIを呼び出し可能です。
 - **公示事項照会 - CBSelNotices** API 呼び出しで公示事項データを照会可能
 - **イベント一覧照会 -
@@ -122,7 +123,7 @@ PostmanはCloudBread開発とテストをために利用されます。CloudBrea
 
 _ _ _
 
-###Unity開発者に向けたCloudBread API呼び出しDemo
+### Unity 開発者に向けた CloudBread API 呼び出しDemo
 国内外でゲーム開発に最も多く利用されるミドルウェアゲームエンジンであるUnityを利用してCloudBread APIを呼び出しする案を紹介してあげます。
 
 - **[Unity コーディング Demo youtube](https://goo.gl/4GGXhK)**
@@ -132,9 +133,9 @@ Demoで利用されるプロジェクトは CloudBread-Client-Unity プロジェ
 
 _ _ _
 
-###CloudBreadデータベース構造、API実行 過程紹介
+### CloudBreadデータベース構造、API実行 過程紹介
 このチャプターでは CloudBreadの DBの 構造と APIを 通じて ゲーム 使用者の 流入から 遂行する 基本の 流れを 紹介します。
-####Member作業
+#### Member作業
 Memberは基本的に会員のアカウント情報を提供します。つまり、ログインおよびメールアドレスなどのアカウント関連情報を保存して記録します。
 
 MemberID|MemberPWD|Email|Name1|...
@@ -161,7 +162,7 @@ bbb|PWD|bbb@bbb.com|nicknameaB|...
 すべてのテーブルのsCol等は何に使用されるが?
 - 余分のコラム。該当の値段が持つべき属性を保存する際に、不足する場合、sColにJSONの形で保存可能。sColコラムはVARCHAR(MAX)で大量のデータ保存が可能する。
 
-###GameInfo
+### GameInfo
 MemberID|Level|Exp|Point|...
 ---|---|---|---|---|
 aaa|10|10000|100|...
@@ -170,17 +171,17 @@ bbb|20|20000|200|...
 - GameInfoはゲーマーの 全域(global) 属性 値を 保存して、しばらく 後、紹介されるMemberItemとは異なる
 - 1:関係でアイテムと同じ所有物の貯蔵はMemberItemを使用
 - "チャチャチャ"のようなゲームのゲーマーが所有する数台の自動車+自動車別に登録された属性(最高速力、車レベル加速度…)どのように保存した方がいいかな?
- - Memberitemに1つの自動車 + cCol1~10にアイテムの属性を保存
- - 余分のコラムが不足する場合、sColにjsonに保存、おすすめ
- - カテゴリコラムを活用して、識別子で使用
- - ゲーマーの属性と見られるお金、現金性アイテム情報はgameinfoに保存しましょうか。 なければmemberitemに保存しましょうか。
- - 可能すれば、memberitemを推薦。リーダーボードに使われるランキング情報やゲームプレーヤー全域情報を除けば、Itemテーブルに上げてMemberItemに保存を推薦
- - Gameinfoのpointは"ランキング"に利用されるので、数字のみ使用
- - Name1のニックネームとgameinfoのpointがランキングで活用
- - CBComSelMemberGameInfoesで照会
- - CBComUdtMemberGameInfoesに修正
+- Memberitemに1つの自動車 + cCol1~10にアイテムの属性を保存
+- 余分のコラムが不足する場合、sColにjsonに保存、おすすめ
+- カテゴリコラムを活用して、識別子で使用
+- ゲーマーの属性と見られるお金、現金性アイテム情報はgameinfoに保存しましょうか。 なければmemberitemに保存しましょうか。
+- 可能すれば、memberitemを推薦。リーダーボードに使われるランキング情報やゲームプレーヤー全域情報を除けば、Itemテーブルに上げてMemberItemに保存を推薦
+- Gameinfoのpointは"ランキング"に利用されるので、数字のみ使用
+- Name1のニックネームとgameinfoのpointがランキングで活用
+- CBComSelMemberGameInfoesで照会
+- CBComUdtMemberGameInfoesに修正
 
-###ItemList
+### ItemList
 アイテム一覧テーブル
 
 ItemID|ItemName|Price|Category|...
@@ -198,7 +199,7 @@ GUID|アイテム|200|仮想通貨|...
 - **CBComSelItemList1** APIで1つのアイテム照会
 - アイテム追加・修正は管理者専用の作業であり、ユーザモードでは使用不可
 
-###MemberItems
+### MemberItems
 
 ゲーマーが所有したゲーム内オブジェクトを保存
 
@@ -213,16 +214,16 @@ GUID|bbb|ItemListテーブルのItemID2参照値|6|状態|...
 - Member : MemberItem = 1:関係でゲーマーの所有物を保存する重要テーブル
 - "チャチャチャ"のようなゲームの数台の自動車 + 自動車別に登録された属性(最高速力、車レベル加速度…)どのように保存か。
 - Memberitemに1つの自動車 + cCol1 ~ 10に保存
-- ラムが不足する場合、jsonとsColに保存、おすすめ
-- カテゴリコラムを活用して、識別子で使用
-- 金、現金性アイテム情報はgameinfoに保存しましょうか。 なければmemberitemに保存しましょうか。
-- 可能すれば、memberitemを使ってください。 ランクやプレーヤー全域情報を除けば、itemに上げてmemberitemに保存を推薦
+ - ラムが不足する場合、jsonとsColに保存、おすすめ
+ - カテゴリコラムを活用して、識別子で使用
+ - 金、現金性アイテム情報はgameinfoに保存しましょうか。 なければmemberitemに保存しましょうか。
+ - 可能すれば、memberitemを使ってください。 ランクやプレーヤー全域情報を除けば、itemに上げてmemberitemに保存を推薦
 - 属性を保存する部分が不足する場合、sCol余りのコラムを活用し、さまざまな情報を追加保存可能
 - **CBSelMemberItems**で会員が所有したアイテムを参照
 - **CBComSelMemberItem**と1つのmemberitemの照会
 - **CBComUdtMemberItem**と1つのmemberitem修正
-- **CBComInsMemberItemとmemberitem追加
-- **CBAddUseMemberItemとmembergameinfo修正 + memberitem追加・修正処理(トゥレンジェクション処理)
+- **CBComInsMemberItem**とmemberitem追加
+- **CBAddUseMemberItem**とmembergameinfo修正 + memberitem追加・修正処理(トゥレンジェクション処理)
 
 FAQ.
 - INSERT or UPDATEがAPIに存在する理由
@@ -230,7 +231,7 @@ FAQ.
 CloudBreadは1:関係のデータベースモデルを使用します。 UPSERT・ロジックの利用して処理も可能であるが、プロパティ値暗号化モードを利用する場合、UPSERTなどの使用が不可解なります。 CloudBread v1開発時ASDB(Azure SQL Database)がv11バージョンに暗号化を基本提供せず、ASDBでCLRの利用も不可解アプリケーションレベル(CloudBread Core)で暗号化後ASDBに保存する形式だけ可能たが、現在ASDB v12からはTDE暗号化を支援して暗号化を数パターンに適用可能です。 CloudBread v3では、テーブルスキーマを変更してさらに柔軟で安定的な処理を提供する計画中です。
 
 
-###Stage
+### Stage
 ゲーマーが進行中のゲーム内プレー単位
 
 MemberGameInfoStageID|MemberID|StageName|StageStatus|Category|Mission|...
@@ -250,7 +251,7 @@ GUID|bbb|Stage2|進行中|グループ2|ステージミッション2|...
 - **CBComInsMemberGameInfoStages**に1個stage情報の追加
 - **CBUdtMemberGameInfoStage**とgameinfoとstageを修正(トゥレンジェクション)
 
-###Purchase
+### Purchase
 ゲーム内の購買(IAP)と関連された情報を保存するテーブル
 
 MemberItemPurchaseID|MemberID|ItemID|Quantity|Price|PGInfo|...
@@ -272,7 +273,7 @@ GUID|bbb|Itemテーブル参照値|30|1000|IAP決裁提供会社|...
 - **CBComInsMemberItemPurchase**に1つのpurchaseを追加
 - **CBUdtReturnItemと1つのpurchase**を撤回処理(自動化/管理者ページ処理)
 
-###Event
+### Event
 ゲーマーが参加可能なイベントを保存するテーブル
 
 EventID|Category|ItemID|ItemCount|Title|...
@@ -289,7 +290,7 @@ GUID|特定デバイスの使用者向けイベント|Itemテーブル参照値|
 - **CBSelGameEvents**に会員が参加可能なイベント照会
 - イベント追加修正は管理者ページで処理
 
-###EventMember
+### EventMember
 イベントに参加したMemberを記録するテーブル
 
 GameEventMemberID|EventID|MemberID|...
@@ -302,7 +303,7 @@ GUID|Eventテーブル参照値|bbb|...
 - 一度参加したイベントにまた参加できないようにイベントに参加した会員を記録するテーブル
 - **CBUdtGameEventMemberToItem**とMemberItemにイベントの品目を追加して、EventMemberイベントに参加を記録(トゥレンジェクション)
 
-###Coupon
+### Coupon
 クーポンリストを保存するテーブル
 
 CouponID|Category|ItemID|ItemCount|Status|...
@@ -318,7 +319,7 @@ GUID|イベント代行業社配信クーポン|Itemテーブル参照値|30|現
 - クーポン番号はGUIDで生成される
 - **CBCOMSelCoupon**にクーポンが存在するかどうかチェック
 
-###CouponMember
+### CouponMember
 クーポンを使用したMemberを記録するテーブル
 
 CouponMemberID|CouponID|MemberID|...
@@ -332,7 +333,7 @@ GUID|Couponテーブル参照値|bbb|...
 - **CBUdtCouponMember**にmemberitemに追加、componmemberに追加して、クーポン使用不可処理(トゥレンジェクション)
 - **CBUdtCouponMember**を活用してgameinfoにゲーマーのgameinfo属性をアップデートも可能(PostmanのCBUdtCouponMembe-GAMEINFO参照)
 
-###Gift
+### Gift
 プレゼントをくれる人と受け取る人、渡すItemが記録される
 
 GiftID|ItemID|ItemCount|FromMemberID|ToMemberID|...
@@ -348,7 +349,7 @@ GUID|Itemテーブル参照値|2|ccc|aaa|...
 - **CBComSelGiftDepository**で1つのgitfを照会
 - **CBComUdtGiftDepository**で1つのgiftを修正
 
-###Rank(Leader Board)
+### Rank(Leader Board)
 ランキング(Rank-Leader board)処理
 
 NickName|Point|Rank|...
@@ -367,10 +368,10 @@ NickName|Point|Rank|...
 
 _ _ _
 
-###認証(Authentication)
+### 認証(Authentication)
 - Facebook、google id、Microsoft id、twitter idなどの認証が基本可能であり、Kakao認証などを拡張可能です。
 - 認証をすればAPIの要請時、含まれるMemberIDは自動**sid**に置換される
-- DEMOの用途でhttps://cb2-auth-demo.azurewebsites.net/サーバーでテスト可能
+- DEMOの用途で https://cb2-auth-demo.azurewebsites.net/ サーバーでテスト可能
 - sidはサーバーで保存、照会に処理されてクライアントとしてsidが下りてこないこと(x-zumo-authトークンだけやり取り)
 - CloudBreadのすべてのAPIはsidが存在すれば、(サーバーに認証の構成が完了されれば)自動的にクライアントが送るMemberIDを無視してsidに置換させる
 - 開発段階ではmemberidを送って配布段階でsidを利用も可能
@@ -383,14 +384,14 @@ _ _ _
  https://goo.gl/Wvn2fe
  - Twitter : https://goo.gl/ZdR4qa
  - Active Directory(認証):https://goo.gl/WD76Ch上リンクの認証提供者を通じて、認証をCloudBreadサーバー(Azure Mobile App-モバイルアプリ)に認証を構成
- - Unityで認証を利用する方法はUnity開発者ガイドデモ参照 - **[Unity コーディング Demo youtube](https://goo.gl/4GGXhK)**
- - Postmanを利用して認証テストが必要な場合にはHTTP Headerの"x-zumo-auth"を認証が構成されたサイトで取得しなければなりません。
+- Unityで認証を利用する方法はUnity開発者ガイドデモ参照 - **[Unity コーディング Demo youtube](https://goo.gl/4GGXhK)**
+- Postmanを利用して認証テストが必要な場合にはHTTP Headerの"x-zumo-auth"を認証が構成されたサイトで取得しなければなりません。
  - このため、Windows開発環境の場合**[CloudBread-Dev-Authkey-Gen-win8.1プロジェクト](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-win8.1)**を利用可能であり、
-- マックブック開発環境の場合**[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)プロジェクトを利用してAuthkeyを発給を受けてHTTP Headerの"x-zumo-auth"に入力して要請をテストできます。   
+ - マックブック開発環境の場合**[CloudBread-Dev-Authkey-Gen-Android](https://github.com/CloudBreadProject/CloudBread-Dev-Authkey-Gen-Android)プロジェクトを利用してAuthkeyを発給を受けてHTTP Headerの"x-zumo-auth"に入力して要請をテストできます。   
 
 _ _ _
 
-###暗号化(Encryption)
+### 暗号化(Encryption)
 - Crypt処理でweb.configの設定を利用してAES256暗号化処理可能
 ```
     <!-- Encryption configuration. 암호화 설정-->
@@ -404,18 +405,18 @@ _ _ _
 -
 **[CloudBread-Encrypt-Text-Tool](https://github.com/CloudBreadProject/CloudBread-Encrypt-Text-Tool)**で暗号化復号を開発時文字列テスト可能
 - Postmanに基本設定された例題(Encryptで始まる)を活用可能
-- DEMOの用途で、"https://cb2-crypt-demo.azurewebsites.net"サーバー利用可能
+- DEMOの用途で、"https://cb2-crypt-demo.azurewebsites.net" サーバー利用可能
 
 _ _ _
 
-###Socket サーバ
+### Socket サーバ
 - ゲーマーとの間でリアルタイムの通信に利用
 - Socket.ioで開発
 - Android、iOSなど多様なSDKを支援(ユニティを含む)
 - グループ提供
 - クライアントは認証のため、CBSocketAuth APIをCloudBreadに要請
 - トークンはRedisキャッシュに保存される
-- クライアントはトークン情報をSocketサーバに送ったこと 
+- クライアントはトークン情報をSocketサーバに送ったこと
 - SocketサーバがCloudBreadにtokenをValidateしてリアルタイムの通信開始
 - **[CloudBread-Socket プロジェクト](https://github.com/CloudBreadProject/CloudBread-Socket)**と  **[CloudBread-Socket-React](https://github.com/CloudBreadProject/CloudBread-Socket-React)** プロジェクト参照
 
