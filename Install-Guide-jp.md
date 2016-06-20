@@ -212,3 +212,151 @@ install-with-sample.batサーバアドレスSQLログイン ID SQL ログイン�
 
 
 _ _ _
+
+###CloudBread 設定
+この文書はCloudBreadをクラウドで配布後設定する過程を紹介します。
+
+CloudBread設定過程デモ映像 : **[生成された DBに appアクセス](https://youtu.be/sqrFa2gn1zw)**
+
+*注: 映像ではCloudBreadSocketRedisServer部分だけ 構成しています。CloudBreadRankRedisServerと CloudBreadGameLogRedisServerも必ずApp Settingに 入れてこそ、正常に動作します*
+
+###設定が必要な理由
+CloudBread coreサーバアプリケーションでデータベースと貯蔵施設に接近するためのアカウント情報とサーバーの 情報をCloudBread coreサーバーに設定する過程を遂行してこそ、正常動作します。
+
+###設定方法
+両 方法の一つを選んで遂行してください。
+- オプション 1. Azure モバイルアプリの 応用 プログラム 設定 項目 - *連結 文字列*の 項目と *アプリ 設定* 項目に設定する方法、
+今回のユニティキャンプで利用することを推奨します。
+- オプション 2. CloudBreadプロジェクトをgit cloneまたは ダウンロード 後 Visual Studioの ルートに位置したweb.configファイルを修正後すぐに自分のAzureモバイルアプリで配布する案であり、サーバ開発者であったり、開発を希望する場合、推薦します。
+
+Azure・ポータルで設定する過程を詳細に紹介してあげます。
+
+###CloudBreadの設定項目のリスト
+- 必須的に構成しなければならない連結文字列設定。CloudBreadが配布された *Azure モバイルアプリ*の*応用 プログラム 設定*項目 - *連結 文字列*の項目 と*アプリ 設定*に移動。
+- **接続文字列**部分に、その下の値を入力 - notepadにコピーしておいた接続文字列活用
+- **必須 設定- 連結文字列設定**
+
+設定名|接続文字列値|追加設定|項目の説明
+---|---|---|---
+CloudBreadDBConString|Azure SQL Database 接続文字列値|SQL データベース|データベース 接続に使用
+CloudBreadStorageConString|Azure Table Storage 接続文字列値|使用者 指定|貯蔵所アカウントの連結に使用
+
+- 注意事項で、Azure SQL Databaseの接続文字列 ==**password**== 部分が基本です。
+*{your_password_here}* 形になっています。 この部分を中括孤から全てを消して必ず修正してください。
+
+- 連結文字列設定項目のすぐ上のアプリ設定項目に以下の 項目入力
+- **必須 設定 - アプリ 設定**
+
+設定名|値|説明
+---|---|---|---
+CloudBreadSocketRedisServer|Redis Cache 接続文字列|このKEYはCloudBread-Socketプロジェクト認証トークンを保存するRedisに接続するときに使用されます。
+CloudBreadRankRedisServer|Redis Cache 接続文字列|この KEYは leader board(ranking) サービス 連結に 使用されます。
+CloudBreadGameLogRedisServer|Redis Cache 接続文字列|この KEYは redisをゲームログサービスで設定する 場合(下CloudBreadLoggerSettingと 連動)の連結に使用
+
+- 選択設定項目
+下値は、選択項目です。 基本値が設定されているので、別途に設定する必要がなく、設定変更の 際は利用されるので、参考にしてください。
+
+설정이름|기본값|설명
+---|---|---
+CloudBreadCryptSetting|AES256|暗号化方式設定
+CloudBreadLoggerSetting|ATS|基本ログの貯蔵方式は Azure Table Storageですぐに保存。SQL、AQS、redis 設定に保存位置変更可能。CBLogger.cs参照
+CloudBreadconRetryCount|3|DB接続トライ数。 Production環境でスロトゥルリンハンドルを向けて30の設定、おすすめ。最大30秒間隔で3回の試み。
+CloudBreadconRetryFromSeconds|5|DB 接続 やり直し待機 時間秒 Production環境でthrottling ハンドルを 向けて 3に 設定、おすすめ。最大 30秒 間隔で 3回の 試み。
+CloudBreadRankSortedSet|cbrank|Redisに 保存される rank機能処理 Redis Sorted Setの名前
+CloudBreadFillRedisRankSetOnStartup|true|最初の 開始時、redis cacheにrank情報を満たす処理 実行するかどうか
+CloudBreadGameLogExpTimeDays|365|redisにログデータ積載時ログデータ基本ジョジャンイル(ゲームログ保存in-memory queueサービスで使用されるものであり、SchedulerによってbatchでAzure table Storageで保存するパターン)
+
+CloudBread設定が完了しました。
+
+###PostmanのテストURLを変更
+ここまでに完了したら、もう CloudBreadを開発/テストツールであるPostmanの URLを一括変更すればいいです。
+- https://github.com/CloudBreadProject/CloudBread/wiki/Home-jp リンクでPostman collectionファイルを ダウンロードします。
+- ダウンロード後、collection ファイルをnotepadなどで開いて (Jsonの フォーマット) 従来のテスト URLを 直接構成するサーバーのURLで一括変更(Find&Replace)します。
+
+Postman collectionでCloudBreadは三つのdemoサーバリンクを提供します。
+
+- https://cb2-demo.azurewebsites.net/ : 一般 Postmanテストサーバー
+- https://cb2-auth-demo.azurewebsites.net/ : Postmanの認証テストサーバー
+- https://cb2-crypt-demo.azurewebsites.net/ :  Postman 暗号化 テストサーバ
+上のリンクをすべて構成したサーバーのアドレスに Postman collectionファイルで変更してください。(Demoの目的に三つのサーバに分かれているが、実際の構成したサーバはconfig 設定の変更だけで全て使用可能です) 変更が完了すれば、保存してPostmanを開けば自分が 直接構成したサーバとPostman連結して開発及びテストが 可能です。
+
+次にCloudBread Socketの配布と設定が必要です。
+
+_ _ _
+
+###CloudBread-Socket設置
+
+この 文書は、リアルタイム、双方向 通信を 行うための [CloudBread-Socket](https://github.com/CloudBreadProject/CloudBread-Socket) プロジェクトの 設置 方法について 記述します。 (もし、リアルタイム、双方向 通信(Peer-to-Peer)機能を 利用していない場合は 設置しなくても いいです。)
+
+CloudBread-Socketサーバーのインストール過程デモ 映像: **[ソケットサーバ設置](https://youtu.be/woMIke_N9Rc)**
+
+### 準備事項
+* Node.js 4.x or 5.x 以上及び NPM 3.x 以上 []ダウンロードリンク](https://nodejs.org/en/)
+* Git Client []ダウンロード リンク](https://git-scm.com/downloads)
+
+**tip**
+過去 Node.jsをインストールした場合、バージョンが低く、支援されないことがあります。
+命令プロムポトゥ(ウィンドウ)やターミナル(Unix)をつけてnode-v、npm-v コマンドを入力してバージョンを確認することができます。
+
+### パッケージのインストール
+```sh
+git clone https://github.com/CloudBreadProject/CloudBread-Socket.git
+cd CloudBread-Socket
+npm i
+```
+*上の過程が成功的に終わったらnode_modulesというフォルダが生成されます。*
+
+### パッケージテスト
+```sh
+npm test
+```
+下記のように結果が出るなら、完璧です。
+
+```sh
+> mocha tests/* --require babel-core/register --require babel-polyfill --require ./tests/helper --recursive
+
+
+
+The server is listening at http://localhost:8111
+  Server
+    ✓ is a object
+    ✓ says hello worlds!
+
+
+  2 passing (123ms)
+```
+エラーが発生した場合、きちんと設置に至らなかったことです。
+
+### ローカルテスト環境構成
+```sh
+npm start
+```
+このコマンドは、アプリを実際のサービスする前にローカルでテスト環境を構築する際に有用です。
+基本的に `8222` ポートにサーバーが開かれます。 `tools/config.js` ファイルのPORT定数を修正したり
+```sh
+npm start -- --port 8888
+```
+コマンドに `--port` 因子を付与してポートを変更する ことができます。
+
+### パッケージの配布
+`tools/tasks/deploy.js`を VI、Atom、Sublime Text、EditPlus、Notepad++などのテキストエディタで開きます。 12 ~ 16番列の間に次のような内容がありそうです。
+```js
+  const remote = {
+    name: 'azure',
+    url: 'https://beingbook@hbh-cloudbread-socket.scm.azurewebsites.net:443/hbh-cloudbread-socket.git',
+    website: 'http://hbh-cloudbread-socket.azurewebsites.net',
+  };
+```
+上の項目でurl、website項目を、本人の環境に合わせて 修正します。
+urlはウェプエプと連結されたレポジトリのアドレス、websiteはウェプエプのアドレスです。 管理者ポータルの情報項目で `URL` => `website`、`Git clone url` => `url` です。
+
+AZURE WEB管理者ポータルでウェブアプリ設定でアクセスします。 ソケットを `Off`で `On`に変更します。
+
+修正が終わったら次のコマンドを実行します。
+```sh
+npm run deploy
+```
+以後、パッケージを自動的にProductionの形でビルドした 後、Gitクライアントを通じて連結されたアドレス宛に 配布します。
+配布するPCに配布サーバと繋がったSSH Keyがなければ、パスワードを尋ねます。
+
+#### Redis 連動
