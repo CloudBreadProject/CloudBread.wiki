@@ -479,7 +479,9 @@ CloudBread-Admin-Web 설치 과정 데모 영상 : **[admin web 연속배포](ht
 위의 과정을 수행하시면 바로 배포가 이루어지며, 처음 수행시 5번 과정에서 Github 로그인을 요구할 수 있습니다.
 일반적으로 5분 내에 잠시 후 배포가 완료됩니다.
 
-Git에 익숙하시고 자신의 리포지토리에서 Visual Studio로 개발을 원하실 경우 CloudBread wiki -  https://github.com/CloudBreadProject/CloudBread/wiki 문서를 참고해 Git 명령으로 로컬 clone 하시고 Visual Studio에서 프로젝트를 열고 web.config를 수정해 바로 Visual Studio에서 배포 하시면 됩니다.
+Git에 익숙하시고 자신의 리포지토리에서 Visual Studio로 개발을 원하실 경우 CloudBread wiki -  https://github.com/CloudBreadProject/CloudBread/wiki 문서를 참고해 Git 명령으로 로컬 clone 하시고 Visual Studio에서 프로젝트를 열고 web.config를 수정해 바로 Visual Studio에서 배포 하시면 됩니다. 
+
+*혹시 현재 버전에 위의 사항을 따라했음에도 불구하고 오류가 난다면, Visual Studio 의 'Publish to Azure' 를 통해 배포하세요.
 
 _ _ _
 
