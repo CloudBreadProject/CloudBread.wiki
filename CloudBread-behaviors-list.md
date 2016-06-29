@@ -1,3 +1,5 @@
+##API documentation
+
 <sub>BehaviorID</sub>|<sub>Behavior Name</sub>|<sub>Actor behavior - English</sub>|<sub>Note</sub>|<sub>Actor behavior - Korean</sub>
 ---|---|---|---|---|
 <sub>B01</sub>|<sub>SelLoginIDDupeCheck</sub>|<sub>Login id dupe check</sub>|<sub></sub>|<sub>로그인Id 중복 체크</sub>
