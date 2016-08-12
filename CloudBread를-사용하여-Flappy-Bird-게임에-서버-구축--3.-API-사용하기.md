@@ -253,6 +253,7 @@ MemberGameInfo 클래스 생성 (PostMan 참조)
             MemberGameInfo gameinfoData = new MemberGameInfo
             {
                 MemberID = (string)PlayerPrefs.GetString("userId"),
+
                 Level = 2,
                 Points = PlayerPrefs.GetInt("bestScore")
             };
@@ -264,6 +265,99 @@ MemberGameInfo 클래스 생성 (PostMan 참조)
 
             Callback = callback;
         }
+
+        class MemberGameInfo
+        {
+            public string MemberID;
+            public int Level = 0;
+            public int Exps = 0;
+            public int Points = 0;
+            public string UserSTAT1;
+            public string UserSTAT2;
+            public string UserSTAT3;
+            public string UserSTAT4;
+            public string UserSTAT5;
+            public string UserSTAT6;
+            public string UserSTAT7;
+            public string UserSTAT8;
+            public string UserSTAT9;
+            public string UserSTAT10;
+            public string sCol1;
+            public string sCol2;
+            public string sCol3;
+            public string sCol4;
+            public string sCol5;
+            public string sCol6;
+            public string sCol7;
+            public string sCol8;
+            public string sCol9;
+            public string sCol10;
+
+        }
 ```
 
-5. ScoreManagerScript 에서 CBComDUTMemberGameInfoes 호출했을
+5. ScoreManagerScript 에서 CBComDUTMemberGameInfoes 호출하기
+
+기존에는 항상 게임 상태와 상관없이 항상 Update 되던 함수를 게임 플레이 중인 모드와 게임이 죽었을 때 모드로 분리
+```C#
+    if (GameStateManager.GameState == GameState.Playing)
+       {
+           if (previousScore != Score) //save perf from non needed calculations
+           {
+               if (Score < 10)
+               {
+                   //just draw units
+                   Units.sprite = numberSprites[Score];
+               }
+               else if (Score >= 10 && Score < 100)
+               {
+                   (Tens.gameObject as GameObject).SetActive(true);
+                   Tens.sprite = numberSprites[Score / 10];
+                   Units.sprite = numberSprites[Score % 10];
+               }
+               else if (Score >= 100)
+               {
+                   (Hundreds.gameObject as GameObject).SetActive(true);
+                   Hundreds.sprite = numberSprites[Score / 100];
+                   int rest = Score % 100;
+                   Tens.sprite = numberSprites[rest / 10];
+                   Units.sprite = numberSprites[rest % 10];
+               }
+           }
+
+       }
+       else if (GameStateManager.GameState == GameState.Dead)
+       {
+       }
+```
+
+게임 상태가 죽었을 때(GmaeStateManage.Gamestate == Gamestate.Dead) CB CBComUdtMemberGameInfoes 호출하기
+```C#
+else if (GameStateManager.GameState == GameState.Dead)
+{
+    if (bestScore >= Score)
+            {
+                setScorewithSpirte(BestScoreUnit, bestScore);
+            }
+            else
+            {
+                PlayerPrefs.SetInt("bestScore", Score);
+                setScorewithSpirte(BestScoreUnit, Score);
+
+                if (deadRefreshFlag)
+                {
+                    deadRefreshFlag = false;
+                    CloudBread cb = new CloudBread();
+                    cb.CBComUdtMemberGameInfoes(Callback_Success);
+
+                }
+            }
+}
+```
+
+```c#
+public void Callback_Success(string id, WWW www)
+{
+    print("[" + id + "] Success");
+}
+```

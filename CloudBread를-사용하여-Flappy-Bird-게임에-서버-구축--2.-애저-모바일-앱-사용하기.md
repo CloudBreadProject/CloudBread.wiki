@@ -54,6 +54,8 @@ private void Callback_login(string id, WWW www)
     AzureMobileAppRequestHelper.AuthToken = resultData.authenticationToken;
 
     // 게임에서 사용 할 userId 를 PlayerPrefs 에 저장
+    // 원래 게임에서는 아래와 같이, Azure 에서 제공해 주는 userID 를 넣는 것이 맞지만,
+    // 데모 서버를 사용하는 분들은 임의의 아이디를 넣어서 다른 사람들과 충돌이 나지 않도록 합시다
     PlayerPrefs.SetString("userId", resultData.user.userId);
 
 }
