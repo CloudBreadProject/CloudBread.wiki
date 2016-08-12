@@ -52,20 +52,43 @@ namespace CloudBread
 
 ## 7\. 상황에 맞게 필요한 API 호출하기
 
-다음과 같이 Post 할 때 필요한 데이터를 채우고, API를 Request
-
-```c#
-var postData = new CloudBread.CloudBread.PostCBSelGameEvents {
-    memberID = "aaa"
-};
-CloudBread.CloudBread.RequestCBSelGameEvents (postData, callback);
+Post Data 생성
+```C#
+var post_data = new CBCOMUdtMember.Post ();
+post_data.MemberID = "aaa";
+post_data.EmailAddress = "aaa@aaa.com";
 ```
 
-API Request에 대한 응답을 다음과 같이 콜백으로 받을 수 있음
-
-```c#
-public void callback(CloudBread.CloudBread.ReceiveCBSelGameEvents[] callbackData)
-{
-    print (callbackData.ToString ());
+Callback 함수 생성
+```C#
+// 요청이 성공했을 때, CallBack 함수
+void CBCOMUDtMember_Callback(CBCOMUdtMember.Receive receive_data){
+  // 처리할 로직 작성
+  print("Result Data : " + receive_data.result);
 }
+
+// 요청 실패했을 때, CallBack 함수
+void CBCOMUDtMember_Callback_err(string error){
+  // 처리할 로직 작성
+  print(error);
+}
+```
+
+CloudBread 인스턴스에 request 요청하기
+```C#
+// Error 콜백 함수는 생략 가능
+CloudBread.CBCOMUdtMember.Request (post_data, CBCOMUDtMember_Callback, CBCOMUDtMember_Callback_err);
+```
+
+아래와 같이 람다식을 사용하여 사용 가능
+```C#
+CloudBread.CBCOMUdtMember.Request(
+  new CBCOMUdtMember.Post{
+    MemberID="aaa",
+    EmailAddress = "aaa"
+  },
+  ((CBCOMUdtMember.Receive receive_data) => {
+    print("Result Data : " + receive_data.result);
+  })
+);
 ```
