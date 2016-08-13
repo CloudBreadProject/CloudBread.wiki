@@ -361,3 +361,12 @@ public void Callback_Success(string id, WWW www)
     print("[" + id + "] Success");
 }
 ```
+
+
+
+```
+Facebook Test ID
+
+ID : phdqvuy_sadanson_1471072270@tfbnw.net
+PW : cloud bread
+```
