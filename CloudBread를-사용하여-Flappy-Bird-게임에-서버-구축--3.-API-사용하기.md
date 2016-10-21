@@ -41,7 +41,7 @@ public void CBInsRegMember(Action<string, WWW> callback)
 }
 ```
 
-FacebookLoginManager.cs 의 Login 콜백 함수에서 바로 CBInsRegMember 호출
+FacebookLoginScript.cs 의 Login 콜백 함수에서 바로 CBInsRegMember 호출
 ```c#
 private void Callback_login(string id, WWW www)
 {
@@ -83,7 +83,7 @@ private void Callback_login(string id, WWW www)
 ```
 
 
-FacebookLoginManager.cs 스크립트 완성
+FacebookLoginScript.cs 스크립트 완성
 
 ```c#
 using UnityEngine;
@@ -335,23 +335,10 @@ MemberGameInfo 클래스 생성 (PostMan 참조)
 ```C#
 else if (GameStateManager.GameState == GameState.Dead)
 {
-    if (bestScore >= Score)
-            {
-                setScorewithSpirte(BestScoreUnit, bestScore);
-            }
-            else
-            {
-                PlayerPrefs.SetInt("bestScore", Score);
-                setScorewithSpirte(BestScoreUnit, Score);
+      PlayerPrefs.SetInt("bestScore", Score);
+      CloudBread cb = new CloudBread();
+      cb.CBComUdtMemberGameInfoes(Callback_Success);
 
-                if (deadRefreshFlag)
-                {
-                    deadRefreshFlag = false;
-                    CloudBread cb = new CloudBread();
-                    cb.CBComUdtMemberGameInfoes(Callback_Success);
-
-                }
-            }
 }
 ```
 
@@ -360,18 +347,4 @@ public void Callback_Success(string id, WWW www)
 {
     print("[" + id + "] Success");
 }
-```
-
-
-
-```
-Facebook Test ID
-
-ID : phdqvuy_sadanson_1471072270@tfbnw.net
-PW : cloud bread
-```
-
-```
-access Token :
-EAAC8oNCMYl0BAEeBpbo8Eech8f19oHTvrx8O5Aau3ba1UqRHJ9DmsWFr0MTp2cfIoKMZAfxE0BEc3Mbew7ktSZCctVc2ZAqFZCAtfFG3KtSTWDySJVt0Qjro5ZAkEams2bng9Axbaqd6ERvijfnx57pD6lXToXhpwoNbhOsFatQZDZD
 ```

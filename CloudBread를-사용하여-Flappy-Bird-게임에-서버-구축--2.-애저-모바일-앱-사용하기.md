@@ -8,10 +8,10 @@ Facebook SDK 에서 받아온 User Token을 사용하여, 애저에서 발급하
 
 다음은 HTTP Request 를 하기 위해 꼭 필요한 헤더 값 입니다.
 ```json
+"ZUMO-API-VERSION" : 2.0.0
 "Accept" : "application/json"
 "Content-Type" : "application/json"
 "X-ZUMO-FEATURES" : "AJ"
-"ZUMO-API-VERSION" : 2.0.0
 "x-zumo-auth" : "<애저에서 발급받은 토큰>"
 ```
 이 때, Azure 에서 발급받은 토큰을 `x-zumo-auth` 에 넣어 http 호출을 함으로써, 비정상적인 Http 호출을 막을 수 있습니다.
@@ -29,6 +29,8 @@ MemberData.cs
 MemberGameInfo.cs
 WWWHelper.cs
 ```
+'주의' : 만약 프로젝트에 CloudBread-Unity-SDK 가 추가되어있다면, 지우고 다음 위 단계를 진행해주세요~
+
 
 2. Json 파싱을 위해 JsonFX 파일을 링크에서 다운받습니다. [JsonFX Signed_v2.0.zip 다운로드](https://github.com/downloads/jsonfx/jsonfx/Signed_v2.0.zip)
 프로젝트의 **Assets - Plugs** 폴더에 다운받은 `JsonFx.Json.dll` 파일을 넣습니다.
@@ -46,7 +48,7 @@ private void Callback_login(string id, WWW www)
 {
     print(www.text);
     string resultJson = www.text;
-
+ㄴ
     JsonReader jsonReader = new JsonReader();
     AuthData resultData = jsonReader.Read<AuthData>(resultJson);
 
