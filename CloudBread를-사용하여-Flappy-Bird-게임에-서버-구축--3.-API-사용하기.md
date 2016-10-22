@@ -335,10 +335,12 @@ MemberGameInfo 클래스 생성 (PostMan 참조)
 ```C#
 else if (GameStateManager.GameState == GameState.Dead)
 {
-      PlayerPrefs.SetInt("bestScore", Score);
-      CloudBread cb = new CloudBread();
-      cb.CBComUdtMemberGameInfoes(Callback_Success);
-
+      if (flag){
+          flag = false;
+          PlayerPrefs.SetInt("bestScore", Score);
+          CloudBread cb = new CloudBread();
+          cb.CBComUdtMemberGameInfoes(Callback_Success);
+      }
 }
 ```
 
