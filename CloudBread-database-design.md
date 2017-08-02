@@ -15,7 +15,7 @@
 * [Stat Data Table](#statdata-table)
 
 
-##Member table
+## Member table
 <sub>Column name</sub>|<sub>Logical type</sub>|<sub>Physical Type</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
 <sub>MemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>PK, NC Index</sub>|<sub></sub>|<sub>MemberID</sub>
@@ -63,7 +63,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>Data from region - Reserved for "Cirrus" project - global data replication purpose</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>Processed datetime - Reserved for "Cirrus" project - global data replication purpose
 
-##AdminMember table
+## AdminMember table
 <sub>Column name</sub>|<sub>Logical Type</sub>|<sub>Physical Type</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>description</sub>
 ---|---|---|---|---|---|
 <sub>AdminMemberID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub></sub>|<sub>Admin ID</sub>
@@ -97,7 +97,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##MemberItemPurchase table
+## MemberItemPurchase table
 <sub>Column name</sub>|<sub>Logical Type</sub>|<sub>Physical SQL Type</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Description</sub>
 ---|---|---|---|---|---|
 <sub>MemberItemPruchaseID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Prefer GUID</sub>
@@ -139,7 +139,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##ItemList table
+## ItemList table
 <sub>Column name</sub>|<sub>Logical Type</sub>|<sub>Physical Type</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Description</sub>
 ---|---|---|---|---|---|
 <sub>ItemListID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Item ID</sub>
@@ -169,7 +169,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##MemberItems table
+## MemberItems table
 <sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
 <sub>MemberItemID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Member item ID</sub>
@@ -194,7 +194,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##MemberGameInfo table
+## MemberGameInfo table
 <sub>Column name</sub>|<sub>logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
 <sub>MemberID</sub>|<sub>string</sub>|<sub>nvarchar(256)</sub>|<sub>PK, NC Index</sub>|<sub></sub>|<sub>Member ID</sub>
@@ -228,7 +228,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##MemberGameInfoStages table
+## MemberGameInfoStages table
 <sub>Column name</sub>|<sub>logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
 <sub>MemberGameInfoStageID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Member Stage ID</sub>
@@ -266,7 +266,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##GiftDepository table
+## GiftDepository table
 <sub>Column name</sub>|<sub>logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
 <sub>GiftDepositoryID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Gift Depository ID</sub>
@@ -292,7 +292,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##Notices table
+## Notices table
 <sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
 <sub>NoticeID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Notice ID</sub>
@@ -326,7 +326,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##GameEvents table
+## GameEvents table
 <sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
 <sub>GameEventID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Event ID</sub>
@@ -365,7 +365,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##GameEvents table
+## GameEvents table
 <sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
 <sub>GameEventID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Event ID</sub>
@@ -404,7 +404,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>string</sub>|<sub>datetimeoffset(7)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##Coupon table
+## Coupon table
 <sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>note</sub>
 ---|---|---|---|---|---|
 <sub>CouponID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Coupon ID</sub>
@@ -441,7 +441,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##CouponMember table
+## CouponMember table
 <sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
 <sub>CouponMemberID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Coupon meber ID</sub>
@@ -464,7 +464,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##MemberAccountBlockLog table
+## MemberAccountBlockLog table
 <sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
 <sub>MemberAccountBlockID</sub>|<sub></sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Member account block ID</sub>
@@ -492,7 +492,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub>NE</sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##ServerInfo table
+## ServerInfo table
 <sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
 <sub>InfoID</sub>|<sub>string</sub>|<sub>nvarchar(128)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Server info ID</sub>
@@ -505,7 +505,7 @@
 <sub>DataFromRegion</sub>|<sub>string</sub>|<sub>nvarchar(64)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegion</sub>
 <sub>DataFromRegionDT</sub>|<sub>datetime</sub>|<sub>datetimeoffset(7)</sub>|<sub></sub>|<sub></sub>|<sub>DataFromRegionDT</sub>
 
-##StatData table
+## StatData table
 <sub>Column name</sub>|<sub>Logical</sub>|<sub>Physical</sub>|<sub>PK, Index, Constraint</sub>|<sub>Default Value</sub>|<sub>Note</sub>
 ---|---|---|---|---|---|
 <sub>StatID</sub>|<sub>string</sub>|<sub>nvarchar(50)</sub>|<sub>PK, NC Index</sub>|<sub>(newid())</sub>|<sub>Statistics ID</sub>
