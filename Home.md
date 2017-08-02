@@ -1,6 +1,6 @@
 Last update : 2016-05-11
 
-##CloudBread Project Guide
+## CloudBread Project Guide
 
 - Official Project link : https://github.com/CloudBreadProject/CloudBread
 - Official Project SNS(Facebook) group : https://www.facebook.com/groups/cloudBreadProject/
@@ -8,7 +8,7 @@ Last update : 2016-05-11
 
 This document introduces CloudBread using procedure for developers. If you want to find document about install guide, refer to **[CloudBread install guide](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)**
 
-###Open source Project
+### Open source Project
 CloudBread is free opensource project(**MIT License**) that provide almost function for mobile app and game.
 
 **Povide more than 100 Business Logic**
@@ -31,7 +31,7 @@ CloudBread is free opensource project(**MIT License**) that provide almost funct
 
 _ _ _
 
-###CloudBread server and game client communication
+### CloudBread server and game client communication
 CloudBread can selectively use real time Socket server to API server(Core server). Communication between cloudBread and game client is as below. Real time communication part descript later. 
 - HTTP protocol
 - Restful API
@@ -79,7 +79,7 @@ If you want to refer to CloudBread's all of database structure and detail schema
 
 _ _ _
 
-###CloudBread DEMO and Test
+### CloudBread DEMO and Test
 CloudBread provide Server and API for Demo test to client game developers.
 If you want to test the API, Download the Postman included in developer preparation doc. 
 Postman is very useful free tool for developing the REST API.
@@ -95,7 +95,7 @@ Now, you can test CloudBread's API in DEMO server.
 
 _ _ _
 
-###CloudBread API Test
+### CloudBread API Test
 If you instgall Postman collection well, you can call the API.
 - **Notification inquiry - CBSelNotices** API call, can check notification data.
 - **Event list inquiry - CBSelGameEvents** API call, can check if this user can participate the event.
@@ -114,7 +114,7 @@ Postman is used for CloudBread development and test. For use of CloudBread's var
 
 _ _ _
 
-###For Unity developers, CloudBread's API call Demo
+### For Unity developers, CloudBread's API call Demo
 Using the famous game engine 'Unity', We introduce how to CloudBread's API call.
 
 - **[Unity coding Demo youtube](https://goo.gl/4GGXhK)**
@@ -124,9 +124,9 @@ Project in Demo is CloudBread-Client-Unity project, and you watch the here the l
 
 _ _ _
 
-###Introduce CloudBread Database structure, API process course
+### Introduce CloudBread Database structure, API process course
 This chapter introduce the CloudBread's DB structure and basic flow through the API.
-####Member operation
+#### Member operation
 Member fundamentally provide member's account info. Namely, Record the information of login, mail address and so on.
 
 MemberID|MemberPWD|Email|Name1|...
@@ -153,7 +153,7 @@ bbb|PWD|bbb@bbb.com|nickname b|...
 Where everything goes to all of the sCol in table?
 - Extra column. If data have many attributes, you can store the JSON format in sCol. sCol column can store VARCHAR(MAX).
 
-###GameInfo
+### GameInfo
 MemberID|Level|Exp|Point|...
 ---|---|---|---|---|
 aaa|10|10000|100|...
@@ -172,7 +172,7 @@ bbb|20|20000|200|...
 - **CBComSelMemberGameInfoes** API can check info.
 - **CBComUdtMemberGameInfoes** API can modify info.
 
-###ItemList
+### ItemList
 Item list table
 
 ItemID|ItemName|Price|Category|...
@@ -190,7 +190,7 @@ GUID|item2|200|virtual currency|...
 - Check one item info through the **CBComSelItemList1** API.
 - In user mode, Do not add/modify item. Only admin mode can do it.
 
-###MemberItems
+### MemberItems
 Gamer own object in game store
 
 MemberItemID|MemberID|ItemID|ItemCount|ItemStatus|...
@@ -220,7 +220,7 @@ FAQ.
 Present CloudBread version handle UPSERT -> Call user's inventory already exist 'UPDATE', or not 'INSERT'. CloudBread use 1:N relation database. Of course can use UPSERT, if use attribution encryption mode, you can not use UPSERT. At the time of developing CloudBread v1, ASDB(Azure SQL Database) v11 could not provided encryption and use CLR. So, only encrypt at application(CloudBread Core) and stored in ASDB. But now, ASDB v12 can support TDE encryption. In CloudBread v3, we will change the scheme for stable process.
 
 
-###Stage
+### Stage
 Gamer's playing level or phase in game
 
 MemberGameInfoStageID|MemberID|StageName|StageStatus|Category|Mission|...
@@ -240,7 +240,7 @@ GUID|bbb|Stage2 ongoing|group2|stage mission2|...
 - **CBComInsMemberGameInfoStages** API can add one stage.
 - **CBUdtMemberGameInfoStage** API can modify gameinfo and stage.
 
-###Purchase
+### Purchase
 Game purchase(IAP) Table
 
 MemberItemPurchaseID|MemberID|ItemID|Quantity|Price|PGInfo|...
@@ -262,7 +262,7 @@ GUID|bbb|Item table refer_val|30|1000|IAP company|...
 - **CBComInsMemberItemPurchase** API can add one purchase.
 - **CBUdtReturnItem** API can cancel one purchase(auto/in admin web).
 
-###Event
+### Event
 Store info table that gamer can participate event
 
 EventID|Category|ItemID|ItemCount|Title|...
@@ -279,7 +279,7 @@ GUID|specific device user's event|Item table refer_val|30|specific device user's
 - **CBSelGameEvents** API can check member's joinable event
 - In admin webpage, can add/modify events.
 
-###EventMember
+### EventMember
 Member joined event Table 
 
 GameEventMemberID|EventID|MemberID|...
@@ -292,7 +292,7 @@ GUID|Event table refer_val|bbb|...
 - Because of duplicated event check, EventMember table is recorded which member can join the event or not.
 - **CBUdtGameEventMemberToItem** API add the event in MemberItem and record it in EventMember(transaction)
 
-###Coupon
+### Coupon
 Coupon list table
 
 CouponID|Category|ItemID|ItemCount|Status|...
@@ -309,7 +309,7 @@ GUID|event agency coupon|Item table refer_val|30|present status|...
 - Coupon number is created by GUID.
 - **CBCOMSelCoupon** API can check the coupon's presence confirmation
 
-###CouponMember
+### CouponMember
 Member who used coupon Table
 
 CouponMemberID|CouponID|MemberID|...
@@ -323,7 +323,7 @@ GUID|Coupon table refer_val|bbb|...
 - **CBUdtCouponMember** API can add info in memberitem, componmember. Because check which can use coupon.
 - **CBUdtCouponMember** API can update the gamer's info attribution in gameinfo.(Please refer to Postman's CBUdtCouponMembe-GAMEINFO)
 
-###Gift
+### Gift
 Send item, sender, receiver data record this table
 
 GiftID|ItemID|ItemCount|FromMemberID|ToMemberID|...
@@ -339,7 +339,7 @@ GUID|Item table refer_val|2|ccc|aaa|...
 - **CBComSelGiftDepository** API can check a gift.
 - **CBComUdtGiftDepository** API can modify a gift.
 
-###Rank(Leader Board)
+### Rank(Leader Board)
 Table of Processing the ranking(Rank - Leader board)
 
 NickName|Point|Rank|...
@@ -358,7 +358,7 @@ Nickname c|900|1|...
 
 _ _ _
 
-###Authentication
+### Authentication
 - You can use auth function of Facebook, google id, Microsoft id, twitter id basically and extend auth function of Kakao.
 - If member completes auth, MemberID will be changed **sid** automatically.
 - 'sid' is characteristic value provided authenticators(facebook, and so on).
@@ -383,7 +383,7 @@ Useing this project for issue of Authkey, you can test the request thereby input
 
 _ _ _
 
-###Encryption
+### Encryption
 - You can use AES256 encryption through the 'web.config' configuration.
 ```
     <!-- Encryption configuration. encoding setting up -->
@@ -400,7 +400,7 @@ _ _ _
 
 _ _ _
 
-###Socket server
+### Socket server
 - This server is used real time communication among the gamers.
 - Develop throuth the Socket.io
 - Support various SDK of Android, iOS and so on(include Unity).
