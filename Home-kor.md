@@ -2,7 +2,7 @@ Last update : 2016-03-27
 
 If you're looking for English version of this paper, visit **[CloudBread Developer guide link](https://github.com/CloudBreadProject/CloudBread/wiki)**, please.
 
-##CloudBread Project 가이드
+## CloudBread Project 가이드
 
 - 공식 프로젝트 링크 : https://github.com/CloudBreadProject/CloudBread
 - 공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/
@@ -10,7 +10,7 @@ If you're looking for English version of this paper, visit **[CloudBread Develop
 
 이 문서에서는 개발자를 위한 CloudBread 프로젝트 사용 절차를 소개해 드립니다. CloudBread 설치 관련 문서는 **[CloudBread 설치 가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)**를 참고하세요.
 
-###오픈소스 프로젝트
+### 오픈소스 프로젝트
 CloudBread는 모바일 게임과 모바일 앱을 위한 대부분의 기능을 제공하는 무료 오픈소스(**MIT 라이센스**) 프로젝트
 
 **100여개의 Business Logic을 기본 제공**
@@ -33,7 +33,7 @@ CloudBread는 모바일 게임과 모바일 앱을 위한 대부분의 기능을
 
 _ _ _
 
-###CloudBread 서버와 게임 클라이언트 통신
+### CloudBread 서버와 게임 클라이언트 통신
 CloudBread는 API서버(Core)와 실시간 통신을 위한 Socket 서버를 선택해 사용 가능합니다. CloudBread와 게임 클라이언트와의 통신은 아래처럼 이루어집니다. 실시간 커뮤니케이션 부분은 뒤에서 더 설명해 드립니다.
 - HTTP 프로토콜
 - Restful API
@@ -79,7 +79,7 @@ CloudBread의 전체 데이터베이스 구조 및 테이블 상세 스키마 �
 
 _ _ _
 
-###CloudBread DEMO 및 테스트
+### CloudBread DEMO 및 테스트
 CloudBread는 클라이언트 게임 개발자의 편의를 위해 Demo 테스트를 위한 서버와 API를 제공합니다.
 API를 테스트 하기 위해서는 개발자 준비사항 문서에 포함된 Postman을 다운로드 후 설치합니다.
 Postman은 REST API를 개발하고 테스트할때 유용한 무료 도구 입니다.
@@ -95,7 +95,7 @@ Postman은 REST API를 개발하고 테스트할때 유용한 무료 도구 입�
 
 _ _ _
 
-###CloudBread API 테스트
+### CloudBread API 테스트
 Postman collection을 잘 설치했다면 API를 호출 가능합니다.
 - **공지사항 조회 - CBSelNotices** API 호출로 공지사항 데이터를 조회 가능
 - **이벤트 목록 조회 - CBSelGameEvents** API 호출로 현재 사용자가 참여 가능한 이벤트를 조회 가능
@@ -113,7 +113,7 @@ Postman은 CloudBread 개발과 테스트를 위해 이용됩니다. CloudBread�
 
 _ _ _
 
-###Unity 개발자를 위한 CloudBread API 호출 Demo
+### Unity 개발자를 위한 CloudBread API 호출 Demo
 국내외에서 게임 개발에 가장 많이 이용되는 미들웨어 게임 엔진인 Unity를 이용해 CloudBread API를 호출하는 방안을 소개해 드립니다. 
 
 - **[Unity 코딩 Demo youtube](https://goo.gl/4GGXhK)**
@@ -123,9 +123,9 @@ Demo에서 이용되는 프로젝트는 CloudBread-Client-Unity 프로젝트이�
 
 _ _ _
 
-###CloudBread 데이터베이스 구조, API 실행 과정 소개
+### CloudBread 데이터베이스 구조, API 실행 과정 소개
 이 챕터에서는 CloudBread의 DB 구조와 API를 통해 게임 사용자 유입부터 수행하는 기본 흐름을 소개합니다.
-####Member 작업
+#### Member 작업
 Member는 기본적으로 회원의 계정 정보를 제공합니다. 즉, 로그인 및 메일주소 등의 계정 관련 정보를 저장하고 기록합니다.
 
 MemberID|MemberPWD|Email|Name1|...
@@ -152,7 +152,7 @@ bbb|PWD|bbb@bbb.com|닉네임b|...
 모든 테이블의 sCol 등은 뭐에 쓰이나?
 - 여분의 컬럼. 해당 값이 가져야할 속성을 저장할때 부족할 경우 sCol에 JSON 형태로 저장 가능. sCol 컬럼은 VARCHAR(MAX)로 대량 데이터 저장이 가능함.
 
-###GameInfo
+### GameInfo
 MemberID|Level|Exp|Point|...
 ---|---|---|---|---|
 aaa|10|10000|100|...
@@ -171,7 +171,7 @@ bbb|20|20000|200|...
 - CBComSelMemberGameInfoes로 조회
 - CBComUdtMemberGameInfoes로 수정
 
-###ItemList
+### ItemList
 아이템 목록 테이블
 
 ItemID|ItemName|Price|Category|...
@@ -189,7 +189,7 @@ GUID|아이템2|200|가상화폐|...
 - **CBComSelItemList1** API로 1개 아이템 조회
 - 아이템 추가/수정은 관리자 전용 작업이고 유저모드에서는 사용 불가
 
-###MemberItems
+### MemberItems
 게이머가 소유한 게임내 오브젝트들을 저장
 
 MemberItemID|MemberID|ItemID|ItemCount|ItemStatus|...
@@ -219,7 +219,7 @@ FAQ.
 현재 버전의 CloudBread에서는 UPSERT처리시 사용자의 inventory가 존재할 경우 UPDATE, 존재하지 않을 경우 INSERT로 나눠서 호출하는 구조를 제공합니다. CloudBread는 1:다 관계의 데이터베이스 모델을 사용합니다. UPSERT 로직을 이용해 처리도 가능하지만, 속성 값 암호화 모드를 이용할 경우 UPSERT등의 사용이 불가해 집니다. CloudBread v1 개발시 ASDB(Azure SQL Database)가 v11 버전으로 암호화를 기본 제공하지 않았고, ASDB에서 CLR 이용도 불가해 어플리케이션 차원(CloudBread Core)에서 암호화 후 ASDB에 저장하는 형식만 가능 했으나, 현재 ASDB v12부터는 TDE암호화를 지원해 암호화를 여러 패턴으로 적용 가능합니다.  CloudBread v3에서는 테이블 스키마를 변경해 더 유연하고 안정적인 처리를 제공할 계획 중입니다.
 
 
-###Stage
+### Stage
 게이머가 진행 중인 게임내 플레이 단위
 
 MemberGameInfoStageID|MemberID|StageName|StageStatus|Category|Mission|...
@@ -239,7 +239,7 @@ GUID|bbb|Stage2|진행중|그룹2|스테이지미션2|...
 - **CBComInsMemberGameInfoStages**으로 1개 stage 정보 추가
 - **CBUdtMemberGameInfoStage**으로 gameinfo와 stage를 수정(트렌젝션)
 
-###Purchase
+### Purchase
 게임내 구매(IAP)와 관련된 정보를 저장하는 테이블
 
 MemberItemPurchaseID|MemberID|ItemID|Quantity|Price|PGInfo|...
@@ -261,7 +261,7 @@ GUID|bbb|Item테이블 참조값|30|1000|IAP결재제공사|...
 - **CBComInsMemberItemPurchase**로 1개의 purchase를 추가
 - **CBUdtReturnItem**으로 1개의 purchase를 철회 처리(자동화/관리자페이지 처리)
 
-###Event
+### Event
 게이머가 참여 가능한 이벤트들을 저장하는 테이블
 
 EventID|Category|ItemID|ItemCount|Title|...
@@ -278,7 +278,7 @@ GUID|특정디바이스사용자대상이벤트|Item테이블 참조값|30|갠�
 - **CBSelGameEvents**로 회원이 참여 가능한 이벤트 조회
 - 이벤트 추가 수정은 관리자 페이지에서 처리
 
-###EventMember
+### EventMember
 이벤트에 참여한 Member를 기록하는 테이블
 
 GameEventMemberID|EventID|MemberID|...
@@ -291,7 +291,7 @@ GUID|Event테이블참조값|bbb|...
 - 한번 참여한 이벤트에 또 참여할 수 없도록 이벤트에 참여한 회원을 기록하는 테이블
 - **CBUdtGameEventMemberToItem**으로 MemberItem에 이벤트의 품목을 추가하고, EventMember에 이벤트 참여를 기록(트렌젝션)
 
-###Coupon
+### Coupon
 쿠폰 목록을 저장하는 테이블
 
 CouponID|Category|ItemID|ItemCount|Status|...
@@ -307,7 +307,7 @@ GUID|이벤트대행업체전달쿠폰|Item테이블 참조값|30|현재상태|.
 - 쿠폰번호는 GUID로 생성됨
 - **CBCOMSelCoupon**으로 쿠폰 존재 여부 체크
 
-###CouponMember
+### CouponMember
 쿠폰을 사용한 Member를 기록하는 테이블
 
 CouponMemberID|CouponID|MemberID|...
@@ -321,7 +321,7 @@ GUID|Coupon테이블참조값|bbb|...
 - **CBUdtCouponMember**로 memberitem에 추가, componmember에 추가해 쿠폰 사용 불가 처리(트렌젝션)
 - **CBUdtCouponMember**을 활용해 gameinfo에 게이머의 gameinfo 속성을 업데이트도 가능(Postman의 CBUdtCouponMembe-GAMEINFO 참조)
 
-###Gift
+### Gift
 선물을 주는사람과 받을 사람, 건네줄 Item이 기록됨
 
 GiftID|ItemID|ItemCount|FromMemberID|ToMemberID|...
@@ -337,7 +337,7 @@ GUID|Item테이블 참조값|2|ccc|aaa|...
 - **CBComSelGiftDepository**으로 1개의 gitf를 조회
 - **CBComUdtGiftDepository**으로 1개의 gift를 수정
 
-###Rank(Leader Board)
+### Rank(Leader Board)
 랭킹(Rank - Leader board) 처리
 
 NickName|Point|Rank|...
@@ -356,7 +356,7 @@ NickName|Point|Rank|...
 
 _ _ _
 
-###인증(Authentication)
+### 인증(Authentication)
 - Facebook, google id, Microsoft id, twitter id 등의 인증이 기본 가능하며, Kakao 인증 등을 확장 가능합니다.
 - 인증을 하면 API 요청시 포함되는 MemberID는 자동 **sid**로 치환됨
 - sid는 인증제공자(facebook 등)이 제공하는 회원의 고유값
@@ -380,7 +380,7 @@ _ _ _
 
 _ _ _
 
-###암호화(Encryption)
+### 암호화(Encryption)
 - Crypt 처리로 web.config의 설정을 이용해 AES256 암호화 처리 가능
 ```
     <!-- Encryption configuration. 암호화 설정-->
@@ -397,7 +397,7 @@ _ _ _
 
 _ _ _
 
-###Socket 서버
+### Socket 서버
 - 게이머간 실시간 통신에 이용
 - Socket.io로 개발
 - Android, iOS 등 다양한 SDK를 지원(유니티 포함)
