@@ -11,7 +11,7 @@ This document introduces CloudBread using procedure for developers. If you want 
 ### Open source Project
 CloudBread is free opensource project(**MIT License**) that provide almost function for mobile app and game.
 
-**Povide more than 100 Business Logic**
+**Provide more than 100 Business Logic**
 - Mobile game developers can focused on developing mobile app
 - Only call the CloudBread API adjusted parameters
 - Provide example test app, Postman collection for development and test
