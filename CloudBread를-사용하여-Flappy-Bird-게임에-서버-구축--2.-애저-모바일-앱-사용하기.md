@@ -48,7 +48,7 @@ private void Callback_login(string id, WWW www)
 {
     print(www.text);
     string resultJson = www.text;
-ㄴ
+
     JsonReader jsonReader = new JsonReader();
     AuthData resultData = jsonReader.Read<AuthData>(resultJson);
 
