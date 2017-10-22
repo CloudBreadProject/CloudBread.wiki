@@ -17,7 +17,7 @@ Facebook SDK 에서 받아온 User Token을 사용하여, 애저에서 발급하
 이 때, Azure 에서 발급받은 토큰을 `x-zumo-auth` 에 넣어 http 호출을 함으로써, 비정상적인 Http 호출을 막을 수 있습니다.
 
 ### Http 통신에 필요한 스크립트 추가하기
-1. [레포지토리의 코드](https://github.com/CloudBreadProject/4th-Offline-Camp/tree/master/CloudBread-Authentication/)를 다운받습니다.
+1. [레포지토리의 코드](https://github.com/CloudBreadProject/CloudBread-Client-Unity/tree/master/Unity-Tutorial-Scripts/Camp-Authentication)를 다운받습니다.
 **4th-Offline-Camp-master/CloudBread-Authentication** 안에 있는 CloudBread 폴더를 프로젝트에 추가합니다.
 CloudBread 폴더 안에 다음과 같은 파일을 필요한 파일들 입니다.
 ```
