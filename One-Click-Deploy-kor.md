@@ -15,7 +15,7 @@
 
 https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor#cloudbread-socket-%EC%84%A4%EC%B9%98
 
-(기존에 배포하던 방식을 설명하는 문서입니다. 보시는데 어려움이 조금 있을 수도 있습니다.. ㅠㅠ)
+(위 링크는 기존에 배포하던 방식을 설명하는 문서입니다. 약간 방식이 달라서, 따라 하시는데 어려움이 조금 있을 수도 있습니다.. ㅠㅠ)
 
 _ _ _
 
