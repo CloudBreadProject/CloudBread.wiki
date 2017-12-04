@@ -19,7 +19,8 @@
 * [Home](https://github.com/CloudBreadProject/CloudBread/wiki/Home-kor)
 
 #### 튜토리얼
-* [설치가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)
+* [원클릭 배포(NEW)](https://github.com/CloudBreadProject/CloudBread/wiki/One-Click-Deploy-kor)
+* [설치가이드(old)](https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor)
 * [Unity SDK 사용하기](https://github.com/CloudBreadProject/CloudBread/wiki/How-to-use-Unity-SDK-kor)
 * [CloudBread를 사용하여 게임 만들기 - 0](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread를-사용하여-Flappy-Bird-게임에-서버-구축---0.-준비과정)
 * [CloudBread를 사용하여 게임 만들기 - 1](https://github.com/CloudBreadProject/CloudBread/wiki/CloudBread를-사용하여-Flappy-Bird-게임에-서버-구축---1.-페이스북-로그인-구현)
