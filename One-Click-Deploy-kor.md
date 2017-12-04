@@ -1,6 +1,4 @@
-Last update : 2017-12-05
-
-If you're looking for English version of this paper, visit **[CloudBread Developer guide link](https://github.com/CloudBreadProject/CloudBread/wiki)**, please.
+> Last update : 2017-12-05
 
 ## CloudBread Project 설치 가이드
 
@@ -8,11 +6,13 @@ If you're looking for English version of this paper, visit **[CloudBread Develop
 - 공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/
 - 공식 API reference : http://cloudbreadproject.github.io/
 
-이 문서에서는 개발자를 위한 CloudBread 프로젝트 설치 절차를 소개해 드립니다. CloudBread 개발자 가이드 관련 문서는 **[CloudBread Project 가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Home-kor)**를 참고하세요.
+이 문서에서는 CloudBread 프로젝트 설치 절차를 소개해 드립니다. CloudBread 개발자 가이드 관련 문서는 **[CloudBread Project 가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Home-kor)**를 참고하세요.
 
-본 문서는 CloudBread 의 코어 부분만 빠르게 배포 할 수 있도록 기존 문서의 일부만 진행합니다.
-본 문서대로 따라하신 이후에, 추가적으로 Admin-web, Socket 서버를 사용하시려면 아래 링크 부터 따라하시면 됩니다.
+기존에 CloudBread 를 배포하기 위해 사용하였던 방법이 아닌, 새로운 방법으로 배포 방법을 개발 진행하고 있습니다.
+본 문서에서는 CloudBread 서버 배포만 다루고 있으며, 추가적인 Admin-web, Socket 서버는 다루고 있지 않습니다. (곧 업데이트 할 예정입니다.)
+만약 본 문서대로 따라하신 이후에, Admin-Web을 사용하시고 싶으시다면, 아래 링크 부터 따라하시면 됩니다.
 https://github.com/CloudBreadProject/CloudBread/wiki/Install-guide-kor#cloudbread-socket-%EC%84%A4%EC%B9%98
+(기존에 배포하던 방식을 설명하는 문서입니다. 보시는데 어려움이 조금 있을 수도 있습니다.. ㅠㅠ)
 
 _ _ _
 
@@ -40,5 +40,5 @@ _ _ _
 이 문서는 ARM을 통해 리소스들(SQL server, web app, mobile app 등)의 배포를 하기 위한 방법을 기술합니다.
 배포는 [CloudBread-ARM](https://github.com/CloudBreadProject/CloudBread-ARM) 에서 하실 수 있습니다.
 
-CloudBread를 배포 과정 데모 영상 : **[ARM을 통한 서버 배포](https://youtu.be/TvtXkRAymcg)**
+CloudBread를 배포 과정 데모 영상 : **[ARM을 통한 서버 배포](https://youtu.be/ejhehPURsjw)**
 
