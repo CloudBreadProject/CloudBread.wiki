@@ -6,7 +6,7 @@
 - 공식 프로젝트 페이스북 그룹 : https://www.facebook.com/groups/cloudBreadProject/
 - 공식 API reference : http://cloudbreadproject.github.io/
 
-이 문서에서는 CloudBread 프로젝트 설치 절차를 소개해 드립니다. CloudBread 개발자 가이드 관련 문서는 **[CloudBread Project 가이드](https://github.com/CloudBreadProject/CloudBread/wiki/Home-kor)**를 참고하세요.
+이 문서에서는 CloudBread 프로젝트 설치 절차를 소개해 드립니다. CloudBread 개발자 가이드 관련 문서는 [**CloudBread Project 가이드**](https://github.com/CloudBreadProject/CloudBread/wiki/Home-kor)를 참고하세요.
 
 기존에 CloudBread 를 배포하기 위해 사용하였던 방법이 아닌, 새로운 방법으로 배포 방법을 개발 진행하고 있습니다.
 본 문서에서는 CloudBread 서버 배포만 다루고 있으며, 추가적인 Admin-web, Socket 서버는 다루고 있지 않습니다. (곧 업데이트 할 예정입니다.)
